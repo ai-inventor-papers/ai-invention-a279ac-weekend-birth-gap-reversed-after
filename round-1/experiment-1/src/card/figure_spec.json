@@ -1,0 +1,29 @@
+{
+  "type": "bar",
+  "show_title": true,
+  "title": "Weekday-weekend birth gap at four years",
+  "xlabel": "Year",
+  "ylabel": "Weekday-weekend birth gap (%)",
+  "aspect": "1.6:1",
+  "width_in": 6.0,
+  "font_pt": 14,
+  "annotate": true,
+  "fmt": ".2f",
+  "categories": [
+    "1994",
+    "2009",
+    "2010",
+    "2014"
+  ],
+  "series": [
+    {
+      "label": "Weekday-weekend birth gap",
+      "values": [
+        26.63,
+        38.88,
+        38.88,
+        35.55
+      ]
+    }
+  ]
+}

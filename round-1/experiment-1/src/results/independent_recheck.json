@@ -1,0 +1,826 @@
+{
+  "all_checks_passed": true,
+  "anchors": {
+    "discrepancy_names": [
+      "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary",
+      "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary",
+      "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary"
+    ],
+    "records": 85,
+    "status_counts": {
+      "discrepancy": 3,
+      "pass": 82
+    },
+    "unexpected_failures": 0
+  },
+  "audit": "independent_recheck",
+  "calibration_abs_diff_pp": {
+    "max": 0.2799887771352232,
+    "min": 0.16098403053619137,
+    "values": [
+      0.16098403053619137,
+      0.20841675016996675,
+      0.2799887771352232,
+      0.2739636906135132
+    ],
+    "years": [
+      2000,
+      2001,
+      2002,
+      2003
+    ]
+  },
+  "checks": [
+    {
+      "got": {
+        "cdc_1994_1999_rows": 2191,
+        "distinct_dates": 7670,
+        "expected_dates": 7670,
+        "extra_dates": 0,
+        "harm_rows": 7670,
+        "missing_dates": 0,
+        "negative_births": 0,
+        "ssa_rows": 5479,
+        "weekday_mismatch": 0
+      },
+      "label": "rows 2,191+5,479=7,670 and full coverage",
+      "ok": true
+    },
+    {
+      "got": 1461,
+      "label": "overlap 1,461 dates",
+      "ok": true
+    },
+    {
+      "got": [
+        0.16098403053619137,
+        0.2799887771352232
+      ],
+      "label": "calibration min 0.1610 max 0.2800",
+      "ok": true
+    },
+    {
+      "got": {
+        "G1994": 26.63198279102083,
+        "G2009": 38.87702607107331,
+        "G2010": 38.881005317903735,
+        "G2014": 35.54811503488351,
+        "diff_2009_2010": 0.003979246830425609,
+        "fall_2010_2014": 3.3328902830202267,
+        "rise_1994_2010": 12.249022526882904,
+        "rise_1994_2014": 8.916132243862677
+      },
+      "label": "G 26.63, 38.88, 38.88, 35.55 and fall 3.33, rise 12.25",
+      "ok": true
+    },
+    {
+      "got": {
+        "aicc": 33.4541176195603,
+        "r2": 0.766715770260916,
+        "slope": 0.5941703298542476,
+        "sse": 82.71106876703516
+      },
+      "label": "straight slope 0.594 SSE 82.71",
+      "ok": true
+    },
+    {
+      "got": {
+        "a": 35.24979599952356,
+        "aicc": 1.6681691409082597,
+        "b": 0.7577997844926401,
+        "concave": true,
+        "fitted_vertex": 37.88193448574305,
+        "q": -0.0545431515461308,
+        "r2": 0.954943284899374,
+        "sse": 15.974886366183842,
+        "vertex": 2009.4467913295377
+      },
+      "label": "quadratic concave vertex 2009.45 SSE 15.975",
+      "ok": true
+    },
+    {
+      "got": {
+        "aicc": -15.49804540062377,
+        "c": 2007,
+        "level": 39.199634723574654,
+        "r2": 0.982825522413411,
+        "slope_after": -0.4193793611734949,
+        "slope_before": 1.0099855877117825,
+        "sse": 6.089221711604952
+      },
+      "label": "broken break 2007 SSE 6.089",
+      "ok": true
+    },
+    {
+      "got": {
+        "aicc": -15.49804540062377,
+        "c": 2007,
+        "level": 39.199634723574654,
+        "r2": 0.982825522413411,
+        "slope_after": -0.4193793611734949,
+        "slope_before": 1.0099855877117825,
+        "sse": 6.089221711604952
+      },
+      "label": "broken slopes +1.010 and -0.419",
+      "ok": true
+    },
+    {
+      "got": {
+        "intercept": 37.264336336954344,
+        "r2": 0.9878051721472174,
+        "slope": -0.8668110176461369,
+        "sse": 0.09275839465825511
+      },
+      "label": "post2010 slope -0.867 SSE 0.093",
+      "ok": true
+    },
+    {
+      "got": {
+        "aicc": 33.4541176195603,
+        "r2": 0.766715770260916,
+        "slope": 0.5941703298542476,
+        "sse": 82.71106876703516
+      },
+      "label": "R2/AICc straight .767/33.45",
+      "ok": true
+    },
+    {
+      "got": {
+        "a": 35.24979599952356,
+        "aicc": 1.6681691409082597,
+        "b": 0.7577997844926401,
+        "concave": true,
+        "fitted_vertex": 37.88193448574305,
+        "q": -0.0545431515461308,
+        "r2": 0.954943284899374,
+        "sse": 15.974886366183842,
+        "vertex": 2009.4467913295377
+      },
+      "label": "R2/AICc quadratic .955/1.67",
+      "ok": true
+    },
+    {
+      "got": {
+        "aicc": -15.49804540062377,
+        "c": 2007,
+        "level": 39.199634723574654,
+        "r2": 0.982825522413411,
+        "slope_after": -0.4193793611734949,
+        "slope_before": 1.0099855877117825,
+        "sse": 6.089221711604952
+      },
+      "label": "R2/AICc broken .983/-15.50",
+      "ok": true
+    },
+    {
+      "got": {
+        "intercept": 37.264336336954344,
+        "r2": 0.9878051721472174,
+        "slope": -0.8668110176461369,
+        "sse": 0.09275839465825511
+      },
+      "label": "post2010 R2 .988",
+      "ok": true
+    },
+    {
+      "got": {
+        "breakpoint_ci": [
+          2006,
+          2009,
+          2007
+        ],
+        "breakpoint_modal": 2007,
+        "breakpoint_modal_freq": 0.331,
+        "concave_fraction": 1.0,
+        "fall_2010_2014": {
+          "hi": 4.8271253065781465,
+          "lo": 1.8798237846935826,
+          "median": 3.322094910755574,
+          "n": 2000
+        },
+        "fraction_rows_slope_after_negative": 1.0,
+        "n_draws": 2000,
+        "p_b2_negative": 1.0,
+        "p_peak_2009": 0.3465,
+        "p_peak_2009_2010": 0.716,
+        "p_peak_2010": 0.3695,
+        "slope_post2010": {
+          "hi": -0.5224840669598534,
+          "lo": -1.2112719062441097,
+          "median": -0.8649068594060737,
+          "n": 2000
+        },
+        "vertex": {
+          "hi": 2010.3519469489643,
+          "lo": 2008.6821709914304,
+          "median": 2009.4842482503352,
+          "n": 2000
+        }
+      },
+      "label": "day P peak .716, .347/.370",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": 2010.3519469489643,
+        "lo": 2008.6821709914304,
+        "median": 2009.4842482503352,
+        "n": 2000
+      },
+      "label": "day vertex median 2009.48 CI [2008.68,2010.35]",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": -0.5224840669598534,
+        "lo": -1.2112719062441097,
+        "median": -0.8649068594060737,
+        "n": 2000
+      },
+      "label": "day post slope median -0.865 CI [-1.211,-0.522]",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": 4.8271253065781465,
+        "lo": 1.8798237846935826,
+        "median": 3.322094910755574,
+        "n": 2000
+      },
+      "label": "day fall median 3.32 CI [1.88,4.83]",
+      "ok": true
+    },
+    {
+      "got": [
+        1.0,
+        1.0
+      ],
+      "label": "day all concave and every negative post-break",
+      "ok": true
+    },
+    {
+      "got": [
+        2006,
+        2009,
+        2007
+      ],
+      "label": "day modal break 2007 freq .331, CI [2006,2009]",
+      "ok": true
+    },
+    {
+      "got": 0.9355,
+      "label": "block P peak .936",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": 2009.9644314468394,
+        "lo": 2008.9974077448508,
+        "median": 2009.451755453979,
+        "n": 2000
+      },
+      "label": "block vertex 2009.45 [2009.00,2009.96]",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": -0.6678392660210541,
+        "lo": -1.0749540632441614,
+        "median": -0.8639868891989495,
+        "n": 2000
+      },
+      "label": "block post slope -0.864 [-1.075,-0.668]",
+      "ok": true
+    },
+    {
+      "got": {
+        "hi": 4.214972601849201,
+        "lo": 2.5202305455503584,
+        "median": 3.3199589830317286,
+        "n": 2000
+      },
+      "label": "block fall 3.32 [2.52,4.21]",
+      "ok": true
+    },
+    {
+      "got": {
+        "breakpoint_ci": [
+          2006,
+          2009,
+          2007
+        ],
+        "breakpoint_modal": 2007,
+        "breakpoint_modal_freq": 0.4915,
+        "concave_fraction": 1.0,
+        "fall_2010_2014": {
+          "hi": 4.214972601849201,
+          "lo": 2.5202305455503584,
+          "median": 3.3199589830317286,
+          "n": 2000
+        },
+        "fraction_rows_slope_after_negative": 1.0,
+        "n_draws": 2000,
+        "p_b2_negative": 1.0,
+        "p_peak_2009": 0.4655,
+        "p_peak_2009_2010": 0.9355,
+        "p_peak_2010": 0.47,
+        "slope_post2010": {
+          "hi": -0.6678392660210541,
+          "lo": -1.0749540632441614,
+          "median": -0.8639868891989495,
+          "n": 2000
+        },
+        "vertex": {
+          "hi": 2009.9644314468394,
+          "lo": 2008.9974077448508,
+          "median": 2009.451755453979,
+          "n": 2000
+        }
+      },
+      "label": "block concave 1, P b2neg 1, modal 2007 .492",
+      "ok": true
+    },
+    {
+      "got": {
+        "breakpoint_ci": [
+          2006,
+          2009,
+          2007
+        ],
+        "breakpoint_modal": 2007,
+        "breakpoint_modal_freq": 0.489,
+        "concave_fraction": 1.0,
+        "fall_2010_2014": {
+          "hi": 4.170864992124684,
+          "lo": 2.48962515688791,
+          "median": 3.280888747021013,
+          "n": 2000
+        },
+        "fraction_rows_slope_after_negative": 1.0,
+        "n_draws": 2000,
+        "p_b2_negative": 1.0,
+        "p_peak_2009": 0.5495,
+        "p_peak_2009_2010": 0.9345,
+        "p_peak_2010": 0.385,
+        "slope_post2010": {
+          "hi": -0.6695910618348437,
+          "lo": -1.0419094032532594,
+          "median": -0.8444224253688524,
+          "n": 2000
+        },
+        "vertex": {
+          "hi": 2009.9508726266915,
+          "lo": 2008.9408976253594,
+          "median": 2009.423602042489,
+          "n": 2000
+        }
+      },
+      "label": "block_alt P peak .935, concave 1, P b2neg 1",
+      "ok": true
+    },
+    {
+      "got": {
+        "block": {
+          "flags": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": true,
+            "E": true,
+            "X1": false,
+            "X2": false,
+            "X3": false,
+            "X4": false
+          },
+          "verdict": "reversal_supported"
+        },
+        "block_alt": {
+          "flags": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": true,
+            "E": true,
+            "X1": false,
+            "X2": false,
+            "X3": false,
+            "X4": false
+          },
+          "verdict": "reversal_supported"
+        },
+        "day": {
+          "flags": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": true,
+            "E": true,
+            "X1": false,
+            "X2": false,
+            "X3": false,
+            "X4": false
+          },
+          "verdict": "reversal_supported"
+        }
+      },
+      "label": "all schemes all A-E true, no X, reversal_supported",
+      "ok": true
+    },
+    {
+      "got": {
+        "discrepancy_names": [
+          "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary",
+          "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary",
+          "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary"
+        ],
+        "records": 85,
+        "status_counts": {
+          "discrepancy": 3,
+          "pass": 82
+        },
+        "unexpected_failures": 0
+      },
+      "label": "anchors 85, 82 pass, 3 discrepancy, 0 unexpected",
+      "ok": true
+    },
+    {
+      "got": {
+        "cases": 8,
+        "details": [
+          {
+            "expected": "reversal_supported",
+            "got": "reversal_supported",
+            "name": "reversal_supported_all_flags",
+            "pass": true
+          },
+          {
+            "expected": "contradicted",
+            "got": "contradicted",
+            "name": "contradicted_X1_priority_over_support",
+            "pass": true
+          },
+          {
+            "expected": "contradicted",
+            "got": "contradicted",
+            "name": "contradicted_X3_b2_point_zero_boundary",
+            "pass": true
+          },
+          {
+            "expected": "contradicted",
+            "got": "contradicted",
+            "name": "contradicted_X4_fall_ci_hi_zero_boundary",
+            "pass": true
+          },
+          {
+            "expected": "contradicted",
+            "got": "contradicted",
+            "name": "contradicted_X2_slope_lo_zero_boundary",
+            "pass": true
+          },
+          {
+            "expected": "cannot_tell",
+            "got": "cannot_tell",
+            "name": "cannot_tell_crossing_slope_ci",
+            "pass": true
+          },
+          {
+            "expected": "no_material_difference",
+            "got": "no_material_difference",
+            "name": "no_material_difference_Fp_below_one",
+            "pass": true
+          },
+          {
+            "expected": "contradicted",
+            "got": "contradicted",
+            "name": "contradicted_priority_over_no_material_difference",
+            "pass": true
+          }
+        ],
+        "passed": 8
+      },
+      "label": "synthetic verdict cases 8/8 pass",
+      "ok": true
+    },
+    {
+      "got": {
+        "ok": true,
+        "ran": 22
+      },
+      "label": "unit tests 22 pass",
+      "ok": true
+    },
+    {
+      "got": "contradicted",
+      "label": "placebo constant fails reversal_supported",
+      "ok": true
+    },
+    {
+      "got": "contradicted",
+      "label": "placebo shuffled fails reversal_supported",
+      "ok": true
+    }
+  ],
+  "endpoints": {
+    "G1994": 26.63198279102083,
+    "G2009": 38.87702607107331,
+    "G2010": 38.881005317903735,
+    "G2014": 35.54811503488351,
+    "diff_2009_2010": 0.003979246830425609,
+    "fall_2010_2014": 3.3328902830202267,
+    "rise_1994_2010": 12.249022526882904,
+    "rise_1994_2014": 8.916132243862677
+  },
+  "inputs": [
+    "data/US_births_1994-2003_CDC_NCHS.csv",
+    "data/US_births_2000-2014_SSA.csv",
+    "results/bootstrap_draws_day.csv",
+    "results/bootstrap_draws_block.csv",
+    "results/bootstrap_draws_block_alt.csv",
+    "results/anchor_checks.json"
+  ],
+  "integrity": {
+    "cdc_1994_1999_rows": 2191,
+    "distinct_dates": 7670,
+    "expected_dates": 7670,
+    "extra_dates": 0,
+    "harm_rows": 7670,
+    "missing_dates": 0,
+    "negative_births": 0,
+    "ssa_rows": 5479,
+    "weekday_mismatch": 0
+  },
+  "method": "csv + statistics means; OLS solved from normal equations; rescans raw draw columns; own percentile code",
+  "overlap_rows": 1461,
+  "placebo": {
+    "constant_flags": {
+      "A": true,
+      "B": false,
+      "C": false,
+      "D": false,
+      "E": true,
+      "X1": true,
+      "X2": true,
+      "X3": false,
+      "X4": true
+    },
+    "constant_verdict": "contradicted",
+    "shuffle_scan_200_counts": {
+      "cannot_tell": 64,
+      "contradicted": 133,
+      "no_material_difference": 3
+    },
+    "shuffled_flags": {
+      "A": false,
+      "B": false,
+      "C": false,
+      "D": false,
+      "E": false,
+      "X1": false,
+      "X2": true,
+      "X3": true,
+      "X4": true
+    },
+    "shuffled_seed": 2009,
+    "shuffled_verdict": "contradicted"
+  },
+  "point_fits": {
+    "broken": {
+      "aicc": -15.49804540062377,
+      "c": 2007,
+      "level": 39.199634723574654,
+      "r2": 0.982825522413411,
+      "slope_after": -0.4193793611734949,
+      "slope_before": 1.0099855877117825,
+      "sse": 6.089221711604952
+    },
+    "post2010": {
+      "intercept": 37.264336336954344,
+      "r2": 0.9878051721472174,
+      "slope": -0.8668110176461369,
+      "sse": 0.09275839465825511
+    },
+    "quadratic": {
+      "a": 35.24979599952356,
+      "aicc": 1.6681691409082597,
+      "b": 0.7577997844926401,
+      "concave": true,
+      "fitted_vertex": 37.88193448574305,
+      "q": -0.0545431515461308,
+      "r2": 0.954943284899374,
+      "sse": 15.974886366183842,
+      "vertex": 2009.4467913295377
+    },
+    "straight": {
+      "aicc": 33.4541176195603,
+      "r2": 0.766715770260916,
+      "slope": 0.5941703298542476,
+      "sse": 82.71106876703516
+    }
+  },
+  "schemes": {
+    "block": {
+      "breakpoint_ci": [
+        2006,
+        2009,
+        2007
+      ],
+      "breakpoint_modal": 2007,
+      "breakpoint_modal_freq": 0.4915,
+      "concave_fraction": 1.0,
+      "fall_2010_2014": {
+        "hi": 4.214972601849201,
+        "lo": 2.5202305455503584,
+        "median": 3.3199589830317286,
+        "n": 2000
+      },
+      "fraction_rows_slope_after_negative": 1.0,
+      "n_draws": 2000,
+      "p_b2_negative": 1.0,
+      "p_peak_2009": 0.4655,
+      "p_peak_2009_2010": 0.9355,
+      "p_peak_2010": 0.47,
+      "slope_post2010": {
+        "hi": -0.6678392660210541,
+        "lo": -1.0749540632441614,
+        "median": -0.8639868891989495,
+        "n": 2000
+      },
+      "vertex": {
+        "hi": 2009.9644314468394,
+        "lo": 2008.9974077448508,
+        "median": 2009.451755453979,
+        "n": 2000
+      }
+    },
+    "block_alt": {
+      "breakpoint_ci": [
+        2006,
+        2009,
+        2007
+      ],
+      "breakpoint_modal": 2007,
+      "breakpoint_modal_freq": 0.489,
+      "concave_fraction": 1.0,
+      "fall_2010_2014": {
+        "hi": 4.170864992124684,
+        "lo": 2.48962515688791,
+        "median": 3.280888747021013,
+        "n": 2000
+      },
+      "fraction_rows_slope_after_negative": 1.0,
+      "n_draws": 2000,
+      "p_b2_negative": 1.0,
+      "p_peak_2009": 0.5495,
+      "p_peak_2009_2010": 0.9345,
+      "p_peak_2010": 0.385,
+      "slope_post2010": {
+        "hi": -0.6695910618348437,
+        "lo": -1.0419094032532594,
+        "median": -0.8444224253688524,
+        "n": 2000
+      },
+      "vertex": {
+        "hi": 2009.9508726266915,
+        "lo": 2008.9408976253594,
+        "median": 2009.423602042489,
+        "n": 2000
+      }
+    },
+    "day": {
+      "breakpoint_ci": [
+        2006,
+        2009,
+        2007
+      ],
+      "breakpoint_modal": 2007,
+      "breakpoint_modal_freq": 0.331,
+      "concave_fraction": 1.0,
+      "fall_2010_2014": {
+        "hi": 4.8271253065781465,
+        "lo": 1.8798237846935826,
+        "median": 3.322094910755574,
+        "n": 2000
+      },
+      "fraction_rows_slope_after_negative": 1.0,
+      "n_draws": 2000,
+      "p_b2_negative": 1.0,
+      "p_peak_2009": 0.3465,
+      "p_peak_2009_2010": 0.716,
+      "p_peak_2010": 0.3695,
+      "slope_post2010": {
+        "hi": -0.5224840669598534,
+        "lo": -1.2112719062441097,
+        "median": -0.8649068594060737,
+        "n": 2000
+      },
+      "vertex": {
+        "hi": 2010.3519469489643,
+        "lo": 2008.6821709914304,
+        "median": 2009.4842482503352,
+        "n": 2000
+      }
+    }
+  },
+  "synthetic_verdict_cases": {
+    "cases": 8,
+    "details": [
+      {
+        "expected": "reversal_supported",
+        "got": "reversal_supported",
+        "name": "reversal_supported_all_flags",
+        "pass": true
+      },
+      {
+        "expected": "contradicted",
+        "got": "contradicted",
+        "name": "contradicted_X1_priority_over_support",
+        "pass": true
+      },
+      {
+        "expected": "contradicted",
+        "got": "contradicted",
+        "name": "contradicted_X3_b2_point_zero_boundary",
+        "pass": true
+      },
+      {
+        "expected": "contradicted",
+        "got": "contradicted",
+        "name": "contradicted_X4_fall_ci_hi_zero_boundary",
+        "pass": true
+      },
+      {
+        "expected": "contradicted",
+        "got": "contradicted",
+        "name": "contradicted_X2_slope_lo_zero_boundary",
+        "pass": true
+      },
+      {
+        "expected": "cannot_tell",
+        "got": "cannot_tell",
+        "name": "cannot_tell_crossing_slope_ci",
+        "pass": true
+      },
+      {
+        "expected": "no_material_difference",
+        "got": "no_material_difference",
+        "name": "no_material_difference_Fp_below_one",
+        "pass": true
+      },
+      {
+        "expected": "contradicted",
+        "got": "contradicted",
+        "name": "contradicted_priority_over_no_material_difference",
+        "pass": true
+      }
+    ],
+    "passed": 8
+  },
+  "unit_tests": {
+    "ok": true,
+    "ran": 22
+  },
+  "verdicts": {
+    "block": {
+      "flags": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "verdict": "reversal_supported"
+    },
+    "block_alt": {
+      "flags": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "verdict": "reversal_supported"
+    },
+    "day": {
+      "flags": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "verdict": "reversal_supported"
+    }
+  }
+}

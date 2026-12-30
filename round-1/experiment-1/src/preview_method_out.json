@@ -1,0 +1,5412 @@
+{
+  "metadata": {
+    "method_name": "weekend_birth_gap_turning_point_bootstrap",
+    "question": "Did the weekday–weekend birth gap peak in 2009–2010 and fall by 2014, rather than keep rising?",
+    "user_request_question": "Are fewer babies born on weekends than on weekdays in the United States, and has that gap grown since 1994?",
+    "summary": "The weekday-weekend birth gap in the United States, measured as G = 100*(W-E)/W percent from per-date weekday and weekend means, rose from 26.63% in 1994 to 38.88% in both 2009 and 2010, then fell to ...",
+    "text_source": "docs/result_text.json",
+    "verdict": "reversal_supported",
+    "verdict_definition": {
+      "rule": "if any X1-X4 -> contradicted; elif A and B and C and D and E -> reversal_supported; elif Fp < 1.0 -> no_material_difference; else -> cannot_tell",
+      "thresholds": {
+        "p_peak_min": 0.5,
+        "concave_fraction_min": 0.5,
+        "vertex_window": [
+          2009,
+          2010
+        ],
+        "slope_hi_max": 0.0,
+        "Fp_min": 1.0,
+        "fall_lo_min": 0.0,
+        "p_b2neg_min": 0.5
+      },
+      "flags": {
+        "A": "p_peak_2009_2010 >= 0.5",
+        "B": "vertex CI [ci_2.5, ci_97.5] intersects [2009, 2010] and concave_fraction >= 0.5",
+        "C": "slope_post2010 ci_97.5 < 0.0",
+        "D": "Fp = G2010 - G2014 >= 1.0 and fall_2010_2014 ci_2.5 > 0.0",
+        "E": "b2_point < 0.0 and p_b2_negative >= 0.5",
+        "X1": "g2014 >= max(g2009, g2010)",
+        "X2": "slope_post2010 ci_2.5 >= 0.0",
+        "X3": "b2_point >= 0.0",
+        "X4": "fall_2010_2014 ci_97.5 <= 0.0"
+      },
+      "grid_min_years": 21,
+      "notes": "Point values g2009/g2010/g2014/b2_point come from the harmonized annual series and broken-line fit; boot percentiles come from day/block/block_alt bootstrap summaries. block_alt is diagnostic only and..."
+    },
+    "anchors": {
+      "1994": {
+        "n_dates": 365,
+        "n_weekday": 260,
+        "n_weekend": 105,
+        "total_births": 3952767,
+        "weekday_total": 3049283,
+        "weekend_total": 903484,
+        "W": 11728.011538461538,
+        "E": 8604.609523809524,
+        "G": 26.63198279102083,
+        "sd_weekday": 725.8437906054983,
+        "sd_weekend": 496.33587215246484,
+        "se_diff": 66.12508525072552,
+        "sd_weekday_pop": 724.4465924079424,
+        "sd_weekend_pop": 493.96671365084035,
+        "se_diff_pop": 65.89680314359788
+      },
+      "2009": {
+        "n_dates": 365,
+        "n_weekday": 261,
+        "n_weekend": 104,
+        "total_births": 4190991,
+        "weekday_total": 3370169,
+        "weekend_total": 820822,
+        "W": 12912.524904214559,
+        "E": 7892.5192307692305,
+        "G": 38.87702607107331,
+        "sd_weekday": 1102.7782835396358,
+        "sd_weekend": 601.5824113825465,
+        "se_diff": 90.21798331470745,
+        "sd_weekday_pop": 1100.6636540128131,
+        "sd_weekend_pop": 598.6832021639278,
+        "se_diff_pop": 89.93315486892533
+      },
+      "2010": {
+        "n_dates": 365,
+        "n_weekday": 261,
+        "n_weekend": 104,
+        "total_births": 4055975,
+        "weekday_total": 3261638,
+        "weekend_total": 794337,
+        "W": 12496.697318007662,
+        "E": 7637.8557692307695,
+        "G": 38.881005317903735,
+        "sd_weekday": 969.9644781127149,
+        "sd_weekend": 588.8837295737454,
+        "se_diff": 83.30173350714614,
+        "sd_weekday_pop": 968.104525340701,
+        "sd_weekend_pop": 586.0457191778778,
+        "se_diff_pop": 83.0259326670831
+      },
+      "2014": {
+        "n_dates": 365,
+        "n_weekday": 261,
+        "n_weekend": 104,
+        "total_births": 4010532,
+        "weekday_total": 3191016,
+        "weekend_total": 819516,
+        "W": 12226.114942528735,
+        "E": 7879.961538461538,
+        "G": 35.54811503488351,
+        "sd_weekday": 928.5768195547009,
+        "sd_weekend": 578.1544444291198,
+        "se_diff": 80.7324083050079,
+        "sd_weekday_pop": 926.7962295758605,
+        "sd_weekend_pop": 575.3681417324999,
+        "se_diff_pop": 80.46216254803159
+      },
+      "sd_ddof_note": "sd_weekday, sd_weekend, se_diff use ddof=1 (primary per plan); sd_weekday_pop, sd_weekend_pop, se_diff_pop use ddof=0 and match the quoted 968.1/586.0/83.0 reference for 2010; see deviations",
+      "calibration_overlap_abs_diff": [
+        0.16098403053619137,
+        0.20841675016996675,
+        0.2799887771352232
+      ],
+      "model_fits": {
+        "straight_slope_pp_per_year": 0.5941703298542484,
+        "straight_intercept_u_pp": 33.37260253381087,
+        "straight_SSE": 82.71106876703516,
+        "straight_R2": 0.766715770260916,
+        "quadratic_intercept_u_pp": 35.24979599952356,
+        "quadratic_linear_b": 0.7577997844926413,
+        "quadratic_q": -0.05454315154613121,
+        "quadratic_vertex_year": 2009.4467913295375,
+        "quadratic_concave": true,
+        "quadratic_fitted_at_vertex_pp": 37.88193448574304,
+        "quadratic_SSE": 15.97488636618383,
+        "quadratic_R2": 0.954943284899374,
+        "broken_best_c": 2007,
+        "broken_level_at_break_pp": 39.19963472357463,
+        "broken_slope_before_pp_per_year": 1.009985587711782,
+        "broken_slope_after_pp_per_year": -0.41937936117349695,
+        "broken_SSE": 6.08922171160497,
+        "broken_R2": 0.9828255224134109,
+        "post_2010_slope_pp_per_year": -0.8668110176461324,
+        "post_2010_SSE": 0.0927583946582532
+      },
+      "endpoint_differences": {
+        "d_1994_to_2009": 12.245043280052478,
+        "d_1994_to_2010": 12.249022526882904,
+        "d_2009_to_2010": 0.003979246830425609,
+        "d_2009_to_2014": -3.328911036189801,
+        "d_2010_to_2014": -3.3328902830202267,
+        "d_1994_to_2014": 8.916132243862677,
+        "fall_2010_to_2014_pp": 3.3328902830202267
+      },
+      "peak_point": {
+        "point_peak_year": 2010,
+        "max_2009_2010_pp": 38.881005317903735,
+        "g2009": 38.87702607107331,
+        "g2010": 38.881005317903735,
+        "g2014": 35.54811503488351,
+        "g2014_minus_max_2009_2010": -3.3328902830202267
+      },
+      "context": {
+        "weekend_mean_2010": 7637.8557692307695,
+        "weekend_mean_2014": 7879.961538461538,
+        "weekend_mean_pct_change": 3.1698133160106945,
+        "total_2010": 4055975,
+        "total_2014": 4010532,
+        "total_pct_change": -1.1203964521477539,
+        "weekday_pct_change_by_name": {
+          "Monday": 0.43827611395179655,
+          "Tuesday": -2.372675792834611,
+          "Wednesday": -4.688267832100912,
+          "Thursday": -3.853678898038171,
+          "Friday": -0.10387092990410407,
+          "Saturday": 3.3550874124212093,
+          "Sunday": 2.9611347715172043
+        }
+      }
+    },
+    "point_fits": {
+      "measure": {
+        "formula": "G = 100*(W-E)/W with per-date means",
+        "definition": "W = mean daily births on weekday dates (ISO Mon-Fri, dow 1..5); E = mean daily births on weekend dates (ISO Sat-Sun, dow 6..7); G = 100*(W-E)/W is the percentage gap of the weekend per-date mean below...",
+        "units": "percentage points"
+      },
+      "years": {
+        "n": 21,
+        "first": 1994,
+        "last": 2014
+      },
+      "coordinate": {
+        "t": "calendar year",
+        "u": "t - 2002.5"
+      },
+      "straight_line": {
+        "k": 2,
+        "model": "no-turning-point baseline",
+        "intercept_u_pp": 33.37260253381087,
+        "slope_pp_per_year": 0.5941703298542484,
+        "SSE": 82.71106876703516,
+        "R2": 0.766715770260916,
+        "AICc": 33.4541176195603
+      },
+      "quadratic": {
+        "k": 3,
+        "intercept_u_pp": 35.24979599952356,
+        "linear_b": 0.7577997844926413,
+        "quadratic_q": -0.05454315154613121,
+        "curvature_q": -0.05454315154613121,
+        "vertex_year": 2009.4467913295375,
+        "concave": true,
+        "fitted_at_vertex_pp": 37.88193448574304,
+        "SSE": 15.97488636618383,
+        "R2": 0.954943284899374,
+        "AICc": 1.668169140908241
+      },
+      "broken_line": {
+        "k": 4,
+        "candidate_years": [
+          1996,
+          1997,
+          1998
+        ],
+        "best_c": 2007,
+        "tied_c": [
+          2007
+        ],
+        "level_at_break_pp": 39.19963472357463,
+        "slope_before_pp_per_year": 1.009985587711782,
+        "slope_after_pp_per_year": -0.41937936117349695,
+        "SSE": 6.08922171160497,
+        "R2": 0.9828255224134109,
+        "AICc": -15.49804540062371,
+        "candidate_fits": [
+          {
+            "c": 1996,
+            "level": 30.152635237098323,
+            "slope_before": 1.9854733324243763,
+            "slope_after": 0.5397198749628385,
+            "SSE": 75.43879084872064,
+            "R2": 0.7872270244124123
+          },
+          {
+            "c": 1997,
+            "level": 31.108719861460116,
+            "slope_before": 1.7655668286764583,
+            "slope_after": 0.5022960946525082,
+            "SSE": 69.60434923506192,
+            "R2": 0.8036829019399253
+          },
+          {
+            "c": 1998,
+            "level": 32.04050215127491,
+            "slope_before": 1.6004199062102764,
+            "slope_after": 0.4609902388659398,
+            "SSE": 63.60189176615403,
+            "R2": 0.8206126634343611
+          }
+        ],
+        "skipped_c": []
+      },
+      "post_2010_slope": {
+        "n": 5,
+        "k": 2,
+        "intercept_at_2012_pp": 37.26433633695433,
+        "slope_pp_per_year": -0.8668110176461324,
+        "SSE": 0.0927583946582532,
+        "R2": 0.9878051721472177
+      },
+      "endpoint_differences": {
+        "d_1994_to_2009": 12.245043280052478,
+        "d_1994_to_2010": 12.249022526882904,
+        "d_2009_to_2010": 0.003979246830425609,
+        "d_2009_to_2014": -3.328911036189801,
+        "d_2010_to_2014": -3.3328902830202267,
+        "d_1994_to_2014": 8.916132243862677,
+        "fall_2010_to_2014_pp": 3.3328902830202267
+      },
+      "peak_point": {
+        "point_peak_year": 2010,
+        "max_2009_2010_pp": 38.881005317903735,
+        "g2009": 38.87702607107331,
+        "g2010": 38.881005317903735,
+        "g2014": 35.54811503488351,
+        "g2014_minus_max_2009_2010": -3.3328902830202267
+      },
+      "point_quantities_for_verdict": {
+        "g1994": 26.63198279102083,
+        "g2009": 38.87702607107331,
+        "g2010": 38.881005317903735,
+        "g2014": 35.54811503488351,
+        "Fp": 3.3328902830202267,
+        "b2_point": -0.41937936117349695,
+        "peak_point_window_max": 38.881005317903735
+      },
+      "context": {
+        "weekday_context_2010_2014": {
+          "per_weekday_means_by_dow": {
+            "1": {
+              "dow": 1,
+              "name": "Monday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 52,
+              "mean_2010": 11820.788461538461,
+              "mean_2014": 11872.596153846154,
+              "pct_change": 0.43827611395179655,
+              "total_2010": 614681,
+              "total_2014": 617375,
+              "total_pct_change": 0.43827611395179655
+            },
+            "2": {
+              "dow": 2,
+              "name": "Tuesday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 52,
+              "mean_2010": 13033.807692307691,
+              "mean_2014": 12724.557692307691,
+              "pct_change": -2.372675792834611,
+              "total_2010": 677758,
+              "total_2014": 661677,
+              "total_pct_change": -2.372675792834611
+            },
+            "3": {
+              "dow": 3,
+              "name": "Wednesday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 53,
+              "mean_2010": 12840.26923076923,
+              "mean_2014": 12238.283018867925,
+              "pct_change": -4.688267832100912,
+              "total_2010": 667694,
+              "total_2014": 648629,
+              "total_pct_change": -2.855349905795168
+            },
+            "4": {
+              "dow": 4,
+              "name": "Thursday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 52,
+              "mean_2010": 12669.711538461539,
+              "mean_2014": 12181.461538461539,
+              "pct_change": -3.853678898038171,
+              "total_2010": 658825,
+              "total_2014": 633436,
+              "total_pct_change": -3.853678898038171
+            },
+            "5": {
+              "dow": 5,
+              "name": "Friday",
+              "n_dates_2010": 53,
+              "n_dates_2014": 52,
+              "mean_2010": 12126.037735849057,
+              "mean_2014": 12113.442307692309,
+              "pct_change": -0.10387092990410407,
+              "total_2010": 642680,
+              "total_2014": 629899,
+              "total_pct_change": -1.9887035538681763
+            },
+            "6": {
+              "dow": 6,
+              "name": "Saturday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 52,
+              "mean_2010": 8091.615384615385,
+              "mean_2014": 8363.096153846154,
+              "pct_change": 3.3550874124212093,
+              "total_2010": 420764,
+              "total_2014": 434881,
+              "total_pct_change": 3.3550874124212093
+            },
+            "7": {
+              "dow": 7,
+              "name": "Sunday",
+              "n_dates_2010": 52,
+              "n_dates_2014": 52,
+              "mean_2010": 7184.096153846154,
+              "mean_2014": 7396.826923076923,
+              "pct_change": 2.9611347715172043,
+              "total_2010": 373573,
+              "total_2014": 384635,
+              "total_pct_change": 2.9611347715172043
+            }
+          },
+          "weekday_total_per_date_change_by_name": {
+            "Monday": {
+              "dow": 1,
+              "total_2010": 614681,
+              "total_2014": 617375,
+              "pct_change": 0.43827611395179655
+            },
+            "Tuesday": {
+              "dow": 2,
+              "total_2010": 677758,
+              "total_2014": 661677,
+              "pct_change": -2.372675792834611
+            },
+            "Wednesday": {
+              "dow": 3,
+              "total_2010": 667694,
+              "total_2014": 648629,
+              "pct_change": -2.855349905795168
+            },
+            "Thursday": {
+              "dow": 4,
+              "total_2010": 658825,
+              "total_2014": 633436,
+              "pct_change": -3.853678898038171
+            },
+            "Friday": {
+              "dow": 5,
+              "total_2010": 642680,
+              "total_2014": 629899,
+              "pct_change": -1.9887035538681763
+            },
+            "Saturday": {
+              "dow": 6,
+              "total_2010": 420764,
+              "total_2014": 434881,
+              "pct_change": 3.3550874124212093
+            },
+            "Sunday": {
+              "dow": 7,
+              "total_2010": 373573,
+              "total_2014": 384635,
+              "pct_change": 2.9611347715172043
+            }
+          }
+        },
+        "totals": {
+          "total_2010": 4055975,
+          "total_2014": 4010532,
+          "pct_change": -1.1203964521477539
+        },
+        "weekend_mean": {
+          "mean_2010": 7637.8557692307695,
+          "mean_2014": 7879.961538461538,
+          "pct_change": 3.1698133160106945
+        },
+        "weekday_clause_note": "not evaluated"
+      },
+      "anchors_check": {
+        "anchor_cdc_rows": {
+          "name": "anchor_cdc_rows",
+          "reference": 3652,
+          "computed": 3652,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_ssa_rows": {
+          "name": "anchor_ssa_rows",
+          "reference": 5479,
+          "computed": 5479,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_rows": {
+          "name": "anchor_harmonized_rows",
+          "reference": 7670,
+          "computed": 7670,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_cdc_part_1994_1999": {
+          "name": "anchor_harmonized_cdc_part_1994_1999",
+          "reference": 2191,
+          "computed": 2191,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_ssa_part_2000_2014": {
+          "name": "anchor_harmonized_ssa_part_2000_2014",
+          "reference": 5479,
+          "computed": 5479,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_overlap_2000_2003": {
+          "name": "anchor_overlap_2000_2003",
+          "reference": 1461,
+          "computed": 1461,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_years": {
+          "name": "anchor_harmonized_years",
+          "reference": 21,
+          "computed": 21,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_calendar_mismatches": {
+          "name": "anchor_harmonized_calendar_mismatches",
+          "reference": 0,
+          "computed": 0,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_column_calendar_mismatches": {
+          "name": "anchor_column_calendar_mismatches",
+          "reference": 0,
+          "computed": 0,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_duplicates": {
+          "name": "anchor_harmonized_duplicates",
+          "reference": 0,
+          "computed": 0,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_harmonized_missing": {
+          "name": "anchor_harmonized_missing",
+          "reference": 0,
+          "computed": 0,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_1994_n_weekday": {
+          "name": "anchor_1994_n_weekday",
+          "reference": 260,
+          "computed": 260,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_1994_n_weekend": {
+          "name": "anchor_1994_n_weekend",
+          "reference": 105,
+          "computed": 105,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_1994_W": {
+          "name": "anchor_1994_W",
+          "reference": 11728.0115,
+          "computed": 11728.011538461538,
+          "diff": 3.84615377697628e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_1994_E": {
+          "name": "anchor_1994_E",
+          "reference": 8604.6095,
+          "computed": 8604.609523809524,
+          "diff": 2.380952355451882e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_1994_G": {
+          "name": "anchor_1994_G",
+          "reference": 26.631983,
+          "computed": 26.63198279102083,
+          "diff": -2.0897916996887034e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "G in pp (->26.63%), tolerance 0.02 pp"
+        },
+        "anchor_1994_sd_weekday_ddof1": {
+          "name": "anchor_1994_sd_weekday_ddof1",
+          "reference": 725.844,
+          "computed": 725.8437906054983,
+          "diff": -0.00020939450178047991,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=1 primary"
+        },
+        "anchor_1994_sd_weekend_ddof1": {
+          "name": "anchor_1994_sd_weekend_ddof1",
+          "reference": 496.336,
+          "computed": 496.33587215246484,
+          "diff": -0.0001278475351682573,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=1 primary"
+        },
+        "anchor_2009_G": {
+          "name": "anchor_2009_G",
+          "reference": 38.877026,
+          "computed": 38.87702607107331,
+          "diff": 7.107330901590103e-08,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "G in pp, tolerance 0.02 pp"
+        },
+        "anchor_2010_n_weekday": {
+          "name": "anchor_2010_n_weekday",
+          "reference": 261,
+          "computed": 261,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_2010_n_weekend": {
+          "name": "anchor_2010_n_weekend",
+          "reference": 104,
+          "computed": 104,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        "anchor_2010_W": {
+          "name": "anchor_2010_W",
+          "reference": 12496.6973,
+          "computed": 12496.697318007662,
+          "diff": 1.800766222004313e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_2010_E": {
+          "name": "anchor_2010_E",
+          "reference": 7637.8558,
+          "computed": 7637.8557692307695,
+          "diff": -3.076923076150706e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_2010_G": {
+          "name": "anchor_2010_G",
+          "reference": 38.881005,
+          "computed": 38.881005317903735,
+          "diff": 3.1790373355988777e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "G in pp (->38.88%), tolerance 0.02 pp"
+        },
+        "anchor_2010_total_births": {
+          "name": "anchor_2010_total_births",
+          "reference": 4055975,
+          "computed": 4055975,
+          "diff": 0.0,
+          "tolerance": 500.0,
+          "pass": true,
+          "status": "pass",
+          "note": "total births; tolerance 500 births"
+        },
+        "anchor_2010_sd_weekday_ddof1": {
+          "name": "anchor_2010_sd_weekday_ddof1",
+          "reference": 969.964,
+          "computed": 969.9644781127149,
+          "diff": 0.0004781127148589803,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=1 primary SD"
+        },
+        "anchor_2010_sd_weekend_ddof1": {
+          "name": "anchor_2010_sd_weekend_ddof1",
+          "reference": 588.884,
+          "computed": 588.8837295737454,
+          "diff": -0.00027042625458761904,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=1 primary SD"
+        },
+        "anchor_2010_se_diff_ddof1": {
+          "name": "anchor_2010_se_diff_ddof1",
+          "reference": 83.302,
+          "computed": 83.30173350714614,
+          "diff": -0.00026649285386781685,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=1 primary SE of mean difference"
+        },
+        "anchor_2010_sd_weekday_pop_ddof0": {
+          "name": "anchor_2010_sd_weekday_pop_ddof0",
+          "reference": 968.1045,
+          "computed": 968.104525340701,
+          "diff": 2.534070097226504e-05,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=0 population SD (added column)"
+        },
+        "anchor_2010_sd_weekend_pop_ddof0": {
+          "name": "anchor_2010_sd_weekend_pop_ddof0",
+          "reference": 586.0457,
+          "computed": 586.0457191778778,
+          "diff": 1.9177877788933984e-05,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=0 population SD (added column)"
+        },
+        "anchor_2010_se_diff_pop_ddof0": {
+          "name": "anchor_2010_se_diff_pop_ddof0",
+          "reference": 83.0259,
+          "computed": 83.0259326670831,
+          "diff": 3.2667083104342964e-05,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "ddof=0 population SE (added column)"
+        },
+        "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary": {
+          "name": "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary",
+          "reference": 968.1,
+          "computed": 969.9644781127149,
+          "diff": 1.8644781127148917,
+          "tolerance": 0.5,
+          "pass": false,
+          "status": "discrepancy",
+          "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 968.1 matches ddof=0 population SD 968.1045; spec formula says ddof=1 -> 969.964 (diff 1.864). ddof=1 kept as primary; ddof0 column added."
+        },
+        "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary": {
+          "name": "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary",
+          "reference": 586.0,
+          "computed": 588.8837295737454,
+          "diff": 2.883729573745427,
+          "tolerance": 0.5,
+          "pass": false,
+          "status": "discrepancy",
+          "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 586.0 matches ddof=0 population SD 586.0457; spec formula says ddof=1 -> 588.884 (diff 2.884). ddof=1 kept as primary; ddof0 column added."
+        },
+        "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary": {
+          "name": "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary",
+          "reference": 83.0,
+          "computed": 83.30173350714614,
+          "diff": 0.3017335071461389,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "discrepancy",
+          "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 83.0 matches ddof=0 population SE 83.0259; ddof=1 primary gives 83.302 (diff 0.302, still within 0.5-birth tolerance)."
+        },
+        "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof0_pop": {
+          "name": "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof0_pop",
+          "reference": 968.1,
+          "computed": 968.104525340701,
+          "diff": 0.004525340700979541,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "plan-quoted reference matches ddof=0 population SD (diff 0.0045)"
+        },
+        "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof0_pop": {
+          "name": "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof0_pop",
+          "reference": 586.0,
+          "computed": 586.0457191778778,
+          "diff": 0.045719177877799666,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "plan-quoted reference matches ddof=0 population SD (diff 0.0457)"
+        },
+        "anchor_2010_se_diff_plan_quoted_ref_vs_ddof0_pop": {
+          "name": "anchor_2010_se_diff_plan_quoted_ref_vs_ddof0_pop",
+          "reference": 83.0,
+          "computed": 83.0259326670831,
+          "diff": 0.02593266708309727,
+          "tolerance": 0.5,
+          "pass": true,
+          "status": "pass",
+          "note": "plan-quoted reference matches ddof=0 population SE (diff 0.0259)"
+        },
+        "anchor_2014_W": {
+          "name": "anchor_2014_W",
+          "reference": 12226.1149,
+          "computed": 12226.114942528735,
+          "diff": 4.252873441146221e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_2014_E": {
+          "name": "anchor_2014_E",
+          "reference": 7879.9615,
+          "computed": 7879.961538461538,
+          "diff": 3.84615377697628e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_2014_G": {
+          "name": "anchor_2014_G",
+          "reference": 35.548115,
+          "computed": 35.54811503488351,
+          "diff": 3.488350586167144e-08,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "G in pp (->35.55%), tolerance 0.02 pp"
+        },
+        "anchor_2014_total_births": {
+          "name": "anchor_2014_total_births",
+          "reference": 4010532,
+          "computed": 4010532,
+          "diff": 0.0,
+          "tolerance": 500.0,
+          "pass": true,
+          "status": "pass",
+          "note": "total births; tolerance 500 births"
+        },
+        "anchor_calibration_2000_abs_diff": {
+          "name": "anchor_calibration_2000_abs_diff",
+          "reference": 0.160984,
+          "computed": 0.16098403053619137,
+          "diff": 3.053619138104757e-08,
+          "tolerance": 0.001,
+          "pass": true,
+          "status": "pass",
+          "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+        },
+        "anchor_calibration_2001_abs_diff": {
+          "name": "anchor_calibration_2001_abs_diff",
+          "reference": 0.208417,
+          "computed": 0.20841675016996675,
+          "diff": -2.4983003324430264e-07,
+          "tolerance": 0.001,
+          "pass": true,
+          "status": "pass",
+          "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+        },
+        "anchor_calibration_2002_abs_diff": {
+          "name": "anchor_calibration_2002_abs_diff",
+          "reference": 0.279989,
+          "computed": 0.2799887771352232,
+          "diff": -2.2286477679989147e-07,
+          "tolerance": 0.001,
+          "pass": true,
+          "status": "pass",
+          "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+        },
+        "anchor_calibration_2003_abs_diff": {
+          "name": "anchor_calibration_2003_abs_diff",
+          "reference": 0.273964,
+          "computed": 0.2739636906135132,
+          "diff": -3.093864867631524e-07,
+          "tolerance": 0.001,
+          "pass": true,
+          "status": "pass",
+          "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+        },
+        "anchor_straight_slope_pp_per_year": {
+          "name": "anchor_straight_slope_pp_per_year",
+          "reference": 0.59417033,
+          "computed": 0.5941703298542484,
+          "diff": -1.4575152196272256e-10,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "slope tolerance 0.005 pp/yr"
+        },
+        "anchor_straight_intercept_u_pp": {
+          "name": "anchor_straight_intercept_u_pp",
+          "reference": 33.372603,
+          "computed": 33.37260253381087,
+          "diff": -4.6618912818985336e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_straight_SSE": {
+          "name": "anchor_straight_SSE",
+          "reference": 82.711069,
+          "computed": 82.71106876703516,
+          "diff": -2.3296483675494528e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "SSE tolerance 0.1 pp^2"
+        },
+        "anchor_straight_R2": {
+          "name": "anchor_straight_R2",
+          "reference": 0.766716,
+          "computed": 0.766715770260916,
+          "diff": -2.297390839789415e-07,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "R2 tolerance 0.005"
+        },
+        "anchor_quadratic_intercept_u_pp": {
+          "name": "anchor_quadratic_intercept_u_pp",
+          "reference": 35.249796,
+          "computed": 35.24979599952356,
+          "diff": -4.7644022060922e-10,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_quadratic_linear_b": {
+          "name": "anchor_quadratic_linear_b",
+          "reference": 0.75779978,
+          "computed": 0.7577997844926413,
+          "diff": 4.492641259012942e-09,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "slope tolerance 0.005 pp/yr"
+        },
+        "anchor_quadratic_q": {
+          "name": "anchor_quadratic_q",
+          "reference": -0.05454315,
+          "computed": -0.05454315154613121,
+          "diff": -1.5461312091735735e-09,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "quadratic coefficient tolerance 0.005"
+        },
+        "anchor_quadratic_vertex_year": {
+          "name": "anchor_quadratic_vertex_year",
+          "reference": 2009.446791,
+          "computed": 2009.4467913295375,
+          "diff": 3.2953744266706053e-07,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "vertex tolerance 0.05 yr"
+        },
+        "anchor_quadratic_concave": {
+          "name": "anchor_quadratic_concave",
+          "reference": true,
+          "computed": true,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": "concavity q<0"
+        },
+        "anchor_quadratic_SSE": {
+          "name": "anchor_quadratic_SSE",
+          "reference": 15.974886,
+          "computed": 15.97488636618383,
+          "diff": 3.6618382992514853e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "SSE tolerance 0.1 pp^2"
+        },
+        "anchor_broken_best_c": {
+          "name": "anchor_broken_best_c",
+          "reference": 2007,
+          "computed": 2007,
+          "diff": 0.0,
+          "tolerance": 0.0,
+          "pass": true,
+          "status": "pass",
+          "note": "candidate year"
+        },
+        "anchor_broken_level_at_break_pp": {
+          "name": "anchor_broken_level_at_break_pp",
+          "reference": 39.199635,
+          "computed": 39.19963472357463,
+          "diff": -2.764253679288231e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_broken_slope_before": {
+          "name": "anchor_broken_slope_before",
+          "reference": 1.009986,
+          "computed": 1.009985587711782,
+          "diff": -4.122882180102039e-07,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "slope tolerance 0.005 pp/yr"
+        },
+        "anchor_broken_slope_after": {
+          "name": "anchor_broken_slope_after",
+          "reference": -0.419379,
+          "computed": -0.41937936117349695,
+          "diff": -3.6117349694331224e-07,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "slope tolerance 0.005 pp/yr"
+        },
+        "anchor_broken_SSE": {
+          "name": "anchor_broken_SSE",
+          "reference": 6.089222,
+          "computed": 6.08922171160497,
+          "diff": -2.8839503052324744e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "SSE tolerance 0.1 pp^2"
+        },
+        "anchor_broken_candidate_c2008_SSE": {
+          "name": "anchor_broken_candidate_c2008_SSE",
+          "reference": 6.40851,
+          "computed": 6.408509505854955,
+          "diff": -4.941450448825435e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+        },
+        "anchor_broken_candidate_c2006_SSE": {
+          "name": "anchor_broken_candidate_c2006_SSE",
+          "reference": 7.19551,
+          "computed": 7.195514048327,
+          "diff": 4.0483270007385386e-06,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+        },
+        "anchor_broken_candidate_c2009_SSE": {
+          "name": "anchor_broken_candidate_c2009_SSE",
+          "reference": 7.81237,
+          "computed": 7.812370777486713,
+          "diff": 7.774867132326335e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+        },
+        "anchor_post_2010_slope_pp_per_year": {
+          "name": "anchor_post_2010_slope_pp_per_year",
+          "reference": -0.866811,
+          "computed": -0.8668110176461324,
+          "diff": -1.7646132444149032e-08,
+          "tolerance": 0.005,
+          "pass": true,
+          "status": "pass",
+          "note": "slope tolerance 0.005 pp/yr"
+        },
+        "anchor_post_2010_SSE": {
+          "name": "anchor_post_2010_SSE",
+          "reference": 0.092758,
+          "computed": 0.0927583946582532,
+          "diff": 3.9465825320272874e-07,
+          "tolerance": 0.1,
+          "pass": true,
+          "status": "pass",
+          "note": "SSE tolerance 0.1 pp^2"
+        },
+        "anchor_endpoint_d_1994_to_2009": {
+          "name": "anchor_endpoint_d_1994_to_2009",
+          "reference": 12.245043,
+          "computed": 12.245043280052478,
+          "diff": 2.8005247720841453e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_d_1994_to_2010": {
+          "name": "anchor_endpoint_d_1994_to_2010",
+          "reference": 12.249023,
+          "computed": 12.249022526882904,
+          "diff": -4.7311709572284144e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_d_2009_to_2010": {
+          "name": "anchor_endpoint_d_2009_to_2010",
+          "reference": 0.003979,
+          "computed": 0.003979246830425609,
+          "diff": 2.4683042560910695e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_d_2009_to_2014": {
+          "name": "anchor_endpoint_d_2009_to_2014",
+          "reference": -3.328911,
+          "computed": -3.328911036189801,
+          "diff": -3.6189800933783545e-08,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_d_2010_to_2014": {
+          "name": "anchor_endpoint_d_2010_to_2014",
+          "reference": -3.33289,
+          "computed": -3.3328902830202267,
+          "diff": -2.830202268100379e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_d_1994_to_2014": {
+          "name": "anchor_endpoint_d_1994_to_2014",
+          "reference": 8.916132,
+          "computed": 8.916132243862677,
+          "diff": 2.438626776068986e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_endpoint_fall_2010_to_2014_pp": {
+          "name": "anchor_endpoint_fall_2010_to_2014_pp",
+          "reference": 3.33289,
+          "computed": 3.3328902830202267,
+          "diff": 2.830202268100379e-07,
+          "tolerance": 0.02,
+          "pass": true,
+          "status": "pass",
+          "note": "pp tolerance 0.02"
+        },
+        "anchor_context_weekend_mean_2010": {
+          "name": "anchor_context_weekend_mean_2010",
+          "reference": 7637.8558,
+          "computed": 7637.8557692307695,
+          "diff": -3.076923076150706e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_context_weekend_mean_2014": {
+          "name": "anchor_context_weekend_mean_2014",
+          "reference": 7879.9615,
+          "computed": 7879.961538461538,
+          "diff": 3.84615377697628e-05,
+          "tolerance": 1.0,
+          "pass": true,
+          "status": "pass",
+          "note": "per-date mean; tolerance 1 birth"
+        },
+        "anchor_context_weekend_mean_pct_change": {
+          "name": "anchor_context_weekend_mean_pct_change",
+          "reference": 3.1698,
+          "computed": 3.1698133160106945,
+          "diff": 1.3316010694541802e-05,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_total_2010": {
+          "name": "anchor_context_total_2010",
+          "reference": 4055975,
+          "computed": 4055975,
+          "diff": 0.0,
+          "tolerance": 500.0,
+          "pass": true,
+          "status": "pass",
+          "note": "total births; tolerance 500 births"
+        },
+        "anchor_context_total_2014": {
+          "name": "anchor_context_total_2014",
+          "reference": 4010532,
+          "computed": 4010532,
+          "diff": 0.0,
+          "tolerance": 500.0,
+          "pass": true,
+          "status": "pass",
+          "note": "total births; tolerance 500 births"
+        },
+        "anchor_context_total_pct_change": {
+          "name": "anchor_context_total_pct_change",
+          "reference": -1.1204,
+          "computed": -1.1203964521477539,
+          "diff": 3.547852246210681e-06,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Monday": {
+          "name": "anchor_context_weekday_pct_change_Monday",
+          "reference": 0.44,
+          "computed": 0.43827611395179655,
+          "diff": -0.001723886048203449,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Monday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Tuesday": {
+          "name": "anchor_context_weekday_pct_change_Tuesday",
+          "reference": -2.37,
+          "computed": -2.372675792834611,
+          "diff": -0.002675792834610835,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Tuesday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Wednesday": {
+          "name": "anchor_context_weekday_pct_change_Wednesday",
+          "reference": -4.69,
+          "computed": -4.688267832100912,
+          "diff": 0.001732167899088033,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Wednesday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Thursday": {
+          "name": "anchor_context_weekday_pct_change_Thursday",
+          "reference": -3.85,
+          "computed": -3.853678898038171,
+          "diff": -0.003678898038170786,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Thursday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Friday": {
+          "name": "anchor_context_weekday_pct_change_Friday",
+          "reference": -0.1,
+          "computed": -0.10387092990410407,
+          "diff": -0.0038709299041040646,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Friday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Saturday": {
+          "name": "anchor_context_weekday_pct_change_Saturday",
+          "reference": 3.36,
+          "computed": 3.3550874124212093,
+          "diff": -0.004912587578790539,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Saturday; descriptive context only; percent change tolerance 0.05 percentage points"
+        },
+        "anchor_context_weekday_pct_change_Sunday": {
+          "name": "anchor_context_weekday_pct_change_Sunday",
+          "reference": 2.96,
+          "computed": 2.9611347715172043,
+          "diff": 0.0011347715172043138,
+          "tolerance": 0.05,
+          "pass": true,
+          "status": "pass",
+          "note": "2010->2014 per-date mean change for Sunday; descriptive context only; percent change tolerance 0.05 percentage points"
+        }
+      }
+    },
+    "bootstrap_summary": {
+      "method": "weekend_birth_gap_turning_point_bootstrap",
+      "seed": 12345,
+      "B": 2000,
+      "draws": 2000,
+      "numpy_version": "2.6.0",
+      "years": [
+        1994,
+        1995,
+        1996
+      ],
+      "schemes": {
+        "day": {
+          "scheme": "day",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.028,
+            "2006": 0.051,
+            "2007": 0.0475,
+            "2008": 0.056,
+            "2009": 0.3465,
+            "2010": 0.3695,
+            "2011": 0.1005,
+            "2012": 0.001,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.716,
+          "p_peak_2009": 0.3465,
+          "p_peak_2010": 0.3695,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2010,
+          "modal_peak_prob": 0.3695,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.1005
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.4842482503352,
+            "ci_2.5": 2008.6821709914304,
+            "ci_97.5": 2010.3519469489643
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.013,
+            "2006": 0.2165,
+            "2007": 0.331,
+            "2008": 0.227,
+            "2009": 0.1995,
+            "2010": 0.013,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.4225000000001,
+            "modal_year": 2007,
+            "modal_prob": 0.331
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8649068594060737,
+            "ci_2.5": -1.2112719062441097,
+            "ci_97.5": -0.5224840669598535
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 0.9940254822379799,
+            "ci_2.5": 0.8696212040750461,
+            "ci_97.5": 1.1225098699951859
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.49350958409860457,
+            "ci_2.5": -1.101281024618589,
+            "ci_97.5": -0.16979927697559608
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05433535594305004,
+            "ci_2.5": -0.06199261793221731,
+            "ci_97.5": -0.0475517131951808
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.322094910755574,
+            "ci_2.5": 1.8798237846935826,
+            "ci_97.5": 4.8271253065781465
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.89604003606351,
+            "ci_2.5": 37.8030565921648,
+            "ci_97.5": 39.95223279851188
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.58066985049227,
+            "ci_2.5": 34.46482573077153,
+            "ci_97.5": 36.61446419713259
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.89604003606351,
+            "ci_2.5": 37.8030565921648,
+            "ci_97.5": 39.95223279851188
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.58066985049227,
+            "ci_2.5": 34.46482573077153,
+            "ci_97.5": 36.61446419713259
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.634404056308334,
+            "ci_2.5": 25.645287438498162,
+            "ci_97.5": 27.570194982848157
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.85944082277352,
+            "ci_2.5": 37.76183899879279,
+            "ci_97.5": 39.94932931701
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 87.99791670146368,
+            "ci_2.5": 70.24395941699348,
+            "ci_97.5": 111.2544961455493
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 21.711565329646234,
+            "ci_2.5": 13.459932365063022,
+            "ci_97.5": 31.79618634960114
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 10.648207291199778,
+            "ci_2.5": 5.533058480763361,
+            "ci_97.5": 17.13720872157633
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.8681318450265918,
+            "ci_2.5": 0.07958195138094026,
+            "ci_97.5": 3.284221379393753
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.634404056308334,
+              "ci_2.5": 25.645287438498162,
+              "ci_97.5": 27.570194982848157
+            },
+            "1995": {
+              "median": 27.256717572641826,
+              "ci_2.5": 26.200344966857855,
+              "ci_97.5": 28.325243954661047
+            },
+            "1996": {
+              "median": 27.51457698517978,
+              "ci_2.5": 26.484339474016977,
+              "ci_97.5": 28.5587923729856
+            },
+            "1997": {
+              "median": 29.044669359634124,
+              "ci_2.5": 28.00003025432082,
+              "ci_97.5": 30.13811466325804
+            },
+            "1998": {
+              "median": 29.884259000776623,
+              "ci_2.5": 28.726253351718224,
+              "ci_97.5": 30.9111021416532
+            },
+            "1999": {
+              "median": 31.218805405580554,
+              "ci_2.5": 30.013113206480543,
+              "ci_97.5": 32.35550925780446
+            },
+            "2000": {
+              "median": 31.63578892147273,
+              "ci_2.5": 30.485610259841653,
+              "ci_97.5": 32.72499725960237
+            },
+            "2001": {
+              "median": 32.974622218287976,
+              "ci_2.5": 31.786827471271952,
+              "ci_97.5": 34.1381191719401
+            },
+            "2002": {
+              "median": 34.301099698122144,
+              "ci_2.5": 33.12463471867449,
+              "ci_97.5": 35.371602351794955
+            },
+            "2003": {
+              "median": 35.30535925803136,
+              "ci_2.5": 34.13653757507668,
+              "ci_97.5": 36.43034745525888
+            },
+            "2004": {
+              "median": 36.36814760108412,
+              "ci_2.5": 35.218187907029424,
+              "ci_97.5": 37.41837438668469
+            },
+            "2005": {
+              "median": 37.99928784494527,
+              "ci_2.5": 36.874696891235835,
+              "ci_97.5": 39.12827663771132
+            },
+            "2006": {
+              "median": 38.05864379063155,
+              "ci_2.5": 36.845604280576445,
+              "ci_97.5": 39.318270650658754
+            },
+            "2007": {
+              "median": 38.0301993169077,
+              "ci_2.5": 36.78500758960099,
+              "ci_97.5": 39.24840288205213
+            },
+            "2008": {
+              "median": 38.19050064310957,
+              "ci_2.5": 37.00664075934504,
+              "ci_97.5": 39.278497420720605
+            },
+            "2009": {
+              "median": 38.85944082277352,
+              "ci_2.5": 37.76183899879279,
+              "ci_97.5": 39.94932931701
+            },
+            "2010": {
+              "median": 38.89604003606351,
+              "ci_2.5": 37.8030565921648,
+              "ci_97.5": 39.95223279851188
+            },
+            "2011": {
+              "median": 38.38111881238141,
+              "ci_2.5": 37.18636230472415,
+              "ci_97.5": 39.50885705533089
+            },
+            "2012": {
+              "median": 37.1495321849959,
+              "ci_2.5": 35.900063755856245,
+              "ci_97.5": 38.283416435095134
+            },
+            "2013": {
+              "median": 36.388631434781445,
+              "ci_2.5": 35.22468251422718,
+              "ci_97.5": 37.48826321902446
+            },
+            "2014": {
+              "median": 35.58066985049227,
+              "ci_2.5": 34.46482573077153,
+              "ci_97.5": 36.61446419713259
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "day",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): wi=rng.integers(0, len(wd[y]), len(wd[y])); ki=rng.integers(0, len(wk[y]), len(wk[y])); W=wd[...",
+            "g_matrix_provided": true
+          }
+        },
+        "block": {
+          "scheme": "block",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0045,
+            "2006": 0.001,
+            "2007": 0.0065,
+            "2008": 0.0085,
+            "2009": 0.4655,
+            "2010": 0.47,
+            "2011": 0.044,
+            "2012": 0.0,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.9355,
+          "p_peak_2009": 0.4655,
+          "p_peak_2010": 0.47,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2010,
+          "modal_peak_prob": 0.47,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.044
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.451755453979,
+            "ci_2.5": 2008.9974077448508,
+            "ci_97.5": 2009.9644314468394
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0005,
+            "2006": 0.1365,
+            "2007": 0.4915,
+            "2008": 0.3055,
+            "2009": 0.066,
+            "2010": 0.0,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.3,
+            "modal_year": 2007,
+            "modal_prob": 0.4915
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8639868891989495,
+            "ci_2.5": -1.0749540632441614,
+            "ci_97.5": -0.6678392660210543
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 1.003045134509086,
+            "ci_2.5": 0.8946655898400508,
+            "ci_97.5": 1.083630046218081
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.4505139527183257,
+            "ci_2.5": -0.9467435900780276,
+            "ci_97.5": -0.2192663050517182
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05454823914614326,
+            "ci_2.5": -0.05862608126689448,
+            "ci_97.5": -0.050315546360053136
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.3199589830317286,
+            "ci_2.5": 2.5202305455503584,
+            "ci_97.5": 4.2149726018492
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87645488704922,
+            "ci_2.5": 38.35276439635962,
+            "ci_97.5": 39.359602652404
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.57424358301503,
+            "ci_2.5": 34.80319051955761,
+            "ci_97.5": 36.1464996781846
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.87645488704922,
+            "ci_2.5": 38.35276439635962,
+            "ci_97.5": 39.359602652404
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.57424358301503,
+            "ci_2.5": 34.80319051955761,
+            "ci_97.5": 36.1464996781846
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.632650193009933,
+            "ci_2.5": 26.169176731414506,
+            "ci_97.5": 27.129749661726954
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.874787316839175,
+            "ci_2.5": 38.41427355685298,
+            "ci_97.5": 39.29700865653179
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 84.411186117136,
+            "ci_2.5": 73.0576826666157,
+            "ci_97.5": 97.02577249523584
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 17.684596171201463,
+            "ci_2.5": 13.050791696931332,
+            "ci_97.5": 23.080448520601852
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 7.37340189174065,
+            "ci_2.5": 4.560394674096065,
+            "ci_97.5": 11.197083865660396
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.31280483448069385,
+            "ci_2.5": 0.030775086433525906,
+            "ci_97.5": 1.2793821772293426
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.632650193009933,
+              "ci_2.5": 26.169176731414506,
+              "ci_97.5": 27.129749661726954
+            },
+            "1995": {
+              "median": 27.275237425973835,
+              "ci_2.5": 26.69025084149998,
+              "ci_97.5": 27.82389096848743
+            },
+            "1996": {
+              "median": 27.519330802960994,
+              "ci_2.5": 26.721055781470195,
+              "ci_97.5": 28.16595996046768
+            },
+            "1997": {
+              "median": 29.06962702618086,
+              "ci_2.5": 28.383671297582104,
+              "ci_97.5": 29.632970570386455
+            },
+            "1998": {
+              "median": 29.87127963076908,
+              "ci_2.5": 29.339293450373592,
+              "ci_97.5": 30.351153426050818
+            },
+            "1999": {
+              "median": 31.19550738096653,
+              "ci_2.5": 30.74709576653102,
+              "ci_97.5": 31.6544099572282
+            },
+            "2000": {
+              "median": 31.649213540578472,
+              "ci_2.5": 31.18228349473689,
+              "ci_97.5": 32.13200423206536
+            },
+            "2001": {
+              "median": 32.95167808068432,
+              "ci_2.5": 32.10749515825879,
+              "ci_97.5": 33.66674492157092
+            },
+            "2002": {
+              "median": 34.30684607466741,
+              "ci_2.5": 33.54993382330899,
+              "ci_97.5": 34.94947795793162
+            },
+            "2003": {
+              "median": 35.34759236534019,
+              "ci_2.5": 34.640321517128406,
+              "ci_97.5": 35.94554488634229
+            },
+            "2004": {
+              "median": 36.35495316044151,
+              "ci_2.5": 35.80382399730113,
+              "ci_97.5": 36.89140326935308
+            },
+            "2005": {
+              "median": 38.014887581851596,
+              "ci_2.5": 37.39012132251644,
+              "ci_97.5": 38.65753634343799
+            },
+            "2006": {
+              "median": 38.05648979993217,
+              "ci_2.5": 37.50217967628035,
+              "ci_97.5": 38.561615982700154
+            },
+            "2007": {
+              "median": 38.03830578891869,
+              "ci_2.5": 37.04845814960495,
+              "ci_97.5": 38.798435421914995
+            },
+            "2008": {
+              "median": 38.199159450745476,
+              "ci_2.5": 37.45292512900065,
+              "ci_97.5": 38.79565878315941
+            },
+            "2009": {
+              "median": 38.874787316839175,
+              "ci_2.5": 38.41427355685298,
+              "ci_97.5": 39.29700865653179
+            },
+            "2010": {
+              "median": 38.87645488704922,
+              "ci_2.5": 38.35276439635962,
+              "ci_97.5": 39.359602652404
+            },
+            "2011": {
+              "median": 38.37657142504618,
+              "ci_2.5": 37.76569943093663,
+              "ci_97.5": 38.9876551144881
+            },
+            "2012": {
+              "median": 37.17086609316809,
+              "ci_2.5": 36.49907778866683,
+              "ci_97.5": 37.6666384851881
+            },
+            "2013": {
+              "median": 36.4039779134517,
+              "ci_2.5": 35.56390365907791,
+              "ci_97.5": 37.04442654074157
+            },
+            "2014": {
+              "median": 35.57424358301503,
+              "ci_2.5": 34.80319051955761,
+              "ci_97.5": 36.1464996781846
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "block",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): idx=rng.integers(0, K_y, K_y) with K_y=53 (52 full 7-row blocks + 1 partial block of 1 or 2 d...",
+            "g_matrix_provided": true
+          }
+        },
+        "block_alt": {
+          "scheme": "block_alt",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.002,
+            "2006": 0.002,
+            "2007": 0.0095,
+            "2008": 0.0135,
+            "2009": 0.5495,
+            "2010": 0.385,
+            "2011": 0.0385,
+            "2012": 0.0,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.9345,
+          "p_peak_2009": 0.5495,
+          "p_peak_2010": 0.385,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2009,
+          "modal_peak_prob": 0.5495,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.0385
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.423602042489,
+            "ci_2.5": 2008.9408976253594,
+            "ci_97.5": 2009.9508726266915
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0,
+            "2006": 0.112,
+            "2007": 0.489,
+            "2008": 0.3375,
+            "2009": 0.0615,
+            "2010": 0.0,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.3485,
+            "modal_year": 2007,
+            "modal_prob": 0.489
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8444224253688524,
+            "ci_2.5": -1.0419094032532594,
+            "ci_97.5": -0.6695910618348442
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 1.0016324954281017,
+            "ci_2.5": 0.8954544386846364,
+            "ci_97.5": 1.086165259642457
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.4620285657726235,
+            "ci_2.5": -0.9336471007366702,
+            "ci_97.5": -0.22528232205408688
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05496548319064058,
+            "ci_2.5": -0.05932283913035055,
+            "ci_97.5": -0.05038912805304829
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.280888747021013,
+            "ci_2.5": 2.48962515688791,
+            "ci_97.5": 4.170864992124683
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87560169629184,
+            "ci_2.5": 38.310580848971306,
+            "ci_97.5": 39.40703012590597
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.60967976730578,
+            "ci_2.5": 34.85726274421624,
+            "ci_97.5": 36.153880534292675
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.87560169629184,
+            "ci_2.5": 38.310580848971306,
+            "ci_97.5": 39.40703012590597
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.60967976730578,
+            "ci_2.5": 34.85726274421624,
+            "ci_97.5": 36.153880534292675
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.582138984289053,
+            "ci_2.5": 26.091447385456178,
+            "ci_97.5": 27.16076102321637
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.965285477020785,
+            "ci_2.5": 38.482443830764694,
+            "ci_97.5": 39.37987672087651
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 84.60171488094961,
+            "ci_2.5": 73.49111802201661,
+            "ci_97.5": 98.75226459054882
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 17.06474002835619,
+            "ci_2.5": 12.53293205532469,
+            "ci_97.5": 22.41079817155088
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 7.2615765047106935,
+            "ci_2.5": 4.25407089105518,
+            "ci_97.5": 11.085960478462926
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.34576477849352977,
+            "ci_2.5": 0.029863270220565064,
+            "ci_97.5": 1.553762173110355
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.582138984289053,
+              "ci_2.5": 26.091447385456178,
+              "ci_97.5": 27.16076102321637
+            },
+            "1995": {
+              "median": 27.2153683254222,
+              "ci_2.5": 26.56642456088791,
+              "ci_97.5": 27.84432585158238
+            },
+            "1996": {
+              "median": 27.504116759816156,
+              "ci_2.5": 26.693540146760615,
+              "ci_97.5": 28.191294028274108
+            },
+            "1997": {
+              "median": 29.105870281458184,
+              "ci_2.5": 28.453886939485162,
+              "ci_97.5": 29.698091175019165
+            },
+            "1998": {
+              "median": 29.910742795734198,
+              "ci_2.5": 29.442102701461135,
+              "ci_97.5": 30.34559906542203
+            },
+            "1999": {
+              "median": 31.178670337854953,
+              "ci_2.5": 30.690332287777856,
+              "ci_97.5": 31.695117518914778
+            },
+            "2000": {
+              "median": 31.641288550272144,
+              "ci_2.5": 31.00594647164702,
+              "ci_97.5": 32.304537079048174
+            },
+            "2001": {
+              "median": 32.992727617836536,
+              "ci_2.5": 32.17987261146726,
+              "ci_97.5": 33.70319143871577
+            },
+            "2002": {
+              "median": 34.45698335432859,
+              "ci_2.5": 33.678114746953554,
+              "ci_97.5": 35.06538203631856
+            },
+            "2003": {
+              "median": 35.41446034048498,
+              "ci_2.5": 34.656917370125434,
+              "ci_97.5": 35.99855443975504
+            },
+            "2004": {
+              "median": 36.44339995415922,
+              "ci_2.5": 35.99992354476941,
+              "ci_97.5": 36.933409854229154
+            },
+            "2005": {
+              "median": 37.9223982223243,
+              "ci_2.5": 37.35356234068074,
+              "ci_97.5": 38.62460028952248
+            },
+            "2006": {
+              "median": 37.960026117598616,
+              "ci_2.5": 37.27520352157757,
+              "ci_97.5": 38.63815071806225
+            },
+            "2007": {
+              "median": 38.08960374215246,
+              "ci_2.5": 37.09319713976157,
+              "ci_97.5": 38.78643715920098
+            },
+            "2008": {
+              "median": 38.282368140359424,
+              "ci_2.5": 37.54526181863658,
+              "ci_97.5": 38.83066636909832
+            },
+            "2009": {
+              "median": 38.965285477020785,
+              "ci_2.5": 38.482443830764694,
+              "ci_97.5": 39.37987672087651
+            },
+            "2010": {
+              "median": 38.87560169629184,
+              "ci_2.5": 38.310580848971306,
+              "ci_97.5": 39.40703012590597
+            },
+            "2011": {
+              "median": 38.331919332417215,
+              "ci_2.5": 37.732237589237656,
+              "ci_97.5": 39.04507616030745
+            },
+            "2012": {
+              "median": 37.10450344570758,
+              "ci_2.5": 36.32660773588777,
+              "ci_97.5": 37.71005609357211
+            },
+            "2013": {
+              "median": 36.5172234598282,
+              "ci_2.5": 35.644202630593405,
+              "ci_97.5": 37.090016273734385
+            },
+            "2014": {
+              "median": 35.60967976730578,
+              "ci_2.5": 34.85726274421624,
+              "ci_97.5": 36.153880534292675
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "block_alt",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): idx=rng.integers(0, m_y, m_y) with m_y in 51..52 complete Monday-Sunday weeks wholly inside t...",
+            "g_matrix_provided": true
+          }
+        }
+      },
+      "rng_order_common": "Fresh np.random.default_rng(seed) per scheme; draw loop b=0..B-1; within each draw years are visited in ascending order 1994..2014 (day: wi then ki integers per year; block7: one integers(0,K_y,K_y) p...",
+      "draw_csv_files": {
+        "day": "results/bootstrap_draws_day.csv",
+        "block": "results/bootstrap_draws_block.csv",
+        "block_alt": "results/bootstrap_draws_block_alt.csv"
+      },
+      "draw_csv_columns": [
+        "draw",
+        "peak_year",
+        "vertex_year"
+      ],
+      "draw_field_notes": {
+        "harmonic_2010": "G value in the draw's 21-year vector at year 2010",
+        "harmonic_2014": "G value at year 2014",
+        "g2010": "alias of harmonic_2010",
+        "g2014": "alias of harmonic_2014",
+        "g1994": "G value at year 1994",
+        "g2009": "G value at year 2009",
+        "fall": "harmonic_2010 - harmonic_2014",
+        "peak_ties": "count of years tied within np.isclose(g, max(g), rtol=1e-9, atol=1e-9)",
+        "peak_tie_years": "';'-joined tied years (ascending)",
+        "breakpoint_ties": "count of tie candidates with SSE tied to min SSE",
+        "breakpoint_tie_years": "';'-joined tied candidate years (ascending); '' if all candidates skipped",
+        "breakpoint_year": "smallest tied candidate year; nan if all skipped",
+        "slope_after_negative_mass": "mean over tied candidates of 1.0 if that candidate's slope_after < 0 else 0.0",
+        "concave": "1 if finite q < 0 else 0",
+        "vertex_year": "U_CENTER - b/(2q) for concave draws; nan for convex draws"
+      },
+      "invariants": {
+        "peak_mass_sums": {
+          "day": 1.0,
+          "block": 1.0,
+          "block_alt": 1.0
+        },
+        "breakpoint_frequency_mass_sums": {
+          "day": 1.0,
+          "block": 1.0,
+          "block_alt": 1.0
+        },
+        "peak_mass_sums_all_within_1e-12": true,
+        "breakpoint_mass_sums_all_within_1e-12": true,
+        "skipped_draws": {
+          "day": 0,
+          "block": 0,
+          "block_alt": 0
+        },
+        "nan_counts": {
+          "day": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "block": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "block_alt": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          }
+        }
+      },
+      "note": "Draw rows written with full precision (floats repr) and NaN as 'nan'; CSV has exact DRAW_COLUMNS incl aliases g2010/g2014. block draws compute per-block weekday/weekend sums+counts then sum over sampl..."
+    },
+    "verdict_details": {
+      "verdict": "reversal_supported",
+      "verdict_day_level": "reversal_supported",
+      "verdict_block_level": "reversal_supported",
+      "verdict_block_alt_level": "reversal_supported",
+      "block_sensitivity_disagreement": false,
+      "block_alt_disagreement": false,
+      "block_alt_agrees_with_day": true,
+      "block_alt_all_support_flags": true,
+      "downgrade_reason": null,
+      "decision_priority": [
+        "X1-X4 present -> contradicted",
+        "all A-E -> reversal_supported",
+        "Fp < 1.0 -> no_material_difference"
+      ],
+      "flags_day": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "flags_block": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "flags_block_alt": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true,
+        "X1": false,
+        "X2": false,
+        "X3": false,
+        "X4": false
+      },
+      "point_quantities": {
+        "g1994": 26.63198279102083,
+        "g2009": 38.87702607107331,
+        "g2010": 38.881005317903735,
+        "g2014": 35.54811503488351,
+        "Fp": 3.3328902830202267,
+        "peak_point_window_max": 38.881005317903735,
+        "peak_point_year": 2010,
+        "b2_point": -0.41937936117349695
+      },
+      "probabilities": {
+        "p_peak_2009_2010_day": 0.716,
+        "p_peak_2009_day": 0.3465,
+        "p_peak_2010_day": 0.3695,
+        "p_b2_negative_day": 1.0,
+        "concave_fraction_day": 1.0,
+        "p_peak_2009_2010_block": 0.9355,
+        "p_peak_2009_block": 0.4655,
+        "p_peak_2010_block": 0.47,
+        "p_b2_negative_block": 1.0,
+        "concave_fraction_block": 1.0,
+        "p_peak_2009_2010_block_alt": 0.9345,
+        "p_peak_2009_block_alt": 0.5495,
+        "p_peak_2010_block_alt": 0.385,
+        "p_b2_negative_block_alt": 1.0,
+        "concave_fraction_block_alt": 1.0
+      },
+      "evidence": {
+        "day": {
+          "p_peak_2009_2010": 0.716,
+          "p_peak_2009": 0.3465,
+          "p_peak_2010": 0.3695,
+          "vertex": {
+            "median": 2009.4842482503352,
+            "ci_2.5": 2008.6821709914304,
+            "ci_97.5": 2010.3519469489643
+          },
+          "slope_post2010": {
+            "median": -0.8649068594060737,
+            "ci_2.5": -1.2112719062441097,
+            "ci_97.5": -0.5224840669598535
+          },
+          "slope_before": {
+            "median": 0.9940254822379799,
+            "ci_2.5": 0.8696212040750461,
+            "ci_97.5": 1.1225098699951859
+          },
+          "slope_after": {
+            "median": -0.49350958409860457,
+            "ci_2.5": -1.101281024618589,
+            "ci_97.5": -0.16979927697559608
+          },
+          "fall_2010_2014": {
+            "median": 3.322094910755574,
+            "ci_2.5": 1.8798237846935826,
+            "ci_97.5": 4.8271253065781465
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.89604003606351,
+            "ci_2.5": 37.8030565921648,
+            "ci_97.5": 39.95223279851188
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.58066985049227,
+            "ci_2.5": 34.46482573077153,
+            "ci_97.5": 36.61446419713259
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.634404056308334,
+            "ci_2.5": 25.645287438498162,
+            "ci_97.5": 27.570194982848157
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.85944082277352,
+            "ci_2.5": 37.76183899879279,
+            "ci_97.5": 39.94932931701
+          },
+          "concave_fraction": 1.0,
+          "p_b2_negative": 1.0,
+          "b2_point": -0.41937936117349695
+        },
+        "block": {
+          "p_peak_2009_2010": 0.9355,
+          "p_peak_2009": 0.4655,
+          "p_peak_2010": 0.47,
+          "vertex": {
+            "median": 2009.451755453979,
+            "ci_2.5": 2008.9974077448508,
+            "ci_97.5": 2009.9644314468394
+          },
+          "slope_post2010": {
+            "median": -0.8639868891989495,
+            "ci_2.5": -1.0749540632441614,
+            "ci_97.5": -0.6678392660210543
+          },
+          "slope_before": {
+            "median": 1.003045134509086,
+            "ci_2.5": 0.8946655898400508,
+            "ci_97.5": 1.083630046218081
+          },
+          "slope_after": {
+            "median": -0.4505139527183257,
+            "ci_2.5": -0.9467435900780276,
+            "ci_97.5": -0.2192663050517182
+          },
+          "fall_2010_2014": {
+            "median": 3.3199589830317286,
+            "ci_2.5": 2.5202305455503584,
+            "ci_97.5": 4.2149726018492
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87645488704922,
+            "ci_2.5": 38.35276439635962,
+            "ci_97.5": 39.359602652404
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.57424358301503,
+            "ci_2.5": 34.80319051955761,
+            "ci_97.5": 36.1464996781846
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.632650193009933,
+            "ci_2.5": 26.169176731414506,
+            "ci_97.5": 27.129749661726954
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.874787316839175,
+            "ci_2.5": 38.41427355685298,
+            "ci_97.5": 39.29700865653179
+          },
+          "concave_fraction": 1.0,
+          "p_b2_negative": 1.0,
+          "b2_point": -0.41937936117349695
+        },
+        "block_alt": {
+          "p_peak_2009_2010": 0.9345,
+          "p_peak_2009": 0.5495,
+          "p_peak_2010": 0.385,
+          "vertex": {
+            "median": 2009.423602042489,
+            "ci_2.5": 2008.9408976253594,
+            "ci_97.5": 2009.9508726266915
+          },
+          "slope_post2010": {
+            "median": -0.8444224253688524,
+            "ci_2.5": -1.0419094032532594,
+            "ci_97.5": -0.6695910618348442
+          },
+          "slope_before": {
+            "median": 1.0016324954281017,
+            "ci_2.5": 0.8954544386846364,
+            "ci_97.5": 1.086165259642457
+          },
+          "slope_after": {
+            "median": -0.4620285657726235,
+            "ci_2.5": -0.9336471007366702,
+            "ci_97.5": -0.22528232205408688
+          },
+          "fall_2010_2014": {
+            "median": 3.280888747021013,
+            "ci_2.5": 2.48962515688791,
+            "ci_97.5": 4.170864992124683
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87560169629184,
+            "ci_2.5": 38.310580848971306,
+            "ci_97.5": 39.40703012590597
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.60967976730578,
+            "ci_2.5": 34.85726274421624,
+            "ci_97.5": 36.153880534292675
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.582138984289053,
+            "ci_2.5": 26.091447385456178,
+            "ci_97.5": 27.16076102321637
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.965285477020785,
+            "ci_2.5": 38.482443830764694,
+            "ci_97.5": 39.37987672087651
+          },
+          "concave_fraction": 1.0,
+          "p_b2_negative": 1.0,
+          "b2_point": -0.41937936117349695
+        }
+      },
+      "thresholds": {
+        "p_peak_min": 0.5,
+        "concave_fraction_min": 0.5,
+        "vertex_window": [
+          2009,
+          2010
+        ],
+        "slope_hi_max": 0.0,
+        "Fp_min": 1.0,
+        "fall_lo_min": 0.0,
+        "p_b2neg_min": 0.5
+      },
+      "diagnostics": {
+        "peak_elsewhere": {
+          "day": {
+            "year": 2011,
+            "prob": 0.1005
+          },
+          "block": {
+            "year": 2011,
+            "prob": 0.044
+          },
+          "block_alt": {
+            "year": 2011,
+            "prob": 0.0385
+          }
+        },
+        "tie_draws": {
+          "day": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "block": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "block_alt": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          }
+        },
+        "nan_counts": {
+          "day": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "block": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "block_alt": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          }
+        }
+      },
+      "weekday_specific_clause": {
+        "evaluated": false,
+        "belongs_to": "separate weekday-specific analysis",
+        "conditions_not_evaluated": [
+          "Tue-Thu weekday per-date means each fall >=2% with combined Tue-Thu interval below 0",
+          "Sat and Sun rise >=2% with combined weekend interval above 0",
+          "Mon and Fri point changes within +/-0.5% of their 2010 per-date means"
+        ]
+      },
+      "context_weekday_means_note": "descriptive context only; verdict clause not evaluated"
+    },
+    "calibration_overlap": {
+      "source": "CDC NCHS rows vs SSA rows, same years 2000-2003, same annual G definition",
+      "rows": [
+        {
+          "year": 2000,
+          "G_cdc": 31.480831318982684,
+          "G_ssa": 31.641815349518875,
+          "abs_diff": 0.16098403053619137
+        },
+        {
+          "year": 2001,
+          "G_cdc": 32.72827294489411,
+          "G_ssa": 32.936689695064075,
+          "abs_diff": 0.20841675016996675
+        },
+        {
+          "year": 2002,
+          "G_cdc": 34.02862193946877,
+          "G_ssa": 34.308610716603994,
+          "abs_diff": 0.2799887771352232
+        }
+      ],
+      "abs_diff_min": 0.16098403053619137,
+      "abs_diff_max": 0.2799887771352232,
+      "band": [
+        0.16,
+        0.28
+      ],
+      "all_within_band": true,
+      "residual_gap_note": "CDC-2000-2003 vs SSA differences are 0.1610-0.2800 pp; harmonized series uses CDC 1994-1999 and SSA 2000-2014 (SSA is the primary 2000-2003 source)."
+    },
+    "weekday_specific_clause": {
+      "evaluated": false,
+      "note": "Weekday-specific verdict clause belongs to a separate weekday-specific analysis and is not evaluated here; weekday per-date means 2010->2014 are descriptive context only.",
+      "conditions_not_evaluated": [
+        "Tue-Thu weekday per-date means each fall >=2% with combined Tue-Thu interval below 0",
+        "Sat and Sun rise >=2% with combined weekend interval above 0",
+        "Mon and Fri point changes within +/-0.5% of their 2010 per-date means"
+      ]
+    },
+    "checks": [
+      {
+        "name": "T0_cdc_rows",
+        "value": 3652,
+        "limit": 3652,
+        "status": "pass",
+        "detail": "CDC table 1994-2003; expected calendar dates 3652; first 1994-01-01, last 2003-12-31"
+      },
+      {
+        "name": "T0_ssa_rows",
+        "value": 5479,
+        "limit": 5479,
+        "status": "pass",
+        "detail": "SSA table 2000-2014; expected calendar dates 5479; first 2000-01-01, last 2014-12-31"
+      },
+      {
+        "name": "T0_header_exact",
+        "value": true,
+        "limit": true,
+        "status": "pass",
+        "detail": "header must equal [year,month,date_of_month,day_of_week,births] for both CDC and SSA"
+      }
+    ],
+    "deviations": [
+      "SD discrepancy (reported, not fixed): plan-quoted reference SDs 968.1/586.0/83.0 for 2010 are ddof=0 population values; the plan formula uses ddof=1 -> 969.964/588.884/83.302. ddof=1 is kept as primar...",
+      "block_alt all-blocks-once reproduction: block_alt is defined on complete Monday-Sunday weeks wholly inside each year, so it covers 357-364 of 365/366 dates (drops 1-9 edge days). Its draw G matches th...",
+      "Data: local files matched published expected sha256 (2d0d0c.../67ed39...); no download needed, existing local files kept (source_used='existing local file (sha256 matches)')."
+    ],
+    "provenance": {
+      "files": [
+        {
+          "filename": "US_births_1994-2003_CDC_NCHS.csv",
+          "url_requested": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+          "mirror_used": "existing local file (sha256 matches)",
+          "attempts": [
+            {
+              "source": "existing local file (sha256 matches)",
+              "target": "data/US_births_1994-2003_CDC_NCHS.csv",
+              "attempt": 1,
+              "ok": true,
+              "detail": "sha256 equals published expected sha256; no network request"
+            }
+          ],
+          "bytes": 64494,
+          "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+          "sha256_matches_expected": true,
+          "header": [
+            "year",
+            "month",
+            "date_of_month"
+          ],
+          "data_rows": 3652,
+          "expected_sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+          "expected_rows": 3652,
+          "expected_bytes": 64494
+        },
+        {
+          "filename": "US_births_2000-2014_SSA.csv",
+          "url_requested": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+          "mirror_used": "existing local file (sha256 matches)",
+          "attempts": [
+            {
+              "source": "existing local file (sha256 matches)",
+              "target": "data/US_births_2000-2014_SSA.csv",
+              "attempt": 1,
+              "ok": true,
+              "detail": "sha256 equals published expected sha256; no network request"
+            }
+          ],
+          "bytes": 96748,
+          "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+          "sha256_matches_expected": true,
+          "header": [
+            "year",
+            "month",
+            "date_of_month"
+          ],
+          "data_rows": 5479,
+          "expected_sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+          "expected_rows": 5479,
+          "expected_bytes": 96748
+        }
+      ],
+      "sources_configured": {
+        "primary": {
+          "cdc": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+          "ssa": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+        },
+        "fallback1_jsdelivr_cdn": "https://cdn.jsdelivr.net/gh/fivethirtyeight/data@master/births/",
+        "fallback2_github_contents_api": "https://api.github.com/repos/fivethirtyeight/data/contents/births/{filename}?ref=master",
+        "fallback3_git_clone": "https://github.com/fivethirtyeight/data",
+        "http_timeout_s": 60,
+        "http_retries": 3,
+        "retry_sleep_s": 2,
+        "git_timeout_s": 120
+      },
+      "expected": {
+        "US_births_1994-2003_CDC_NCHS.csv": {
+          "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+          "bytes": 64494,
+          "rows": 3652,
+          "years": "1994-2003"
+        },
+        "US_births_2000-2014_SSA.csv": {
+          "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+          "bytes": 96748,
+          "rows": 5479,
+          "years": "2000-2014"
+        }
+      },
+      "harmonization": {
+        "rows": 7670,
+        "expected_calendar_dates": 7670,
+        "calendar_mismatches_primary": 0,
+        "calendar_mismatches_column": 0,
+        "fallback_active": false,
+        "duplicate_dates": 0,
+        "missing_calendar_dates": 0,
+        "invalid_date_count": 0,
+        "negative_births": 0,
+        "first_date": "1994-01-01",
+        "last_date": "2014-12-31",
+        "cdc_part_rows_1994_1999": 2191,
+        "ssa_part_rows_2000_2014": 5479,
+        "overlap_rows_2000_2003": 1461,
+        "years": 21
+      }
+    },
+    "sample_fingerprint": "6048de40d6214a4412ae506e46d1a907a18a1881735ccab596277b1e9277640f",
+    "sample_fingerprint_format": "sorted newline-joined 'year,month,date_of_month' ids of all 7670 harmonized daily rows",
+    "sample_fingerprint_iso": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+    "sample_fingerprint_iso_format": "sorted newline-joined ISO 'YYYY-MM-DD' dates of all 7670 harmonized daily rows",
+    "numpy_version": "2.6.0",
+    "python_version": "3.12.14",
+    "runtime_seconds": {
+      "ensure_data": 0.06728814705274999,
+      "harmonize": 0.03472174797207117,
+      "annual_series": 0.006981436861678958,
+      "calibration_overlap": 0.0025902350898832083,
+      "weekday_context": 0.0018919489812105894,
+      "prepare_bootstrap_inputs": 0.06747313099913299,
+      "block_once_reproduce": 0.0025535239838063717,
+      "point_fits": 0.0029539919923990965,
+      "smoke_bootstrap_B50": 0.12476567691192031,
+      "bootstrap_day": 3.9298932598903775,
+      "summarize_day": 0.07452745083719492,
+      "write_draws_day": 0.12410891312174499,
+      "bootstrap_block": 3.1569860849995166,
+      "summarize_block": 0.07394781499169767,
+      "write_draws_block": 0.10752444295212626,
+      "bootstrap_block_alt": 3.083894070936367,
+      "summarize_block_alt": 0.08951910003088415,
+      "write_draws_block_alt": 0.13448477000929415,
+      "write_bootstrap_summary": 0.003625767072662711,
+      "verdict": 0.00011374382302165031,
+      "write_verdict": 0.0011901401448994875,
+      "figure_spec": 0.004851707024499774,
+      "report_tables": 0.05428029899485409,
+      "determinism_recheck": 12.442238718969747,
+      "total": 23.960767755052075
+    },
+    "hardware": {
+      "cpu_count_os": 112,
+      "cgroup_cpu_max_raw": "200000 100000",
+      "cgroup_cpu_quota_cores": 2.0,
+      "cgroup_memory_max_raw": "17179869184",
+      "cgroup_memory_max_bytes": 17179869184,
+      "cgroup_memory_max_gib": 16.0,
+      "ram_budget_bytes": 1000000000,
+      "ram_budget_gib": 0.9313225746154785,
+      "thread_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "python_executable": ".venv/bin/python",
+      "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.36",
+      "machine": "x86_64",
+      "memory_current_bytes_end": 434958336,
+      "rlimit_as_bytes": 3000000000
+    },
+    "paths": {
+      "results": [
+        "results/annual_series.csv",
+        "results/calibration_overlap.csv",
+        "results/point_fits.json"
+      ],
+      "method": "method.py",
+      "report": "results/report_tables.md",
+      "figure": "results/gap_series.png",
+      "figure_pdf": "results/gap_series.pdf",
+      "figure_spec": "results/gap_series_spec.json",
+      "provenance": "data/provenance.json",
+      "root_output": "full_method_out.json"
+    },
+    "upload_ignore_regexes": [
+      "(^|/)\\.venv/",
+      "(^|/)scratch/",
+      "(^|/)__pycache__/"
+    ],
+    "results_mirror": {
+      "annual_series": [
+        {
+          "year": 1994,
+          "n_dates": 365,
+          "n_weekday": 260,
+          "n_weekend": 105,
+          "total_births": 3952767,
+          "weekday_total": 3049283,
+          "weekend_total": 903484,
+          "W": 11728.011538461538,
+          "E": 8604.609523809524,
+          "G": 26.63198279102083,
+          "sd_weekday": 725.8437906054983,
+          "sd_weekend": 496.33587215246484,
+          "se_diff": 66.12508525072552,
+          "sd_weekday_pop": 724.4465924079424,
+          "sd_weekend_pop": 493.96671365084035,
+          "se_diff_pop": 65.89680314359788
+        },
+        {
+          "year": 1995,
+          "n_dates": 365,
+          "n_weekday": 260,
+          "n_weekend": 105,
+          "total_births": 3899589,
+          "weekday_total": 3014219,
+          "weekend_total": 885370,
+          "W": 11593.15,
+          "E": 8432.095238095239,
+          "G": 27.266573467131547,
+          "sd_weekday": 837.7847079025534,
+          "sd_weekend": 539.1378716883509,
+          "se_diff": 73.94479808746777,
+          "sd_weekday_pop": 836.1720313198346,
+          "sd_weekend_pop": 536.5644065331549,
+          "se_diff_pop": 73.6959000403103
+        },
+        {
+          "year": 1996,
+          "n_dates": 366,
+          "n_weekday": 262,
+          "n_weekend": 104,
+          "total_births": 3891494,
+          "weekday_total": 3021897,
+          "weekend_total": 869597,
+          "W": 11533.958015267175,
+          "E": 8361.509615384615,
+          "G": 27.505288259964875,
+          "sd_weekday": 861.2564877515466,
+          "sd_weekend": 513.0084311120858,
+          "se_diff": 73.22369710739336,
+          "sd_weekday_pop": 859.6112971609598,
+          "sd_weekend_pop": 510.53608693351987,
+          "se_diff_pop": 72.98336541925705
+        }
+      ],
+      "point_fits": {
+        "measure": {
+          "formula": "G = 100*(W-E)/W with per-date means",
+          "definition": "W = mean daily births on weekday dates (ISO Mon-Fri, dow 1..5); E = mean daily births on weekend dates (ISO Sat-Sun, dow 6..7); G = 100*(W-E)/W is the percentage gap of the weekend per-date mean below...",
+          "units": "percentage points"
+        },
+        "years": {
+          "n": 21,
+          "first": 1994,
+          "last": 2014
+        },
+        "coordinate": {
+          "t": "calendar year",
+          "u": "t - 2002.5"
+        },
+        "straight_line": {
+          "k": 2,
+          "model": "no-turning-point baseline",
+          "intercept_u_pp": 33.37260253381087,
+          "slope_pp_per_year": 0.5941703298542484,
+          "SSE": 82.71106876703516,
+          "R2": 0.766715770260916,
+          "AICc": 33.4541176195603
+        },
+        "quadratic": {
+          "k": 3,
+          "intercept_u_pp": 35.24979599952356,
+          "linear_b": 0.7577997844926413,
+          "quadratic_q": -0.05454315154613121,
+          "curvature_q": -0.05454315154613121,
+          "vertex_year": 2009.4467913295375,
+          "concave": true,
+          "fitted_at_vertex_pp": 37.88193448574304,
+          "SSE": 15.97488636618383,
+          "R2": 0.954943284899374,
+          "AICc": 1.668169140908241
+        },
+        "broken_line": {
+          "k": 4,
+          "candidate_years": [
+            1996,
+            1997,
+            1998
+          ],
+          "best_c": 2007,
+          "tied_c": [
+            2007
+          ],
+          "level_at_break_pp": 39.19963472357463,
+          "slope_before_pp_per_year": 1.009985587711782,
+          "slope_after_pp_per_year": -0.41937936117349695,
+          "SSE": 6.08922171160497,
+          "R2": 0.9828255224134109,
+          "AICc": -15.49804540062371,
+          "candidate_fits": [
+            {
+              "c": 1996,
+              "level": 30.152635237098323,
+              "slope_before": 1.9854733324243763,
+              "slope_after": 0.5397198749628385,
+              "SSE": 75.43879084872064,
+              "R2": 0.7872270244124123
+            },
+            {
+              "c": 1997,
+              "level": 31.108719861460116,
+              "slope_before": 1.7655668286764583,
+              "slope_after": 0.5022960946525082,
+              "SSE": 69.60434923506192,
+              "R2": 0.8036829019399253
+            },
+            {
+              "c": 1998,
+              "level": 32.04050215127491,
+              "slope_before": 1.6004199062102764,
+              "slope_after": 0.4609902388659398,
+              "SSE": 63.60189176615403,
+              "R2": 0.8206126634343611
+            }
+          ],
+          "skipped_c": []
+        },
+        "post_2010_slope": {
+          "n": 5,
+          "k": 2,
+          "intercept_at_2012_pp": 37.26433633695433,
+          "slope_pp_per_year": -0.8668110176461324,
+          "SSE": 0.0927583946582532,
+          "R2": 0.9878051721472177
+        },
+        "endpoint_differences": {
+          "d_1994_to_2009": 12.245043280052478,
+          "d_1994_to_2010": 12.249022526882904,
+          "d_2009_to_2010": 0.003979246830425609,
+          "d_2009_to_2014": -3.328911036189801,
+          "d_2010_to_2014": -3.3328902830202267,
+          "d_1994_to_2014": 8.916132243862677,
+          "fall_2010_to_2014_pp": 3.3328902830202267
+        },
+        "peak_point": {
+          "point_peak_year": 2010,
+          "max_2009_2010_pp": 38.881005317903735,
+          "g2009": 38.87702607107331,
+          "g2010": 38.881005317903735,
+          "g2014": 35.54811503488351,
+          "g2014_minus_max_2009_2010": -3.3328902830202267
+        },
+        "point_quantities_for_verdict": {
+          "g1994": 26.63198279102083,
+          "g2009": 38.87702607107331,
+          "g2010": 38.881005317903735,
+          "g2014": 35.54811503488351,
+          "Fp": 3.3328902830202267,
+          "b2_point": -0.41937936117349695,
+          "peak_point_window_max": 38.881005317903735
+        },
+        "context": {
+          "weekday_context_2010_2014": {
+            "per_weekday_means_by_dow": {
+              "1": {
+                "dow": 1,
+                "name": "Monday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 52,
+                "mean_2010": 11820.788461538461,
+                "mean_2014": 11872.596153846154,
+                "pct_change": 0.43827611395179655,
+                "total_2010": 614681,
+                "total_2014": 617375,
+                "total_pct_change": 0.43827611395179655
+              },
+              "2": {
+                "dow": 2,
+                "name": "Tuesday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 52,
+                "mean_2010": 13033.807692307691,
+                "mean_2014": 12724.557692307691,
+                "pct_change": -2.372675792834611,
+                "total_2010": 677758,
+                "total_2014": 661677,
+                "total_pct_change": -2.372675792834611
+              },
+              "3": {
+                "dow": 3,
+                "name": "Wednesday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 53,
+                "mean_2010": 12840.26923076923,
+                "mean_2014": 12238.283018867925,
+                "pct_change": -4.688267832100912,
+                "total_2010": 667694,
+                "total_2014": 648629,
+                "total_pct_change": -2.855349905795168
+              },
+              "4": {
+                "dow": 4,
+                "name": "Thursday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 52,
+                "mean_2010": 12669.711538461539,
+                "mean_2014": 12181.461538461539,
+                "pct_change": -3.853678898038171,
+                "total_2010": 658825,
+                "total_2014": 633436,
+                "total_pct_change": -3.853678898038171
+              },
+              "5": {
+                "dow": 5,
+                "name": "Friday",
+                "n_dates_2010": 53,
+                "n_dates_2014": 52,
+                "mean_2010": 12126.037735849057,
+                "mean_2014": 12113.442307692309,
+                "pct_change": -0.10387092990410407,
+                "total_2010": 642680,
+                "total_2014": 629899,
+                "total_pct_change": -1.9887035538681763
+              },
+              "6": {
+                "dow": 6,
+                "name": "Saturday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 52,
+                "mean_2010": 8091.615384615385,
+                "mean_2014": 8363.096153846154,
+                "pct_change": 3.3550874124212093,
+                "total_2010": 420764,
+                "total_2014": 434881,
+                "total_pct_change": 3.3550874124212093
+              },
+              "7": {
+                "dow": 7,
+                "name": "Sunday",
+                "n_dates_2010": 52,
+                "n_dates_2014": 52,
+                "mean_2010": 7184.096153846154,
+                "mean_2014": 7396.826923076923,
+                "pct_change": 2.9611347715172043,
+                "total_2010": 373573,
+                "total_2014": 384635,
+                "total_pct_change": 2.9611347715172043
+              }
+            },
+            "weekday_total_per_date_change_by_name": {
+              "Monday": {
+                "dow": 1,
+                "total_2010": 614681,
+                "total_2014": 617375,
+                "pct_change": 0.43827611395179655
+              },
+              "Tuesday": {
+                "dow": 2,
+                "total_2010": 677758,
+                "total_2014": 661677,
+                "pct_change": -2.372675792834611
+              },
+              "Wednesday": {
+                "dow": 3,
+                "total_2010": 667694,
+                "total_2014": 648629,
+                "pct_change": -2.855349905795168
+              },
+              "Thursday": {
+                "dow": 4,
+                "total_2010": 658825,
+                "total_2014": 633436,
+                "pct_change": -3.853678898038171
+              },
+              "Friday": {
+                "dow": 5,
+                "total_2010": 642680,
+                "total_2014": 629899,
+                "pct_change": -1.9887035538681763
+              },
+              "Saturday": {
+                "dow": 6,
+                "total_2010": 420764,
+                "total_2014": 434881,
+                "pct_change": 3.3550874124212093
+              },
+              "Sunday": {
+                "dow": 7,
+                "total_2010": 373573,
+                "total_2014": 384635,
+                "pct_change": 2.9611347715172043
+              }
+            }
+          },
+          "totals": {
+            "total_2010": 4055975,
+            "total_2014": 4010532,
+            "pct_change": -1.1203964521477539
+          },
+          "weekend_mean": {
+            "mean_2010": 7637.8557692307695,
+            "mean_2014": 7879.961538461538,
+            "pct_change": 3.1698133160106945
+          },
+          "weekday_clause_note": "not evaluated"
+        },
+        "anchors_check": {
+          "anchor_cdc_rows": {
+            "name": "anchor_cdc_rows",
+            "reference": 3652,
+            "computed": 3652,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_ssa_rows": {
+            "name": "anchor_ssa_rows",
+            "reference": 5479,
+            "computed": 5479,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_rows": {
+            "name": "anchor_harmonized_rows",
+            "reference": 7670,
+            "computed": 7670,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_cdc_part_1994_1999": {
+            "name": "anchor_harmonized_cdc_part_1994_1999",
+            "reference": 2191,
+            "computed": 2191,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_ssa_part_2000_2014": {
+            "name": "anchor_harmonized_ssa_part_2000_2014",
+            "reference": 5479,
+            "computed": 5479,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_overlap_2000_2003": {
+            "name": "anchor_overlap_2000_2003",
+            "reference": 1461,
+            "computed": 1461,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_years": {
+            "name": "anchor_harmonized_years",
+            "reference": 21,
+            "computed": 21,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_calendar_mismatches": {
+            "name": "anchor_harmonized_calendar_mismatches",
+            "reference": 0,
+            "computed": 0,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_column_calendar_mismatches": {
+            "name": "anchor_column_calendar_mismatches",
+            "reference": 0,
+            "computed": 0,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_duplicates": {
+            "name": "anchor_harmonized_duplicates",
+            "reference": 0,
+            "computed": 0,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_harmonized_missing": {
+            "name": "anchor_harmonized_missing",
+            "reference": 0,
+            "computed": 0,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_1994_n_weekday": {
+            "name": "anchor_1994_n_weekday",
+            "reference": 260,
+            "computed": 260,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_1994_n_weekend": {
+            "name": "anchor_1994_n_weekend",
+            "reference": 105,
+            "computed": 105,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_1994_W": {
+            "name": "anchor_1994_W",
+            "reference": 11728.0115,
+            "computed": 11728.011538461538,
+            "diff": 3.84615377697628e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_1994_E": {
+            "name": "anchor_1994_E",
+            "reference": 8604.6095,
+            "computed": 8604.609523809524,
+            "diff": 2.380952355451882e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_1994_G": {
+            "name": "anchor_1994_G",
+            "reference": 26.631983,
+            "computed": 26.63198279102083,
+            "diff": -2.0897916996887034e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "G in pp (->26.63%), tolerance 0.02 pp"
+          },
+          "anchor_1994_sd_weekday_ddof1": {
+            "name": "anchor_1994_sd_weekday_ddof1",
+            "reference": 725.844,
+            "computed": 725.8437906054983,
+            "diff": -0.00020939450178047991,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=1 primary"
+          },
+          "anchor_1994_sd_weekend_ddof1": {
+            "name": "anchor_1994_sd_weekend_ddof1",
+            "reference": 496.336,
+            "computed": 496.33587215246484,
+            "diff": -0.0001278475351682573,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=1 primary"
+          },
+          "anchor_2009_G": {
+            "name": "anchor_2009_G",
+            "reference": 38.877026,
+            "computed": 38.87702607107331,
+            "diff": 7.107330901590103e-08,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "G in pp, tolerance 0.02 pp"
+          },
+          "anchor_2010_n_weekday": {
+            "name": "anchor_2010_n_weekday",
+            "reference": 261,
+            "computed": 261,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_2010_n_weekend": {
+            "name": "anchor_2010_n_weekend",
+            "reference": 104,
+            "computed": 104,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": ""
+          },
+          "anchor_2010_W": {
+            "name": "anchor_2010_W",
+            "reference": 12496.6973,
+            "computed": 12496.697318007662,
+            "diff": 1.800766222004313e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_2010_E": {
+            "name": "anchor_2010_E",
+            "reference": 7637.8558,
+            "computed": 7637.8557692307695,
+            "diff": -3.076923076150706e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_2010_G": {
+            "name": "anchor_2010_G",
+            "reference": 38.881005,
+            "computed": 38.881005317903735,
+            "diff": 3.1790373355988777e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "G in pp (->38.88%), tolerance 0.02 pp"
+          },
+          "anchor_2010_total_births": {
+            "name": "anchor_2010_total_births",
+            "reference": 4055975,
+            "computed": 4055975,
+            "diff": 0.0,
+            "tolerance": 500.0,
+            "pass": true,
+            "status": "pass",
+            "note": "total births; tolerance 500 births"
+          },
+          "anchor_2010_sd_weekday_ddof1": {
+            "name": "anchor_2010_sd_weekday_ddof1",
+            "reference": 969.964,
+            "computed": 969.9644781127149,
+            "diff": 0.0004781127148589803,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=1 primary SD"
+          },
+          "anchor_2010_sd_weekend_ddof1": {
+            "name": "anchor_2010_sd_weekend_ddof1",
+            "reference": 588.884,
+            "computed": 588.8837295737454,
+            "diff": -0.00027042625458761904,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=1 primary SD"
+          },
+          "anchor_2010_se_diff_ddof1": {
+            "name": "anchor_2010_se_diff_ddof1",
+            "reference": 83.302,
+            "computed": 83.30173350714614,
+            "diff": -0.00026649285386781685,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=1 primary SE of mean difference"
+          },
+          "anchor_2010_sd_weekday_pop_ddof0": {
+            "name": "anchor_2010_sd_weekday_pop_ddof0",
+            "reference": 968.1045,
+            "computed": 968.104525340701,
+            "diff": 2.534070097226504e-05,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=0 population SD (added column)"
+          },
+          "anchor_2010_sd_weekend_pop_ddof0": {
+            "name": "anchor_2010_sd_weekend_pop_ddof0",
+            "reference": 586.0457,
+            "computed": 586.0457191778778,
+            "diff": 1.9177877788933984e-05,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=0 population SD (added column)"
+          },
+          "anchor_2010_se_diff_pop_ddof0": {
+            "name": "anchor_2010_se_diff_pop_ddof0",
+            "reference": 83.0259,
+            "computed": 83.0259326670831,
+            "diff": 3.2667083104342964e-05,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "ddof=0 population SE (added column)"
+          },
+          "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary": {
+            "name": "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof1_primary",
+            "reference": 968.1,
+            "computed": 969.9644781127149,
+            "diff": 1.8644781127148917,
+            "tolerance": 0.5,
+            "pass": false,
+            "status": "discrepancy",
+            "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 968.1 matches ddof=0 population SD 968.1045; spec formula says ddof=1 -> 969.964 (diff 1.864). ddof=1 kept as primary; ddof0 column added."
+          },
+          "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary": {
+            "name": "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof1_primary",
+            "reference": 586.0,
+            "computed": 588.8837295737454,
+            "diff": 2.883729573745427,
+            "tolerance": 0.5,
+            "pass": false,
+            "status": "discrepancy",
+            "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 586.0 matches ddof=0 population SD 586.0457; spec formula says ddof=1 -> 588.884 (diff 2.884). ddof=1 kept as primary; ddof0 column added."
+          },
+          "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary": {
+            "name": "anchor_2010_se_diff_plan_quoted_ref_vs_ddof1_primary",
+            "reference": 83.0,
+            "computed": 83.30173350714614,
+            "diff": 0.3017335071461389,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "discrepancy",
+            "note": "DOCUMENTED SD DISCREPANCY: plan-quoted 83.0 matches ddof=0 population SE 83.0259; ddof=1 primary gives 83.302 (diff 0.302, still within 0.5-birth tolerance)."
+          },
+          "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof0_pop": {
+            "name": "anchor_2010_sd_weekday_plan_quoted_ref_vs_ddof0_pop",
+            "reference": 968.1,
+            "computed": 968.104525340701,
+            "diff": 0.004525340700979541,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "plan-quoted reference matches ddof=0 population SD (diff 0.0045)"
+          },
+          "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof0_pop": {
+            "name": "anchor_2010_sd_weekend_plan_quoted_ref_vs_ddof0_pop",
+            "reference": 586.0,
+            "computed": 586.0457191778778,
+            "diff": 0.045719177877799666,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "plan-quoted reference matches ddof=0 population SD (diff 0.0457)"
+          },
+          "anchor_2010_se_diff_plan_quoted_ref_vs_ddof0_pop": {
+            "name": "anchor_2010_se_diff_plan_quoted_ref_vs_ddof0_pop",
+            "reference": 83.0,
+            "computed": 83.0259326670831,
+            "diff": 0.02593266708309727,
+            "tolerance": 0.5,
+            "pass": true,
+            "status": "pass",
+            "note": "plan-quoted reference matches ddof=0 population SE (diff 0.0259)"
+          },
+          "anchor_2014_W": {
+            "name": "anchor_2014_W",
+            "reference": 12226.1149,
+            "computed": 12226.114942528735,
+            "diff": 4.252873441146221e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_2014_E": {
+            "name": "anchor_2014_E",
+            "reference": 7879.9615,
+            "computed": 7879.961538461538,
+            "diff": 3.84615377697628e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_2014_G": {
+            "name": "anchor_2014_G",
+            "reference": 35.548115,
+            "computed": 35.54811503488351,
+            "diff": 3.488350586167144e-08,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "G in pp (->35.55%), tolerance 0.02 pp"
+          },
+          "anchor_2014_total_births": {
+            "name": "anchor_2014_total_births",
+            "reference": 4010532,
+            "computed": 4010532,
+            "diff": 0.0,
+            "tolerance": 500.0,
+            "pass": true,
+            "status": "pass",
+            "note": "total births; tolerance 500 births"
+          },
+          "anchor_calibration_2000_abs_diff": {
+            "name": "anchor_calibration_2000_abs_diff",
+            "reference": 0.160984,
+            "computed": 0.16098403053619137,
+            "diff": 3.053619138104757e-08,
+            "tolerance": 0.001,
+            "pass": true,
+            "status": "pass",
+            "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+          },
+          "anchor_calibration_2001_abs_diff": {
+            "name": "anchor_calibration_2001_abs_diff",
+            "reference": 0.208417,
+            "computed": 0.20841675016996675,
+            "diff": -2.4983003324430264e-07,
+            "tolerance": 0.001,
+            "pass": true,
+            "status": "pass",
+            "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+          },
+          "anchor_calibration_2002_abs_diff": {
+            "name": "anchor_calibration_2002_abs_diff",
+            "reference": 0.279989,
+            "computed": 0.2799887771352232,
+            "diff": -2.2286477679989147e-07,
+            "tolerance": 0.001,
+            "pass": true,
+            "status": "pass",
+            "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+          },
+          "anchor_calibration_2003_abs_diff": {
+            "name": "anchor_calibration_2003_abs_diff",
+            "reference": 0.273964,
+            "computed": 0.2739636906135132,
+            "diff": -3.093864867631524e-07,
+            "tolerance": 0.001,
+            "pass": true,
+            "status": "pass",
+            "note": "|G_cdc - G_ssa| in pp; tolerance 0.001 pp"
+          },
+          "anchor_straight_slope_pp_per_year": {
+            "name": "anchor_straight_slope_pp_per_year",
+            "reference": 0.59417033,
+            "computed": 0.5941703298542484,
+            "diff": -1.4575152196272256e-10,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "slope tolerance 0.005 pp/yr"
+          },
+          "anchor_straight_intercept_u_pp": {
+            "name": "anchor_straight_intercept_u_pp",
+            "reference": 33.372603,
+            "computed": 33.37260253381087,
+            "diff": -4.6618912818985336e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_straight_SSE": {
+            "name": "anchor_straight_SSE",
+            "reference": 82.711069,
+            "computed": 82.71106876703516,
+            "diff": -2.3296483675494528e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "SSE tolerance 0.1 pp^2"
+          },
+          "anchor_straight_R2": {
+            "name": "anchor_straight_R2",
+            "reference": 0.766716,
+            "computed": 0.766715770260916,
+            "diff": -2.297390839789415e-07,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "R2 tolerance 0.005"
+          },
+          "anchor_quadratic_intercept_u_pp": {
+            "name": "anchor_quadratic_intercept_u_pp",
+            "reference": 35.249796,
+            "computed": 35.24979599952356,
+            "diff": -4.7644022060922e-10,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_quadratic_linear_b": {
+            "name": "anchor_quadratic_linear_b",
+            "reference": 0.75779978,
+            "computed": 0.7577997844926413,
+            "diff": 4.492641259012942e-09,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "slope tolerance 0.005 pp/yr"
+          },
+          "anchor_quadratic_q": {
+            "name": "anchor_quadratic_q",
+            "reference": -0.05454315,
+            "computed": -0.05454315154613121,
+            "diff": -1.5461312091735735e-09,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "quadratic coefficient tolerance 0.005"
+          },
+          "anchor_quadratic_vertex_year": {
+            "name": "anchor_quadratic_vertex_year",
+            "reference": 2009.446791,
+            "computed": 2009.4467913295375,
+            "diff": 3.2953744266706053e-07,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "vertex tolerance 0.05 yr"
+          },
+          "anchor_quadratic_concave": {
+            "name": "anchor_quadratic_concave",
+            "reference": true,
+            "computed": true,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": "concavity q<0"
+          },
+          "anchor_quadratic_SSE": {
+            "name": "anchor_quadratic_SSE",
+            "reference": 15.974886,
+            "computed": 15.97488636618383,
+            "diff": 3.6618382992514853e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "SSE tolerance 0.1 pp^2"
+          },
+          "anchor_broken_best_c": {
+            "name": "anchor_broken_best_c",
+            "reference": 2007,
+            "computed": 2007,
+            "diff": 0.0,
+            "tolerance": 0.0,
+            "pass": true,
+            "status": "pass",
+            "note": "candidate year"
+          },
+          "anchor_broken_level_at_break_pp": {
+            "name": "anchor_broken_level_at_break_pp",
+            "reference": 39.199635,
+            "computed": 39.19963472357463,
+            "diff": -2.764253679288231e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_broken_slope_before": {
+            "name": "anchor_broken_slope_before",
+            "reference": 1.009986,
+            "computed": 1.009985587711782,
+            "diff": -4.122882180102039e-07,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "slope tolerance 0.005 pp/yr"
+          },
+          "anchor_broken_slope_after": {
+            "name": "anchor_broken_slope_after",
+            "reference": -0.419379,
+            "computed": -0.41937936117349695,
+            "diff": -3.6117349694331224e-07,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "slope tolerance 0.005 pp/yr"
+          },
+          "anchor_broken_SSE": {
+            "name": "anchor_broken_SSE",
+            "reference": 6.089222,
+            "computed": 6.08922171160497,
+            "diff": -2.8839503052324744e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "SSE tolerance 0.1 pp^2"
+          },
+          "anchor_broken_candidate_c2008_SSE": {
+            "name": "anchor_broken_candidate_c2008_SSE",
+            "reference": 6.40851,
+            "computed": 6.408509505854955,
+            "diff": -4.941450448825435e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+          },
+          "anchor_broken_candidate_c2006_SSE": {
+            "name": "anchor_broken_candidate_c2006_SSE",
+            "reference": 7.19551,
+            "computed": 7.195514048327,
+            "diff": 4.0483270007385386e-06,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+          },
+          "anchor_broken_candidate_c2009_SSE": {
+            "name": "anchor_broken_candidate_c2009_SSE",
+            "reference": 7.81237,
+            "computed": 7.812370777486713,
+            "diff": 7.774867132326335e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "broken-line candidate SSE; tolerance 0.1 pp^2"
+          },
+          "anchor_post_2010_slope_pp_per_year": {
+            "name": "anchor_post_2010_slope_pp_per_year",
+            "reference": -0.866811,
+            "computed": -0.8668110176461324,
+            "diff": -1.7646132444149032e-08,
+            "tolerance": 0.005,
+            "pass": true,
+            "status": "pass",
+            "note": "slope tolerance 0.005 pp/yr"
+          },
+          "anchor_post_2010_SSE": {
+            "name": "anchor_post_2010_SSE",
+            "reference": 0.092758,
+            "computed": 0.0927583946582532,
+            "diff": 3.9465825320272874e-07,
+            "tolerance": 0.1,
+            "pass": true,
+            "status": "pass",
+            "note": "SSE tolerance 0.1 pp^2"
+          },
+          "anchor_endpoint_d_1994_to_2009": {
+            "name": "anchor_endpoint_d_1994_to_2009",
+            "reference": 12.245043,
+            "computed": 12.245043280052478,
+            "diff": 2.8005247720841453e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_d_1994_to_2010": {
+            "name": "anchor_endpoint_d_1994_to_2010",
+            "reference": 12.249023,
+            "computed": 12.249022526882904,
+            "diff": -4.7311709572284144e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_d_2009_to_2010": {
+            "name": "anchor_endpoint_d_2009_to_2010",
+            "reference": 0.003979,
+            "computed": 0.003979246830425609,
+            "diff": 2.4683042560910695e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_d_2009_to_2014": {
+            "name": "anchor_endpoint_d_2009_to_2014",
+            "reference": -3.328911,
+            "computed": -3.328911036189801,
+            "diff": -3.6189800933783545e-08,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_d_2010_to_2014": {
+            "name": "anchor_endpoint_d_2010_to_2014",
+            "reference": -3.33289,
+            "computed": -3.3328902830202267,
+            "diff": -2.830202268100379e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_d_1994_to_2014": {
+            "name": "anchor_endpoint_d_1994_to_2014",
+            "reference": 8.916132,
+            "computed": 8.916132243862677,
+            "diff": 2.438626776068986e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_endpoint_fall_2010_to_2014_pp": {
+            "name": "anchor_endpoint_fall_2010_to_2014_pp",
+            "reference": 3.33289,
+            "computed": 3.3328902830202267,
+            "diff": 2.830202268100379e-07,
+            "tolerance": 0.02,
+            "pass": true,
+            "status": "pass",
+            "note": "pp tolerance 0.02"
+          },
+          "anchor_context_weekend_mean_2010": {
+            "name": "anchor_context_weekend_mean_2010",
+            "reference": 7637.8558,
+            "computed": 7637.8557692307695,
+            "diff": -3.076923076150706e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_context_weekend_mean_2014": {
+            "name": "anchor_context_weekend_mean_2014",
+            "reference": 7879.9615,
+            "computed": 7879.961538461538,
+            "diff": 3.84615377697628e-05,
+            "tolerance": 1.0,
+            "pass": true,
+            "status": "pass",
+            "note": "per-date mean; tolerance 1 birth"
+          },
+          "anchor_context_weekend_mean_pct_change": {
+            "name": "anchor_context_weekend_mean_pct_change",
+            "reference": 3.1698,
+            "computed": 3.1698133160106945,
+            "diff": 1.3316010694541802e-05,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_total_2010": {
+            "name": "anchor_context_total_2010",
+            "reference": 4055975,
+            "computed": 4055975,
+            "diff": 0.0,
+            "tolerance": 500.0,
+            "pass": true,
+            "status": "pass",
+            "note": "total births; tolerance 500 births"
+          },
+          "anchor_context_total_2014": {
+            "name": "anchor_context_total_2014",
+            "reference": 4010532,
+            "computed": 4010532,
+            "diff": 0.0,
+            "tolerance": 500.0,
+            "pass": true,
+            "status": "pass",
+            "note": "total births; tolerance 500 births"
+          },
+          "anchor_context_total_pct_change": {
+            "name": "anchor_context_total_pct_change",
+            "reference": -1.1204,
+            "computed": -1.1203964521477539,
+            "diff": 3.547852246210681e-06,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Monday": {
+            "name": "anchor_context_weekday_pct_change_Monday",
+            "reference": 0.44,
+            "computed": 0.43827611395179655,
+            "diff": -0.001723886048203449,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Monday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Tuesday": {
+            "name": "anchor_context_weekday_pct_change_Tuesday",
+            "reference": -2.37,
+            "computed": -2.372675792834611,
+            "diff": -0.002675792834610835,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Tuesday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Wednesday": {
+            "name": "anchor_context_weekday_pct_change_Wednesday",
+            "reference": -4.69,
+            "computed": -4.688267832100912,
+            "diff": 0.001732167899088033,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Wednesday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Thursday": {
+            "name": "anchor_context_weekday_pct_change_Thursday",
+            "reference": -3.85,
+            "computed": -3.853678898038171,
+            "diff": -0.003678898038170786,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Thursday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Friday": {
+            "name": "anchor_context_weekday_pct_change_Friday",
+            "reference": -0.1,
+            "computed": -0.10387092990410407,
+            "diff": -0.0038709299041040646,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Friday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Saturday": {
+            "name": "anchor_context_weekday_pct_change_Saturday",
+            "reference": 3.36,
+            "computed": 3.3550874124212093,
+            "diff": -0.004912587578790539,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Saturday; descriptive context only; percent change tolerance 0.05 percentage points"
+          },
+          "anchor_context_weekday_pct_change_Sunday": {
+            "name": "anchor_context_weekday_pct_change_Sunday",
+            "reference": 2.96,
+            "computed": 2.9611347715172043,
+            "diff": 0.0011347715172043138,
+            "tolerance": 0.05,
+            "pass": true,
+            "status": "pass",
+            "note": "2010->2014 per-date mean change for Sunday; descriptive context only; percent change tolerance 0.05 percentage points"
+          }
+        }
+      },
+      "verdict": {
+        "verdict": "reversal_supported",
+        "verdict_day_level": "reversal_supported",
+        "verdict_block_level": "reversal_supported",
+        "verdict_block_alt_level": "reversal_supported",
+        "block_sensitivity_disagreement": false,
+        "block_alt_disagreement": false,
+        "block_alt_agrees_with_day": true,
+        "block_alt_all_support_flags": true,
+        "downgrade_reason": null,
+        "decision_priority": [
+          "X1-X4 present -> contradicted",
+          "all A-E -> reversal_supported",
+          "Fp < 1.0 -> no_material_difference"
+        ],
+        "flags_day": {
+          "A": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "X1": false,
+          "X2": false,
+          "X3": false,
+          "X4": false
+        },
+        "flags_block": {
+          "A": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "X1": false,
+          "X2": false,
+          "X3": false,
+          "X4": false
+        },
+        "flags_block_alt": {
+          "A": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "X1": false,
+          "X2": false,
+          "X3": false,
+          "X4": false
+        },
+        "point_quantities": {
+          "g1994": 26.63198279102083,
+          "g2009": 38.87702607107331,
+          "g2010": 38.881005317903735,
+          "g2014": 35.54811503488351,
+          "Fp": 3.3328902830202267,
+          "peak_point_window_max": 38.881005317903735,
+          "peak_point_year": 2010,
+          "b2_point": -0.41937936117349695
+        },
+        "probabilities": {
+          "p_peak_2009_2010_day": 0.716,
+          "p_peak_2009_day": 0.3465,
+          "p_peak_2010_day": 0.3695,
+          "p_b2_negative_day": 1.0,
+          "concave_fraction_day": 1.0,
+          "p_peak_2009_2010_block": 0.9355,
+          "p_peak_2009_block": 0.4655,
+          "p_peak_2010_block": 0.47,
+          "p_b2_negative_block": 1.0,
+          "concave_fraction_block": 1.0,
+          "p_peak_2009_2010_block_alt": 0.9345,
+          "p_peak_2009_block_alt": 0.5495,
+          "p_peak_2010_block_alt": 0.385,
+          "p_b2_negative_block_alt": 1.0,
+          "concave_fraction_block_alt": 1.0
+        },
+        "evidence": {
+          "day": {
+            "p_peak_2009_2010": 0.716,
+            "p_peak_2009": 0.3465,
+            "p_peak_2010": 0.3695,
+            "vertex": {
+              "median": 2009.4842482503352,
+              "ci_2.5": 2008.6821709914304,
+              "ci_97.5": 2010.3519469489643
+            },
+            "slope_post2010": {
+              "median": -0.8649068594060737,
+              "ci_2.5": -1.2112719062441097,
+              "ci_97.5": -0.5224840669598535
+            },
+            "slope_before": {
+              "median": 0.9940254822379799,
+              "ci_2.5": 0.8696212040750461,
+              "ci_97.5": 1.1225098699951859
+            },
+            "slope_after": {
+              "median": -0.49350958409860457,
+              "ci_2.5": -1.101281024618589,
+              "ci_97.5": -0.16979927697559608
+            },
+            "fall_2010_2014": {
+              "median": 3.322094910755574,
+              "ci_2.5": 1.8798237846935826,
+              "ci_97.5": 4.8271253065781465
+            },
+            "harmonic_2010": {
+              "n": 2000,
+              "median": 38.89604003606351,
+              "ci_2.5": 37.8030565921648,
+              "ci_97.5": 39.95223279851188
+            },
+            "harmonic_2014": {
+              "n": 2000,
+              "median": 35.58066985049227,
+              "ci_2.5": 34.46482573077153,
+              "ci_97.5": 36.61446419713259
+            },
+            "g1994": {
+              "n": 2000,
+              "median": 26.634404056308334,
+              "ci_2.5": 25.645287438498162,
+              "ci_97.5": 27.570194982848157
+            },
+            "g2009": {
+              "n": 2000,
+              "median": 38.85944082277352,
+              "ci_2.5": 37.76183899879279,
+              "ci_97.5": 39.94932931701
+            },
+            "concave_fraction": 1.0,
+            "p_b2_negative": 1.0,
+            "b2_point": -0.41937936117349695
+          },
+          "block": {
+            "p_peak_2009_2010": 0.9355,
+            "p_peak_2009": 0.4655,
+            "p_peak_2010": 0.47,
+            "vertex": {
+              "median": 2009.451755453979,
+              "ci_2.5": 2008.9974077448508,
+              "ci_97.5": 2009.9644314468394
+            },
+            "slope_post2010": {
+              "median": -0.8639868891989495,
+              "ci_2.5": -1.0749540632441614,
+              "ci_97.5": -0.6678392660210543
+            },
+            "slope_before": {
+              "median": 1.003045134509086,
+              "ci_2.5": 0.8946655898400508,
+              "ci_97.5": 1.083630046218081
+            },
+            "slope_after": {
+              "median": -0.4505139527183257,
+              "ci_2.5": -0.9467435900780276,
+              "ci_97.5": -0.2192663050517182
+            },
+            "fall_2010_2014": {
+              "median": 3.3199589830317286,
+              "ci_2.5": 2.5202305455503584,
+              "ci_97.5": 4.2149726018492
+            },
+            "harmonic_2010": {
+              "n": 2000,
+              "median": 38.87645488704922,
+              "ci_2.5": 38.35276439635962,
+              "ci_97.5": 39.359602652404
+            },
+            "harmonic_2014": {
+              "n": 2000,
+              "median": 35.57424358301503,
+              "ci_2.5": 34.80319051955761,
+              "ci_97.5": 36.1464996781846
+            },
+            "g1994": {
+              "n": 2000,
+              "median": 26.632650193009933,
+              "ci_2.5": 26.169176731414506,
+              "ci_97.5": 27.129749661726954
+            },
+            "g2009": {
+              "n": 2000,
+              "median": 38.874787316839175,
+              "ci_2.5": 38.41427355685298,
+              "ci_97.5": 39.29700865653179
+            },
+            "concave_fraction": 1.0,
+            "p_b2_negative": 1.0,
+            "b2_point": -0.41937936117349695
+          },
+          "block_alt": {
+            "p_peak_2009_2010": 0.9345,
+            "p_peak_2009": 0.5495,
+            "p_peak_2010": 0.385,
+            "vertex": {
+              "median": 2009.423602042489,
+              "ci_2.5": 2008.9408976253594,
+              "ci_97.5": 2009.9508726266915
+            },
+            "slope_post2010": {
+              "median": -0.8444224253688524,
+              "ci_2.5": -1.0419094032532594,
+              "ci_97.5": -0.6695910618348442
+            },
+            "slope_before": {
+              "median": 1.0016324954281017,
+              "ci_2.5": 0.8954544386846364,
+              "ci_97.5": 1.086165259642457
+            },
+            "slope_after": {
+              "median": -0.4620285657726235,
+              "ci_2.5": -0.9336471007366702,
+              "ci_97.5": -0.22528232205408688
+            },
+            "fall_2010_2014": {
+              "median": 3.280888747021013,
+              "ci_2.5": 2.48962515688791,
+              "ci_97.5": 4.170864992124683
+            },
+            "harmonic_2010": {
+              "n": 2000,
+              "median": 38.87560169629184,
+              "ci_2.5": 38.310580848971306,
+              "ci_97.5": 39.40703012590597
+            },
+            "harmonic_2014": {
+              "n": 2000,
+              "median": 35.60967976730578,
+              "ci_2.5": 34.85726274421624,
+              "ci_97.5": 36.153880534292675
+            },
+            "g1994": {
+              "n": 2000,
+              "median": 26.582138984289053,
+              "ci_2.5": 26.091447385456178,
+              "ci_97.5": 27.16076102321637
+            },
+            "g2009": {
+              "n": 2000,
+              "median": 38.965285477020785,
+              "ci_2.5": 38.482443830764694,
+              "ci_97.5": 39.37987672087651
+            },
+            "concave_fraction": 1.0,
+            "p_b2_negative": 1.0,
+            "b2_point": -0.41937936117349695
+          }
+        },
+        "thresholds": {
+          "p_peak_min": 0.5,
+          "concave_fraction_min": 0.5,
+          "vertex_window": [
+            2009,
+            2010
+          ],
+          "slope_hi_max": 0.0,
+          "Fp_min": 1.0,
+          "fall_lo_min": 0.0,
+          "p_b2neg_min": 0.5
+        },
+        "diagnostics": {
+          "peak_elsewhere": {
+            "day": {
+              "year": 2011,
+              "prob": 0.1005
+            },
+            "block": {
+              "year": 2011,
+              "prob": 0.044
+            },
+            "block_alt": {
+              "year": 2011,
+              "prob": 0.0385
+            }
+          },
+          "tie_draws": {
+            "day": {
+              "peak_tie_draws": 0,
+              "breakpoint_tie_draws": 0
+            },
+            "block": {
+              "peak_tie_draws": 0,
+              "breakpoint_tie_draws": 0
+            },
+            "block_alt": {
+              "peak_tie_draws": 0,
+              "breakpoint_tie_draws": 0
+            }
+          },
+          "nan_counts": {
+            "day": {
+              "vertex_year": 0,
+              "q_c": 0,
+              "slope_before": 0,
+              "slope_after": 0,
+              "post2010_slope": 0,
+              "fall": 0,
+              "harmonic_2010": 0,
+              "harmonic_2014": 0,
+              "g1994": 0,
+              "g2009": 0,
+              "sse_line": 0,
+              "sse_quad": 0,
+              "sse_broken": 0,
+              "sse_post": 0
+            },
+            "block": {
+              "vertex_year": 0,
+              "q_c": 0,
+              "slope_before": 0,
+              "slope_after": 0,
+              "post2010_slope": 0,
+              "fall": 0,
+              "harmonic_2010": 0,
+              "harmonic_2014": 0,
+              "g1994": 0,
+              "g2009": 0,
+              "sse_line": 0,
+              "sse_quad": 0,
+              "sse_broken": 0,
+              "sse_post": 0
+            },
+            "block_alt": {
+              "vertex_year": 0,
+              "q_c": 0,
+              "slope_before": 0,
+              "slope_after": 0,
+              "post2010_slope": 0,
+              "fall": 0,
+              "harmonic_2010": 0,
+              "harmonic_2014": 0,
+              "g1994": 0,
+              "g2009": 0,
+              "sse_line": 0,
+              "sse_quad": 0,
+              "sse_broken": 0,
+              "sse_post": 0
+            }
+          }
+        },
+        "weekday_specific_clause": {
+          "evaluated": false,
+          "belongs_to": "separate weekday-specific analysis",
+          "conditions_not_evaluated": [
+            "Tue-Thu weekday per-date means each fall >=2% with combined Tue-Thu interval below 0",
+            "Sat and Sun rise >=2% with combined weekend interval above 0",
+            "Mon and Fri point changes within +/-0.5% of their 2010 per-date means"
+          ]
+        },
+        "context_weekday_means_note": "descriptive context only; verdict clause not evaluated"
+      },
+      "bootstrap_summaries": {
+        "day": {
+          "scheme": "day",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.028,
+            "2006": 0.051,
+            "2007": 0.0475,
+            "2008": 0.056,
+            "2009": 0.3465,
+            "2010": 0.3695,
+            "2011": 0.1005,
+            "2012": 0.001,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.716,
+          "p_peak_2009": 0.3465,
+          "p_peak_2010": 0.3695,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2010,
+          "modal_peak_prob": 0.3695,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.1005
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.4842482503352,
+            "ci_2.5": 2008.6821709914304,
+            "ci_97.5": 2010.3519469489643
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.013,
+            "2006": 0.2165,
+            "2007": 0.331,
+            "2008": 0.227,
+            "2009": 0.1995,
+            "2010": 0.013,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.4225000000001,
+            "modal_year": 2007,
+            "modal_prob": 0.331
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8649068594060737,
+            "ci_2.5": -1.2112719062441097,
+            "ci_97.5": -0.5224840669598535
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 0.9940254822379799,
+            "ci_2.5": 0.8696212040750461,
+            "ci_97.5": 1.1225098699951859
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.49350958409860457,
+            "ci_2.5": -1.101281024618589,
+            "ci_97.5": -0.16979927697559608
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05433535594305004,
+            "ci_2.5": -0.06199261793221731,
+            "ci_97.5": -0.0475517131951808
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.322094910755574,
+            "ci_2.5": 1.8798237846935826,
+            "ci_97.5": 4.8271253065781465
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.89604003606351,
+            "ci_2.5": 37.8030565921648,
+            "ci_97.5": 39.95223279851188
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.58066985049227,
+            "ci_2.5": 34.46482573077153,
+            "ci_97.5": 36.61446419713259
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.89604003606351,
+            "ci_2.5": 37.8030565921648,
+            "ci_97.5": 39.95223279851188
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.58066985049227,
+            "ci_2.5": 34.46482573077153,
+            "ci_97.5": 36.61446419713259
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.634404056308334,
+            "ci_2.5": 25.645287438498162,
+            "ci_97.5": 27.570194982848157
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.85944082277352,
+            "ci_2.5": 37.76183899879279,
+            "ci_97.5": 39.94932931701
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 87.99791670146368,
+            "ci_2.5": 70.24395941699348,
+            "ci_97.5": 111.2544961455493
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 21.711565329646234,
+            "ci_2.5": 13.459932365063022,
+            "ci_97.5": 31.79618634960114
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 10.648207291199778,
+            "ci_2.5": 5.533058480763361,
+            "ci_97.5": 17.13720872157633
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.8681318450265918,
+            "ci_2.5": 0.07958195138094026,
+            "ci_97.5": 3.284221379393753
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.634404056308334,
+              "ci_2.5": 25.645287438498162,
+              "ci_97.5": 27.570194982848157
+            },
+            "1995": {
+              "median": 27.256717572641826,
+              "ci_2.5": 26.200344966857855,
+              "ci_97.5": 28.325243954661047
+            },
+            "1996": {
+              "median": 27.51457698517978,
+              "ci_2.5": 26.484339474016977,
+              "ci_97.5": 28.5587923729856
+            },
+            "1997": {
+              "median": 29.044669359634124,
+              "ci_2.5": 28.00003025432082,
+              "ci_97.5": 30.13811466325804
+            },
+            "1998": {
+              "median": 29.884259000776623,
+              "ci_2.5": 28.726253351718224,
+              "ci_97.5": 30.9111021416532
+            },
+            "1999": {
+              "median": 31.218805405580554,
+              "ci_2.5": 30.013113206480543,
+              "ci_97.5": 32.35550925780446
+            },
+            "2000": {
+              "median": 31.63578892147273,
+              "ci_2.5": 30.485610259841653,
+              "ci_97.5": 32.72499725960237
+            },
+            "2001": {
+              "median": 32.974622218287976,
+              "ci_2.5": 31.786827471271952,
+              "ci_97.5": 34.1381191719401
+            },
+            "2002": {
+              "median": 34.301099698122144,
+              "ci_2.5": 33.12463471867449,
+              "ci_97.5": 35.371602351794955
+            },
+            "2003": {
+              "median": 35.30535925803136,
+              "ci_2.5": 34.13653757507668,
+              "ci_97.5": 36.43034745525888
+            },
+            "2004": {
+              "median": 36.36814760108412,
+              "ci_2.5": 35.218187907029424,
+              "ci_97.5": 37.41837438668469
+            },
+            "2005": {
+              "median": 37.99928784494527,
+              "ci_2.5": 36.874696891235835,
+              "ci_97.5": 39.12827663771132
+            },
+            "2006": {
+              "median": 38.05864379063155,
+              "ci_2.5": 36.845604280576445,
+              "ci_97.5": 39.318270650658754
+            },
+            "2007": {
+              "median": 38.0301993169077,
+              "ci_2.5": 36.78500758960099,
+              "ci_97.5": 39.24840288205213
+            },
+            "2008": {
+              "median": 38.19050064310957,
+              "ci_2.5": 37.00664075934504,
+              "ci_97.5": 39.278497420720605
+            },
+            "2009": {
+              "median": 38.85944082277352,
+              "ci_2.5": 37.76183899879279,
+              "ci_97.5": 39.94932931701
+            },
+            "2010": {
+              "median": 38.89604003606351,
+              "ci_2.5": 37.8030565921648,
+              "ci_97.5": 39.95223279851188
+            },
+            "2011": {
+              "median": 38.38111881238141,
+              "ci_2.5": 37.18636230472415,
+              "ci_97.5": 39.50885705533089
+            },
+            "2012": {
+              "median": 37.1495321849959,
+              "ci_2.5": 35.900063755856245,
+              "ci_97.5": 38.283416435095134
+            },
+            "2013": {
+              "median": 36.388631434781445,
+              "ci_2.5": 35.22468251422718,
+              "ci_97.5": 37.48826321902446
+            },
+            "2014": {
+              "median": 35.58066985049227,
+              "ci_2.5": 34.46482573077153,
+              "ci_97.5": 36.61446419713259
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "day",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): wi=rng.integers(0, len(wd[y]), len(wd[y])); ki=rng.integers(0, len(wk[y]), len(wk[y])); W=wd[...",
+            "g_matrix_provided": true
+          }
+        },
+        "block": {
+          "scheme": "block",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0045,
+            "2006": 0.001,
+            "2007": 0.0065,
+            "2008": 0.0085,
+            "2009": 0.4655,
+            "2010": 0.47,
+            "2011": 0.044,
+            "2012": 0.0,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.9355,
+          "p_peak_2009": 0.4655,
+          "p_peak_2010": 0.47,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2010,
+          "modal_peak_prob": 0.47,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.044
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.451755453979,
+            "ci_2.5": 2008.9974077448508,
+            "ci_97.5": 2009.9644314468394
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0005,
+            "2006": 0.1365,
+            "2007": 0.4915,
+            "2008": 0.3055,
+            "2009": 0.066,
+            "2010": 0.0,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.3,
+            "modal_year": 2007,
+            "modal_prob": 0.4915
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8639868891989495,
+            "ci_2.5": -1.0749540632441614,
+            "ci_97.5": -0.6678392660210543
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 1.003045134509086,
+            "ci_2.5": 0.8946655898400508,
+            "ci_97.5": 1.083630046218081
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.4505139527183257,
+            "ci_2.5": -0.9467435900780276,
+            "ci_97.5": -0.2192663050517182
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05454823914614326,
+            "ci_2.5": -0.05862608126689448,
+            "ci_97.5": -0.050315546360053136
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.3199589830317286,
+            "ci_2.5": 2.5202305455503584,
+            "ci_97.5": 4.2149726018492
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87645488704922,
+            "ci_2.5": 38.35276439635962,
+            "ci_97.5": 39.359602652404
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.57424358301503,
+            "ci_2.5": 34.80319051955761,
+            "ci_97.5": 36.1464996781846
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.87645488704922,
+            "ci_2.5": 38.35276439635962,
+            "ci_97.5": 39.359602652404
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.57424358301503,
+            "ci_2.5": 34.80319051955761,
+            "ci_97.5": 36.1464996781846
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.632650193009933,
+            "ci_2.5": 26.169176731414506,
+            "ci_97.5": 27.129749661726954
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.874787316839175,
+            "ci_2.5": 38.41427355685298,
+            "ci_97.5": 39.29700865653179
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 84.411186117136,
+            "ci_2.5": 73.0576826666157,
+            "ci_97.5": 97.02577249523584
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 17.684596171201463,
+            "ci_2.5": 13.050791696931332,
+            "ci_97.5": 23.080448520601852
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 7.37340189174065,
+            "ci_2.5": 4.560394674096065,
+            "ci_97.5": 11.197083865660396
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.31280483448069385,
+            "ci_2.5": 0.030775086433525906,
+            "ci_97.5": 1.2793821772293426
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.632650193009933,
+              "ci_2.5": 26.169176731414506,
+              "ci_97.5": 27.129749661726954
+            },
+            "1995": {
+              "median": 27.275237425973835,
+              "ci_2.5": 26.69025084149998,
+              "ci_97.5": 27.82389096848743
+            },
+            "1996": {
+              "median": 27.519330802960994,
+              "ci_2.5": 26.721055781470195,
+              "ci_97.5": 28.16595996046768
+            },
+            "1997": {
+              "median": 29.06962702618086,
+              "ci_2.5": 28.383671297582104,
+              "ci_97.5": 29.632970570386455
+            },
+            "1998": {
+              "median": 29.87127963076908,
+              "ci_2.5": 29.339293450373592,
+              "ci_97.5": 30.351153426050818
+            },
+            "1999": {
+              "median": 31.19550738096653,
+              "ci_2.5": 30.74709576653102,
+              "ci_97.5": 31.6544099572282
+            },
+            "2000": {
+              "median": 31.649213540578472,
+              "ci_2.5": 31.18228349473689,
+              "ci_97.5": 32.13200423206536
+            },
+            "2001": {
+              "median": 32.95167808068432,
+              "ci_2.5": 32.10749515825879,
+              "ci_97.5": 33.66674492157092
+            },
+            "2002": {
+              "median": 34.30684607466741,
+              "ci_2.5": 33.54993382330899,
+              "ci_97.5": 34.94947795793162
+            },
+            "2003": {
+              "median": 35.34759236534019,
+              "ci_2.5": 34.640321517128406,
+              "ci_97.5": 35.94554488634229
+            },
+            "2004": {
+              "median": 36.35495316044151,
+              "ci_2.5": 35.80382399730113,
+              "ci_97.5": 36.89140326935308
+            },
+            "2005": {
+              "median": 38.014887581851596,
+              "ci_2.5": 37.39012132251644,
+              "ci_97.5": 38.65753634343799
+            },
+            "2006": {
+              "median": 38.05648979993217,
+              "ci_2.5": 37.50217967628035,
+              "ci_97.5": 38.561615982700154
+            },
+            "2007": {
+              "median": 38.03830578891869,
+              "ci_2.5": 37.04845814960495,
+              "ci_97.5": 38.798435421914995
+            },
+            "2008": {
+              "median": 38.199159450745476,
+              "ci_2.5": 37.45292512900065,
+              "ci_97.5": 38.79565878315941
+            },
+            "2009": {
+              "median": 38.874787316839175,
+              "ci_2.5": 38.41427355685298,
+              "ci_97.5": 39.29700865653179
+            },
+            "2010": {
+              "median": 38.87645488704922,
+              "ci_2.5": 38.35276439635962,
+              "ci_97.5": 39.359602652404
+            },
+            "2011": {
+              "median": 38.37657142504618,
+              "ci_2.5": 37.76569943093663,
+              "ci_97.5": 38.9876551144881
+            },
+            "2012": {
+              "median": 37.17086609316809,
+              "ci_2.5": 36.49907778866683,
+              "ci_97.5": 37.6666384851881
+            },
+            "2013": {
+              "median": 36.4039779134517,
+              "ci_2.5": 35.56390365907791,
+              "ci_97.5": 37.04442654074157
+            },
+            "2014": {
+              "median": 35.57424358301503,
+              "ci_2.5": 34.80319051955761,
+              "ci_97.5": 36.1464996781846
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "block",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): idx=rng.integers(0, K_y, K_y) with K_y=53 (52 full 7-row blocks + 1 partial block of 1 or 2 d...",
+            "g_matrix_provided": true
+          }
+        },
+        "block_alt": {
+          "scheme": "block_alt",
+          "p_peak_by_year": {
+            "1994": 0.0,
+            "1995": 0.0,
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.002,
+            "2006": 0.002,
+            "2007": 0.0095,
+            "2008": 0.0135,
+            "2009": 0.5495,
+            "2010": 0.385,
+            "2011": 0.0385,
+            "2012": 0.0,
+            "2013": 0.0,
+            "2014": 0.0
+          },
+          "p_peak_2009_2010": 0.9345,
+          "p_peak_2009": 0.5495,
+          "p_peak_2010": 0.385,
+          "peak_mass_sum": 1.0,
+          "peak_tie_draws": 0,
+          "modal_peak_year": 2009,
+          "modal_peak_prob": 0.5495,
+          "peak_elsewhere_diagnostic": {
+            "year": 2011,
+            "prob": 0.0385
+          },
+          "concave_fraction": 1.0,
+          "concave_draws": 2000,
+          "convex_draws": 0,
+          "vertex": {
+            "n": 2000,
+            "median": 2009.423602042489,
+            "ci_2.5": 2008.9408976253594,
+            "ci_97.5": 2009.9508726266915
+          },
+          "breakpoint_frequency": {
+            "1996": 0.0,
+            "1997": 0.0,
+            "1998": 0.0,
+            "1999": 0.0,
+            "2000": 0.0,
+            "2001": 0.0,
+            "2002": 0.0,
+            "2003": 0.0,
+            "2004": 0.0,
+            "2005": 0.0,
+            "2006": 0.112,
+            "2007": 0.489,
+            "2008": 0.3375,
+            "2009": 0.0615,
+            "2010": 0.0,
+            "2011": 0.0,
+            "2012": 0.0,
+            "2013": 0.0
+          },
+          "breakpoint_frequency_mass_sum": 1.0,
+          "breakpoint_quantiles": {
+            "quantile_2.5_year": 2006,
+            "quantile_97.5_year": 2009,
+            "median_year": 2007,
+            "mean_year": 2007.3485,
+            "modal_year": 2007,
+            "modal_prob": 0.489
+          },
+          "p_b2_negative": 1.0,
+          "fraction_rows_slope_after_negative": 1.0,
+          "slope_post2010": {
+            "n": 2000,
+            "median": -0.8444224253688524,
+            "ci_2.5": -1.0419094032532594,
+            "ci_97.5": -0.6695910618348442
+          },
+          "slope_before": {
+            "n": 2000,
+            "median": 1.0016324954281017,
+            "ci_2.5": 0.8954544386846364,
+            "ci_97.5": 1.086165259642457
+          },
+          "slope_after": {
+            "n": 2000,
+            "median": -0.4620285657726235,
+            "ci_2.5": -0.9336471007366702,
+            "ci_97.5": -0.22528232205408688
+          },
+          "q_c": {
+            "n": 2000,
+            "median": -0.05496548319064058,
+            "ci_2.5": -0.05932283913035055,
+            "ci_97.5": -0.05038912805304829
+          },
+          "fall_2010_2014": {
+            "n": 2000,
+            "median": 3.280888747021013,
+            "ci_2.5": 2.48962515688791,
+            "ci_97.5": 4.170864992124683
+          },
+          "harmonic_2010": {
+            "n": 2000,
+            "median": 38.87560169629184,
+            "ci_2.5": 38.310580848971306,
+            "ci_97.5": 39.40703012590597
+          },
+          "harmonic_2014": {
+            "n": 2000,
+            "median": 35.60967976730578,
+            "ci_2.5": 34.85726274421624,
+            "ci_97.5": 36.153880534292675
+          },
+          "g2010": {
+            "n": 2000,
+            "median": 38.87560169629184,
+            "ci_2.5": 38.310580848971306,
+            "ci_97.5": 39.40703012590597
+          },
+          "g2014": {
+            "n": 2000,
+            "median": 35.60967976730578,
+            "ci_2.5": 34.85726274421624,
+            "ci_97.5": 36.153880534292675
+          },
+          "g1994": {
+            "n": 2000,
+            "median": 26.582138984289053,
+            "ci_2.5": 26.091447385456178,
+            "ci_97.5": 27.16076102321637
+          },
+          "g2009": {
+            "n": 2000,
+            "median": 38.965285477020785,
+            "ci_2.5": 38.482443830764694,
+            "ci_97.5": 39.37987672087651
+          },
+          "sse_line": {
+            "n": 2000,
+            "median": 84.60171488094961,
+            "ci_2.5": 73.49111802201661,
+            "ci_97.5": 98.75226459054882
+          },
+          "sse_quad": {
+            "n": 2000,
+            "median": 17.06474002835619,
+            "ci_2.5": 12.53293205532469,
+            "ci_97.5": 22.41079817155088
+          },
+          "sse_broken": {
+            "n": 2000,
+            "median": 7.2615765047106935,
+            "ci_2.5": 4.25407089105518,
+            "ci_97.5": 11.085960478462926
+          },
+          "sse_post": {
+            "n": 2000,
+            "median": 0.34576477849352977,
+            "ci_2.5": 0.029863270220565064,
+            "ci_97.5": 1.553762173110355
+          },
+          "per_year_g_ci": {
+            "1994": {
+              "median": 26.582138984289053,
+              "ci_2.5": 26.091447385456178,
+              "ci_97.5": 27.16076102321637
+            },
+            "1995": {
+              "median": 27.2153683254222,
+              "ci_2.5": 26.56642456088791,
+              "ci_97.5": 27.84432585158238
+            },
+            "1996": {
+              "median": 27.504116759816156,
+              "ci_2.5": 26.693540146760615,
+              "ci_97.5": 28.191294028274108
+            },
+            "1997": {
+              "median": 29.105870281458184,
+              "ci_2.5": 28.453886939485162,
+              "ci_97.5": 29.698091175019165
+            },
+            "1998": {
+              "median": 29.910742795734198,
+              "ci_2.5": 29.442102701461135,
+              "ci_97.5": 30.34559906542203
+            },
+            "1999": {
+              "median": 31.178670337854953,
+              "ci_2.5": 30.690332287777856,
+              "ci_97.5": 31.695117518914778
+            },
+            "2000": {
+              "median": 31.641288550272144,
+              "ci_2.5": 31.00594647164702,
+              "ci_97.5": 32.304537079048174
+            },
+            "2001": {
+              "median": 32.992727617836536,
+              "ci_2.5": 32.17987261146726,
+              "ci_97.5": 33.70319143871577
+            },
+            "2002": {
+              "median": 34.45698335432859,
+              "ci_2.5": 33.678114746953554,
+              "ci_97.5": 35.06538203631856
+            },
+            "2003": {
+              "median": 35.41446034048498,
+              "ci_2.5": 34.656917370125434,
+              "ci_97.5": 35.99855443975504
+            },
+            "2004": {
+              "median": 36.44339995415922,
+              "ci_2.5": 35.99992354476941,
+              "ci_97.5": 36.933409854229154
+            },
+            "2005": {
+              "median": 37.9223982223243,
+              "ci_2.5": 37.35356234068074,
+              "ci_97.5": 38.62460028952248
+            },
+            "2006": {
+              "median": 37.960026117598616,
+              "ci_2.5": 37.27520352157757,
+              "ci_97.5": 38.63815071806225
+            },
+            "2007": {
+              "median": 38.08960374215246,
+              "ci_2.5": 37.09319713976157,
+              "ci_97.5": 38.78643715920098
+            },
+            "2008": {
+              "median": 38.282368140359424,
+              "ci_2.5": 37.54526181863658,
+              "ci_97.5": 38.83066636909832
+            },
+            "2009": {
+              "median": 38.965285477020785,
+              "ci_2.5": 38.482443830764694,
+              "ci_97.5": 39.37987672087651
+            },
+            "2010": {
+              "median": 38.87560169629184,
+              "ci_2.5": 38.310580848971306,
+              "ci_97.5": 39.40703012590597
+            },
+            "2011": {
+              "median": 38.331919332417215,
+              "ci_2.5": 37.732237589237656,
+              "ci_97.5": 39.04507616030745
+            },
+            "2012": {
+              "median": 37.10450344570758,
+              "ci_2.5": 36.32660773588777,
+              "ci_97.5": 37.71005609357211
+            },
+            "2013": {
+              "median": 36.5172234598282,
+              "ci_2.5": 35.644202630593405,
+              "ci_97.5": 37.090016273734385
+            },
+            "2014": {
+              "median": 35.60967976730578,
+              "ci_2.5": 34.85726274421624,
+              "ci_97.5": 36.153880534292675
+            }
+          },
+          "nan_counts": {
+            "vertex_year": 0,
+            "q_c": 0,
+            "slope_before": 0,
+            "slope_after": 0,
+            "post2010_slope": 0,
+            "fall": 0,
+            "harmonic_2010": 0,
+            "harmonic_2014": 0,
+            "g1994": 0,
+            "g2009": 0,
+            "sse_line": 0,
+            "sse_quad": 0,
+            "sse_broken": 0,
+            "sse_post": 0
+          },
+          "draws_with_skipped_candidates": 0,
+          "skipped_candidate_total": 0,
+          "tie_draws": {
+            "peak_tie_draws": 0,
+            "breakpoint_tie_draws": 0
+          },
+          "metadata": {
+            "scheme": "block_alt",
+            "draws": 2000,
+            "B": 2000,
+            "seed": 12345,
+            "numpy_version": "2.6.0",
+            "years": [
+              1994,
+              1995,
+              1996
+            ],
+            "rng_order": "fresh np.random.default_rng(seed) per scheme; for b in 0..B-1, for year y in YEARS (1994..2014 ascending): idx=rng.integers(0, m_y, m_y) with m_y in 51..52 complete Monday-Sunday weeks wholly inside t...",
+            "g_matrix_provided": true
+          }
+        }
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "Harmonized CDC/NCHS (1994-1999) and SSA (2000-2014) daily US births, 7,670 dates covering 1994-01-01 through 2014-12-31",
+      "examples": [
+        {
+          "input": "Did the weekday–weekend birth gap peak in 2009–2010 and fall by 2014, rather than keep rising?",
+          "output": "The weekday-weekend birth gap peaked at 38.88% in 2009-2010 and fell to 35.55% by 2014, a decline of 3.33 pp. This reversal is supported across all three bootstrap schemes. Day-level P(peak in 2009-20...",
+          "predict_verdict": "reversal_supported",
+          "predict_verdict_day_level": "reversal_supported",
+          "predict_verdict_block_level": "reversal_supported",
+          "predict_peak_window": "2009-2010",
+          "predict_fall_2010_2014_pp": "3.33",
+          "predict_post2010_slope_pp_per_year": "-0.867",
+          "predict_p_peak_2009_2010": "0.72",
+          "metadata_year_range": "1994-2014",
+          "metadata_n_harmonized_rows": "7670",
+          "metadata_weekday_specific_clause": "not evaluated (separate weekday-specific analysis)"
+        },
+        {
+          "input": "What did the straight line with no turning point, fitted to all 21 yearly gap values over 1994-2014, find?",
+          "output": "The straight-line fit has slope 0.594 pp/yr, SSE 82.71, R2 0.767 and AICc 33.45. It has no turning point and serves as the baseline.",
+          "predict_straight_slope_pp_per_year": "0.594",
+          "predict_straight_sse": "82.71",
+          "predict_straight_r2": "0.767",
+          "predict_straight_aicc": "33.45",
+          "metadata_method": "straight_line_ols_no_turn"
+        },
+        {
+          "input": "What did the downward-bending curve fitted to the 21 yearly gap values find about its lowest/highest turning year?",
+          "output": "The quadratic fit is concave (quadratic coefficient q = -0.0545), with vertex at year 2009.447 and fitted gap 37.88 pp there. SSE 15.975, R2 0.955, AICc 1.67.",
+          "predict_quad_vertex_year": "2009.447",
+          "predict_quad_fitted_at_vertex_pp": "37.88",
+          "predict_quad_concave": "True",
+          "predict_quad_aicc": "1.67",
+          "metadata_method": "quadratic_in_u_concave"
+        }
+      ]
+    }
+  ]
+}

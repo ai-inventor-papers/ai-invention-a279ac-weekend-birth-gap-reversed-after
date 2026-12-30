@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "url_requested": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "mirror_used": "existing local file (sha256 matches)",
+      "attempts": [
+        {
+          "source": "existing local file (sha256 matches)",
+          "target": "data/US_births_1994-2003_CDC_NCHS.csv",
+          "attempt": 1,
+          "ok": true,
+          "detail": "sha256 equals published expected sha256; no network request"
+        }
+      ],
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "sha256_matches_expected": true,
+      "header": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "data_rows": 3652,
+      "expected_sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "expected_rows": 3652,
+      "expected_bytes": 64494
+    },
+    {
+      "filename": "US_births_2000-2014_SSA.csv",
+      "url_requested": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+      "mirror_used": "existing local file (sha256 matches)",
+      "attempts": [
+        {
+          "source": "existing local file (sha256 matches)",
+          "target": "data/US_births_2000-2014_SSA.csv",
+          "attempt": 1,
+          "ok": true,
+          "detail": "sha256 equals published expected sha256; no network request"
+        }
+      ],
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "sha256_matches_expected": true,
+      "header": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "data_rows": 5479,
+      "expected_sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "expected_rows": 5479,
+      "expected_bytes": 96748
+    }
+  ],
+  "sources_configured": {
+    "primary": {
+      "cdc": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "ssa": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+    },
+    "fallback1_jsdelivr_cdn": "https://cdn.jsdelivr.net/gh/fivethirtyeight/data@master/births/",
+    "fallback2_github_contents_api": "https://api.github.com/repos/fivethirtyeight/data/contents/births/{filename}?ref=master",
+    "fallback3_git_clone": "https://github.com/fivethirtyeight/data",
+    "http_timeout_s": 60,
+    "http_retries": 3,
+    "retry_sleep_s": 2,
+    "git_timeout_s": 120
+  },
+  "expected": {
+    "US_births_1994-2003_CDC_NCHS.csv": {
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "bytes": 64494,
+      "rows": 3652,
+      "years": "1994-2003"
+    },
+    "US_births_2000-2014_SSA.csv": {
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "bytes": 96748,
+      "rows": 5479,
+      "years": "2000-2014"
+    }
+  },
+  "harmonization": {
+    "rows": 7670,
+    "expected_calendar_dates": 7670,
+    "calendar_mismatches_primary": 0,
+    "calendar_mismatches_column": 0,
+    "fallback_active": false,
+    "duplicate_dates": 0,
+    "missing_calendar_dates": 0,
+    "invalid_date_count": 0,
+    "negative_births": 0,
+    "first_date": "1994-01-01",
+    "last_date": "2014-12-31",
+    "cdc_part_rows_1994_1999": 2191,
+    "ssa_part_rows_2000_2014": 5479,
+    "overlap_rows_2000_2003": 1461,
+    "years": 21
+  }
+}
