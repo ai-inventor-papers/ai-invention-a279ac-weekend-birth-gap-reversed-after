@@ -1,0 +1,153 @@
+VERDICT RECORD - WEEKDAY-SPECIFIC 2010->2014 BIRTH TEST
+
+RULE TEXT FROM THE DIRECTION (VERBATIM):
+as expected if Tuesday, Wednesday and Thursday point changes are each at most -2%, their combined percent-change interval is below 0, Saturday and Sunday point changes are each at least +2% with a combined interval above 0, and Monday and Friday point changes lie within +/-0.5%; the other way if all five weekday point changes are negative with magnitudes not separated from Monday and Friday, or no weekend mean rises; no material difference if the pooled weekday decline alone reproduces the gap fall while weekend means stay at 2010 values; cannot tell if the bootstrap intervals overlap these bands.
+
+SHARED-PROTOCOL WEEKDAY-SPECIFIC WORDING (SUPPLEMENTARY):
+Tuesday–Thursday and Wednesday–Thursday weekday per-date means each fall at least 2% with the combined Tuesday–Thursday interval below 0, Saturday and Sunday rise at least 2% with the combined weekend interval above 0, and Monday and Friday point changes lie within ±0.5% of their 2010 per-date means
+
+PRE-REGISTERED THRESHOLDS (UNCHANGED):
+  tue_wed_thu_max_pct_change = -2.0
+  sat_sun_min_pct_change = 2.0
+  mon_fri_abs_max_pct_change = 0.5
+  strict_band_ci_high_max = -0.5
+  strict_band_ci_low_min = 0.0
+  gap_fall_min_pts = 1.0
+  gap_fall_ci_excludes_zero = 0.0
+  weekday_only_share_min = 0.9
+  no_material_weekend_abs_max_pct = 1.0
+
+POINT ESTIMATES ON HARMONIZED CDC(1994-1999)+SSA(2000-2014) SERIES:
+  Monday    (dow=1): p_d = +0.4383%
+  Tuesday   (dow=2): p_d = -2.3727%
+  Wednesday (dow=3): p_d = -4.6883%
+  Thursday  (dow=4): p_d = -3.8537%
+  Friday    (dow=5): p_d = -0.1039%
+  Saturday  (dow=6): p_d = +3.3551%
+  Sunday    (dow=7): p_d = +2.9611%
+  TTh       combined per-date percent change = -3.6380%
+  WTh       combined per-date percent change = -4.2716%
+  weekend   combined per-date percent change = +3.1698%
+  MonFri    combined per-date percent change = +0.1516%
+  weekday   combined per-date percent change = -2.1652%
+  gap G points 2010->2014: 3.3329 points; weekday-only share of gap fall = 0.4059
+
+DAY-LEVEL BOOTSTRAP (seed 12345, B=2000, PRIMARY) 95% PERCENTILE INTERVALS:
+  Monday   : median +0.4638%, 95% CI [-2.6493%, +3.8208%], SE 1.6831%, point +0.4383%, P(point in CI)=True
+  Tuesday  : median -2.3981%, 95% CI [-3.6396%, -1.0496%], SE 0.6510%, point -2.3727%, P(point in CI)=True
+  Wednesday: median -4.6204%, 95% CI [-6.7823%, -2.7703%], SE 1.0431%, point -4.6883%, P(point in CI)=True
+  Thursday : median -3.8281%, 95% CI [-7.0447%, -0.7949%], SE 1.5947%, point -3.8537%, P(point in CI)=True
+  Friday   : median -0.1595%, 95% CI [-3.0978%, +3.3119%], SE 1.6639%, point -0.1039%, P(point in CI)=True
+  Saturday : median +3.3940%, 95% CI [+1.6383%, +5.2368%], SE 0.9161%, point +3.3551%, P(point in CI)=True
+  Sunday   : median +2.9787%, 95% CI [+1.3304%, +4.5778%], SE 0.8393%, point +2.9611%, P(point in CI)=True
+  TTh      : median -3.6281%, 95% CI [-4.9944%, -2.3226%], SE 0.6756%, point -3.6380%
+  WTh      : median -4.2392%, 95% CI [-6.1706%, -2.3770%], SE 0.9508%, point -4.2716%
+  weekend  : median +3.1926%, 95% CI [+1.9858%, +4.4157%], SE 0.6294%, point +3.1698%
+  MonFri   : median +0.1681%, 95% CI [-2.0557%, +2.5909%], SE 1.1950%, point +0.1516%
+  weekday  : median -2.1568%, 95% CI [-3.3424%, -0.9490%], SE 0.6130%, point -2.1652%
+  gap fall (G_2010-G_2014): median 3.3532 pts, 95% CI [2.2896, 4.3626] pts, SE 0.5468 pts
+
+SEVEN-DAY-BLOCK BOOTSTRAP (seed 12345, B=2000, CONFIRMATION) 95% PERCENTILE INTERVALS:
+  Monday   : median +0.4136%, 95% CI [-2.5365%, +3.8746%], point +0.4383%
+  Tuesday  : median -2.4007%, 95% CI [-3.7350%, -1.1001%], point -2.3727%
+  Wednesday: median -4.6557%, 95% CI [-6.9069%, -2.6928%], point -4.6883%
+  Thursday : median -3.8105%, 95% CI [-6.9449%, -0.8358%], point -3.8537%
+  Friday   : median -0.1160%, 95% CI [-3.0406%, +3.2762%], point -0.1039%
+  Saturday : median +3.3842%, 95% CI [+1.6409%, +5.2905%], point +3.3551%
+  Sunday   : median +2.9910%, 95% CI [+1.3411%, +4.6229%], point +2.9611%
+  TTh      : median -3.6396%, 95% CI [-4.9544%, -2.3713%], point -3.6380%
+  WTh      : median -4.2367%, 95% CI [-6.1278%, -2.4089%], point -4.2716%
+  weekend  : median +3.1870%, 95% CI [+2.0009%, +4.4166%], point +3.1698%
+  MonFri   : median +0.1847%, 95% CI [-1.9837%, +2.4889%], point +0.1516%
+  weekday  : median -2.1419%, 95% CI [-3.3604%, -0.9356%], point -2.1652%
+  gap fall (G_2010-G_2014): median 3.3382 pts, 95% CI [2.2745, 4.3675] pts
+
+CRITERION BOOLEANS (OPERATIONAL, FIXED):
+  shape_expected: True
+  ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0: True
+  ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0: True
+  strict_band_guard: True
+  block_weekday_strict_band: True
+  uniform_other: False
+  no_material: False
+  gap_fall_ge_1_point: True
+  gap_fall_ci_excludes_zero_day_level: True
+  gap_fall_ci_excludes_zero_block_level: True
+  shared_gap_criterion_day_level: True
+  shared_gap_criterion_block_level: True
+  shared_wth_consistency: True
+
+DECISION ORDER BRANCH: (a) - shape_expected and ci_separated_day_level and strict_band_guard all true
+FINAL VERDICT: as expected: weekday redistribution toward weekends
+
+FLAGS:
+  primary_method: day_level (pre-registered)
+  sensitivity_method: seven-day-block (confirmation)
+  day_block_combined_signs_agree: True
+  block_confirms_day_level_combined_signs: True
+  block_confirms_primary_pattern_all_five_bands: True
+  block_weekday_strict_band_clears: True
+  strict_band_guard_day_level_weekday_endpoints: True
+  monday_friday_intervals_cross_zero_normal_not_disqualifying: True
+  verdict_sensitivity_dependent_day_vs_block: False
+  block_level_only_used_as_confirmation_not_primary: True
+  holiday_excluded_table_descriptive_only_not_verdict_driving: True
+  holiday_excluded_descriptive_shape_expected: True
+  shared_wth_consistency_supplementary: True
+  shared_gap_criterion_day_level_supplementary: True
+  shared_gap_criterion_block_level_supplementary: True
+  reduced_bootstrap_B_used: False
+  bootstrap_B_pre_registered: 2000
+  seed_tuned_to_quoted_intervals: False
+  verdict_thresholds_changed: False
+
+SUPPLEMENTARY SHARED-PROTOCOL CHECKS (REPORTED, NOT VERDICT-DRIVING):
+  gap_fall_ge_1_point: True
+  gap_fall_ci_excludes_zero_day_level: True
+  gap_fall_ci_excludes_zero_block_level: True
+  shared_gap_criterion_day_level: True
+  shared_gap_criterion_block_level: True
+  shared_wth_consistency: True
+
+NOISE SCALE AND EFFECT SIZE CONTEXT (2010):
+  year: 2010
+  weekday_daily_sd_ddof1: 969.9644781127149
+  weekend_daily_sd_ddof1: 588.8837295737454
+  weekday_se_ddof1: 60.039293927622744
+  weekend_se_ddof1: 57.744800544881244
+  se_of_weekday_weekend_difference_ddof1: 83.30173350714614
+  weekday_daily_sd_ddof0: 968.104525340701
+  weekend_daily_sd_ddof0: 586.0457191778778
+  weekday_se_ddof0: 59.92416574129192
+  weekend_se_ddof0: 57.46651072972147
+  se_of_weekday_weekend_difference_ddof0: 83.02593266708311
+  gap_fall_points: 3.3328902830202267
+  weekday_n_dates_2010: 261
+  weekend_n_dates_2010: 104
+  weekday_daily_se_as_pct_of_2010_weekday_mean_ddof1: 0.4804412910049962
+  weekend_daily_se_as_pct_of_2010_weekend_mean_ddof1: 0.7560341840638984
+  gap_fall_births_per_weekday_date_2010_W_basis: 416.50121061032667
+  gap_fall_births_per_weekday_date_2014_W_basis: 407.48299691042416
+  gap_fall_in_se_multiples_ddof0: 5.0165195045795
+  gap_fall_in_se_multiples_ddof1: 4.999910482950473
+  ddof_convention_identifier: quoted SD/SE targets 968.1/59.9/586.0/57.5/83.0 match ddof=0 population SD; ddof=1 sample SD values 969.96/60.04/588.88/57.74/83.30 also reported
+  weekend_point_change_pct_2010_2014: 3.1698133160107025
+
+DESCRIPTIVE HOLIDAY-EXCLUDED SENSITIVITY (NOT VERDICT-DRIVING):
+  Tue_Wed_Thu_each_le_minus2: True
+  Sat_Sun_each_ge_plus2: True
+  Mon_Fri_abs_le_0_5: True
+  shape_expected_excluded_descriptive: True
+  weekday_changes_excl: Monday -0.0540%, Tuesday -2.3831%, Wednesday -4.0562%, Thursday -3.0606%, Friday -0.3180%, Saturday +2.8733%, Sunday +2.9878%
+  gap_excluded_fall_points: 3.0966
+
+NOT COMPUTED IN THIS PIECE (DEPARTURES / SCOPE):
+  - shared-protocol annual gap peak in 2009-2010 and bootstrap probability of a peak in those two years: the turning-point check is a separate piece; this piece compares 2010 and 2014 and reports the descriptive 1994-2014 gap series only
+  - continuous post-2010 slope estimate and its interval: not estimated here (only 2010 and 2014 annual slices are used for the weekday-specific test)
+  - delivery method, place, indication, or individual birth records: unavailable in the aggregate daily tables; association only
+  - holiday-excluded gap of 3.02 points quoted for the shared investigation: not asserted; the descriptive holiday-excluded table computed here yields the recorded value
+
+NOTES:
+  - The verdict-driving rule is the fixed weekday-specific rule above; the supplementary shared-protocol checks and holiday-excluded table are descriptive/confirmatory and do not replace the thresholds.
+  - Monday and Friday intervals crossing zero is expected at n=52 and does not disqualify the +/-0.5 point-change criterion.
+  - No threshold was altered; thresholds_unchanged=True and literal pre-registered values asserted.

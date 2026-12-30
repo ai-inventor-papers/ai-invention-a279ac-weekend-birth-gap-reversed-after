@@ -1,0 +1,12 @@
+[project]
+name = "gen-art-experiment-2"
+version = "0.1.0"
+description = "Weekday-specific 2010-2014 US daily birth-count percent-change test on harmonized CDC/NCHS 1994-1999 + SSA 2000-2014 tables"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.6.0",
+  "loguru==0.8.0",
+]
+
+[tool.uv]
+package = false

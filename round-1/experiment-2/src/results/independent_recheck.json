@@ -1,0 +1,392 @@
+{
+  "description": "Independent audit recomputation from the two raw CSV tables only; no src/ code imported.",
+  "script": "results/independent_recheck.py",
+  "inputs": [
+    "data/US_births_1994-2003_CDC_NCHS.csv",
+    "data/US_births_2000-2014_SSA.csv"
+  ],
+  "harmonized_rows": 7670,
+  "sample_fingerprint_recomputed": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+  "weekday_point_pct": {
+    "Monday": 0.43827611395179794,
+    "Tuesday": -2.372675792834611,
+    "Wednesday": -4.688267832100912,
+    "Thursday": -3.853678898038174,
+    "Friday": -0.10387092990409855,
+    "Saturday": 3.355087412421218,
+    "Sunday": 2.9611347715172047
+  },
+  "weekday_mean_births_2010": {
+    "Monday": 11820.788461538461,
+    "Tuesday": 13033.807692307691,
+    "Wednesday": 12840.26923076923,
+    "Thursday": 12669.711538461539,
+    "Friday": 12126.037735849057,
+    "Saturday": 8091.615384615385,
+    "Sunday": 7184.096153846154
+  },
+  "weekday_mean_births_2014": {
+    "Monday": 11872.596153846154,
+    "Tuesday": 12724.557692307691,
+    "Wednesday": 12238.283018867925,
+    "Thursday": 12181.461538461539,
+    "Friday": 12113.442307692309,
+    "Saturday": 8363.096153846154,
+    "Sunday": 7396.826923076923
+  },
+  "group_point_pct": {
+    "TTh": -3.6379962596484225,
+    "WTh": -4.271642008681587,
+    "weekend": 3.1698133160107025,
+    "MonFri": 0.15158886197115934,
+    "weekday": -2.1652310894096765
+  },
+  "gap_G_pct": {
+    "1994": 26.63198279102083,
+    "2010": 38.881005317903735,
+    "2014": 35.54811503488351
+  },
+  "gap_fall_points": 3.3328902830202267,
+  "gap_decomposition": {
+    "weekday_only_contribution_points": 1.3526555938419023,
+    "weekend_only_contribution_points": 1.9802346891783245,
+    "weekday_only_share": 0.40585062182609305,
+    "weekend_only_share": 0.594149378173907,
+    "counterfactual_gap_weekend_held_at_2010_pct": 37.52834972406183
+  },
+  "total_births": {
+    "2010": 4055975,
+    "2014": 4010532
+  },
+  "pct_total_change_2010_to_2014": -1.1203964521477574,
+  "day_level_bootstrap": {
+    "Monday": {
+      "median": 0.4637790512315071,
+      "ci_low_95": -2.649291115415261,
+      "ci_high_95": 3.820794793947043,
+      "se": 1.6830937464636953
+    },
+    "Tuesday": {
+      "median": -2.398133195018684,
+      "ci_low_95": -3.639567621126469,
+      "ci_high_95": -1.0496312306338296,
+      "se": 0.6509933284363135
+    },
+    "Wednesday": {
+      "median": -4.620358306530699,
+      "ci_low_95": -6.782255017119933,
+      "ci_high_95": -2.770315672331681,
+      "se": 1.043072654109689
+    },
+    "Thursday": {
+      "median": -3.8281221326768495,
+      "ci_low_95": -7.044724761584791,
+      "ci_high_95": -0.7949339603521568,
+      "se": 1.594694422329923
+    },
+    "Friday": {
+      "median": -0.1594903637849117,
+      "ci_low_95": -3.0978375429892453,
+      "ci_high_95": 3.3118991882025104,
+      "se": 1.6638748999310877
+    },
+    "Saturday": {
+      "median": 3.3939629730279117,
+      "ci_low_95": 1.638340141645127,
+      "ci_high_95": 5.23684488728111,
+      "se": 0.9160570428538204
+    },
+    "Sunday": {
+      "median": 2.9786728612167748,
+      "ci_low_95": 1.3303661347934241,
+      "ci_high_95": 4.577758186085123,
+      "se": 0.8392524589693889
+    },
+    "TTh": {
+      "median": -3.628144662168816,
+      "ci_low_95": -4.99439858187568,
+      "ci_high_95": -2.322578833127148,
+      "se": 0.6755893523336319
+    },
+    "WTh": {
+      "median": -4.239228616826866,
+      "ci_low_95": -6.170570204877138,
+      "ci_high_95": -2.3770352650115125,
+      "se": 0.9508352516720879
+    },
+    "weekend": {
+      "median": 3.192632276785165,
+      "ci_low_95": 1.9857699595902525,
+      "ci_high_95": 4.415657323139979,
+      "se": 0.6294308686337939
+    },
+    "MonFri": {
+      "median": 0.16809251550343368,
+      "ci_low_95": -2.055674350213462,
+      "ci_high_95": 2.590936208155752,
+      "se": 1.195030967542713
+    },
+    "weekday": {
+      "median": -2.156812143854494,
+      "ci_low_95": -3.342447162156203,
+      "ci_high_95": -0.9490048927368248,
+      "se": 0.6129676212399644
+    }
+  },
+  "block_level_bootstrap": {
+    "Monday": {
+      "median": 0.4135670781820987,
+      "ci_low_95": -2.536493255488413,
+      "ci_high_95": 3.8746077354475106,
+      "se": 1.6609569243531557
+    },
+    "Tuesday": {
+      "median": -2.400673315794245,
+      "ci_low_95": -3.735001195400538,
+      "ci_high_95": -1.1000731303836608,
+      "se": 0.6656233664964087
+    },
+    "Wednesday": {
+      "median": -4.655658446587394,
+      "ci_low_95": -6.906881047408333,
+      "ci_high_95": -2.6928409885432316,
+      "se": 1.0848378536543635
+    },
+    "Thursday": {
+      "median": -3.8104914366352722,
+      "ci_low_95": -6.944862543194424,
+      "ci_high_95": -0.8357667173766479,
+      "se": 1.5691319194364652
+    },
+    "Friday": {
+      "median": -0.11598597856620191,
+      "ci_low_95": -3.0406358781133953,
+      "ci_high_95": 3.276207153717171,
+      "se": 1.5944119274816981
+    },
+    "Saturday": {
+      "median": 3.3842296162823384,
+      "ci_low_95": 1.6408508109175879,
+      "ci_high_95": 5.2905383588760335,
+      "se": 0.9346028559714914
+    },
+    "Sunday": {
+      "median": 2.991033897101025,
+      "ci_low_95": 1.3410968589134176,
+      "ci_high_95": 4.622893354740636,
+      "se": 0.8254270468646385
+    },
+    "TTh": {
+      "median": -3.639562352516574,
+      "ci_low_95": -4.954372572706389,
+      "ci_high_95": -2.371266837171805,
+      "se": 0.6688996377438237
+    },
+    "WTh": {
+      "median": -4.236708654168673,
+      "ci_low_95": -6.12782591903671,
+      "ci_high_95": -2.4089330482438807,
+      "se": 0.95004969397779
+    },
+    "weekend": {
+      "median": 3.187016340342187,
+      "ci_low_95": 2.0008992366721947,
+      "ci_high_95": 4.416627584934654,
+      "se": 0.6167090401093394
+    },
+    "MonFri": {
+      "median": 0.18470886552925275,
+      "ci_low_95": -1.9837089948510307,
+      "ci_high_95": 2.488868420910844,
+      "se": 1.1449107981751614
+    },
+    "weekday": {
+      "median": -2.1418815439985917,
+      "ci_low_95": -3.360437252677464,
+      "ci_high_95": -0.9355528120996779,
+      "se": 0.6042650131867667
+    }
+  },
+  "gap_fall_bootstrap": {
+    "day_level": {
+      "median": 3.353203393347826,
+      "ci_low_95": 2.289642165831711,
+      "ci_high_95": 4.362634571984554,
+      "se": 0.5467860141150787
+    },
+    "seven_day_block": {
+      "median": 3.3382485290538675,
+      "ci_low_95": 2.2744524857738466,
+      "ci_high_95": 4.367500605503367,
+      "se": 0.5358105515673562
+    }
+  },
+  "criteria": {
+    "shape_expected": true,
+    "ci_separated_day_level": true,
+    "ci_separated_block_level": true,
+    "strict_band_guard": true,
+    "uniform_other": false,
+    "expected_test_pass": true,
+    "criteria_booleans": {
+      "shape_expected": true,
+      "ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "strict_band_guard": true,
+      "uniform_other": false
+    }
+  },
+  "comparisons_to_produced_csvs": {
+    "weekday_changes_csv_all_close_1e-9": {
+      "Monday": true,
+      "Tuesday": true,
+      "Wednesday": true,
+      "Thursday": true,
+      "Friday": true,
+      "Saturday": true,
+      "Sunday": true
+    },
+    "weekday_changes_csv_max_abs_diff": 0.0,
+    "gap_series_csv_1994_2010_2014_match_1e-9": {
+      "1994": true,
+      "2010": true,
+      "2014": true
+    },
+    "bootstrap_stats_csv_rows_checked": 26,
+    "bootstrap_stats_csv_max_abs_diff": 0.0,
+    "bootstrap_stats_csv_all_close_1e-9": true,
+    "gap_decomposition_results_json_max_abs_diff": 0.0,
+    "gap_decomposition_results_json_all_close_1e-9": true,
+    "verdict_criteria_results_json_match": {
+      "shape_expected": true,
+      "ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "strict_band_guard": true,
+      "uniform_other": true
+    },
+    "verdict_final_results_json_match": true,
+    "baselines_results_json_match": {
+      "total_births_2010": true,
+      "total_births_2014": true,
+      "total_birth_change_pct": true,
+      "pooled_weekday_per_date_change_pct": true
+    }
+  },
+  "placebo_tests": {
+    "constant_by_weekday": {
+      "label": "constant_by_weekday",
+      "verdict_result": {
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "ci_separated_block_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true,
+        "expected_test_pass": false,
+        "criteria_booleans": {
+          "shape_expected": false,
+          "ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0": false,
+          "ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0": false,
+          "strict_band_guard": false,
+          "uniform_other": true
+        }
+      },
+      "weekday_point_pct": {
+        "Monday": 0.0,
+        "Tuesday": 0.0,
+        "Wednesday": 0.0,
+        "Thursday": 0.0,
+        "Friday": 0.0,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "group_point_pct": {
+        "TTh": -0.00037976112922707245,
+        "WTh": 0.006367542919985446,
+        "weekend": 0.0,
+        "MonFri": -0.012138489833502275,
+        "weekday": 0.02189793885527894
+      }
+    },
+    "uniform_weekday_fall_no_weekend_rise": {
+      "label": "uniform_weekday_fall",
+      "verdict_result": {
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "ci_separated_block_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true,
+        "expected_test_pass": false,
+        "criteria_booleans": {
+          "shape_expected": false,
+          "ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0": false,
+          "ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0": false,
+          "strict_band_guard": false,
+          "uniform_other": true
+        }
+      },
+      "weekday_point_pct": {
+        "Monday": -3.000000000000005,
+        "Tuesday": -3.000000000000004,
+        "Wednesday": -3.0000000000000218,
+        "Thursday": -3.000000000000011,
+        "Friday": -3.0000000000000004,
+        "Saturday": 0.0,
+        "Sunday": 0.0
+      },
+      "group_point_pct": {
+        "TTh": -3.000368368295352,
+        "WTh": -2.9938234833676387,
+        "weekend": 0.0,
+        "MonFri": -3.011774335138485,
+        "weekday": -2.9787589993103873
+      }
+    },
+    "shuffled_births_trials": [
+      {
+        "trial_seed": 101,
+        "expected_test_pass": false,
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true
+      },
+      {
+        "trial_seed": 202,
+        "expected_test_pass": false,
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true
+      },
+      {
+        "trial_seed": 303,
+        "expected_test_pass": false,
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true
+      },
+      {
+        "trial_seed": 404,
+        "expected_test_pass": false,
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true
+      },
+      {
+        "trial_seed": 505,
+        "expected_test_pass": false,
+        "shape_expected": false,
+        "ci_separated_day_level": false,
+        "strict_band_guard": false,
+        "uniform_other": true
+      }
+    ],
+    "shuffled_trials_expected_pass_count": 0,
+    "shuffled_trials": 5,
+    "non_shuffled_placebo_expected_pass_count": 0,
+    "conclusion": "expected-branch test passes on real data and fails on all placebo/shuffled inputs"
+  },
+  "notes": "Every headline point estimate, gap, decomposition, day-level and block-level interval, gap-fall interval and verdict boolean was recomputed here from the raw tables and compared to the produced CSV rows; exact agreement (max differences above). Placebo inputs do not pass the expected-branch test."
+}

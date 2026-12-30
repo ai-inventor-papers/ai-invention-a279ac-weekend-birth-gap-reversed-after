@@ -1,0 +1,109 @@
+{
+  "figure_id": "fig_weekday_changes",
+  "type": "handwritten_asymmetric_interval_forest",
+  "show_title": true,
+  "title": "Birth-count percent change by weekday date, 2010 to 2014",
+  "xlabel": "Percent change in mean births per date, 2010 to 2014 (%)",
+  "ylabel": null,
+  "null_line": 0.0,
+  "categories": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "category_dows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "series": [
+    {
+      "label": "Point change",
+      "values": [
+        0.43827611395179794,
+        -2.372675792834611,
+        -4.688267832100912,
+        -3.853678898038174,
+        -0.10387092990409855,
+        3.355087412421218,
+        2.9611347715172047
+      ]
+    },
+    {
+      "label": "Day-level bootstrap 95% interval (primary)",
+      "low": [
+        -2.649291115415261,
+        -3.639567621126469,
+        -6.782255017119933,
+        -7.044724761584791,
+        -3.0978375429892453,
+        1.638340141645127,
+        1.3303661347934241
+      ],
+      "high": [
+        3.820794793947043,
+        -1.0496312306338296,
+        -2.770315672331681,
+        -0.7949339603521568,
+        3.3118991882025104,
+        5.23684488728111,
+        4.577758186085123
+      ]
+    },
+    {
+      "label": "Seven-day-block bootstrap 95% interval (confirmation)",
+      "low": [
+        -2.536493255488413,
+        -3.735001195400538,
+        -6.906881047408333,
+        -6.944862543194424,
+        -3.0406358781133953,
+        1.6408508109175879,
+        1.3410968589134176
+      ],
+      "high": [
+        3.8746077354475106,
+        -1.1000731303836608,
+        -2.6928409885432316,
+        -0.8357667173766479,
+        3.276207153717171,
+        5.2905383588760335,
+        4.622893354740636
+      ]
+    }
+  ],
+  "provenance": {
+    "values_source": "results/weekday_changes_2010_2014.csv (float values copied unchanged)",
+    "also_in": "results/results.json weekday_point_and_interval_table_2010_2014 and results/bootstrap_stats.csv",
+    "renderer": "hand-written matplotlib in aii-fig-gen charts house style; chart_gen forest/bar errors are symmetric and cannot show asymmetric percentile intervals",
+    "seed": 12345,
+    "bootstrap_draws": 2000,
+    "interval_type": "95% percentile interval [2.5%, 97.5%] of bootstrap draws (2.5th and 97.5th percentiles; asymmetric)"
+  },
+  "point_in_day_interval": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "point_in_block_interval": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

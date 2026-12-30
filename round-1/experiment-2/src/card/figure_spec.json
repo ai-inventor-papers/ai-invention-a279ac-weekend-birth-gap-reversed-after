@@ -1,0 +1,31 @@
+{
+  "type": "diverging",
+  "title": "Births per day changed unevenly across weekdays",
+  "xlabel": "Change in births per day, 2010 to 2014 (%)",
+  "sort": "desc",
+  "annotate": true,
+  "fmt": "+.2f",
+  "categories": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "series": [
+    {
+      "label": "Change in births per day",
+      "values": [
+        0.43827611395179794,
+        -2.372675792834611,
+        -4.688267832100912,
+        -3.853678898038174,
+        -0.10387092990409855,
+        3.355087412421218,
+        2.9611347715172047
+      ]
+    }
+  ]
+}

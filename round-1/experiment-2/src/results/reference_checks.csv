@@ -1,0 +1,56 @@
+check_id,category,quantity,expected,actual,tolerance,hard,pass,note
+total_2010,integer_total,total births 2010,4055975,4055975,"{""exact"":0}",true,true,integer totals hard
+total_2014,integer_total,total births 2014,4010532,4010532,"{""exact"":0}",true,true,integer totals hard
+pooled_weekday_pct_change,rounded_percent_change,pooled weekday per-date mean change 2010->2014,-2.16 (or -2.17 within 0.02),-2.1652310894096765,"{""abs"":0.02,""unit"":""percentage points""}",true,true,plan accepts -2.17 within 0.02 of -2.16
+total_change_pct,rounded_percent_change,total births change 2010->2014,-1.12,-1.1203964521477574,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+G_1994,rounded_gap_pct,weekday-weekend gap G 1994,26.63,26.63198279102083,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+G_2010,rounded_gap_pct,weekday-weekend gap G 2010,38.88,38.881005317903735,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+G_2014,rounded_gap_pct,weekday-weekend gap G 2014,35.55,35.54811503488351,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+W_1994,rounded_mean_births,weekday per-date mean W 1994,11728.0,11728.011538461538,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+E_1994,rounded_mean_births,weekend per-date mean E 1994,8604.6,8604.609523809524,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+E_2010,rounded_mean_births,weekend per-date mean E 2010,7637.9,7637.8557692307695,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+E_2014,rounded_mean_births,weekend per-date mean E 2014,7880.0,7879.961538461538,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+E_weekend_pct_change_2010_2014,rounded_percent_change,weekend per-date mean change 2010->2014,3.17,3.1698133160107025,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+Tue_mean_2010,rounded_mean_births,Tuesday per-date mean births 2010,13033.8,13033.807692307691,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+Tue_mean_2014,rounded_mean_births,Tuesday per-date mean births 2014,12724.6,12724.557692307691,"{""abs"":0.05,""unit"":""births per date""}",true,true,
+Tue_pct_change,rounded_percent_change,Tuesday per-date percent change 2010->2014,-2.37,-2.372675792834611,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow1_Monday,rounded_percent_change,Monday per-date percent change 2010->2014,0.44,0.43827611395179794,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow2_Tuesday,rounded_percent_change,Tuesday per-date percent change 2010->2014,-2.37,-2.372675792834611,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow3_Wednesday,rounded_percent_change,Wednesday per-date percent change 2010->2014,-4.69,-4.688267832100912,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow4_Thursday,rounded_percent_change,Thursday per-date percent change 2010->2014,-3.85,-3.853678898038174,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow5_Friday,rounded_percent_change,Friday per-date percent change 2010->2014,-0.1,-0.10387092990409855,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow6_Saturday,rounded_percent_change,Saturday per-date percent change 2010->2014,3.36,3.355087412421218,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_pct_dow7_Sunday,rounded_percent_change,Sunday per-date percent change 2010->2014,2.96,2.9611347715172047,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_sd_2010,sd_se_ddof0_population_convention,weekday_sd_2010 (ddof=0),968.1,968.104525340701,"{""abs"":0.05,""unit"":""births""}",true,true,quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately
+weekday_se_2010,sd_se_ddof0_population_convention,weekday_se_2010 (ddof=0),59.9,59.92416574129192,"{""abs"":0.05,""unit"":""births""}",true,true,quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately
+weekend_sd_2010,sd_se_ddof0_population_convention,weekend_sd_2010 (ddof=0),586.0,586.0457191778778,"{""abs"":0.05,""unit"":""births""}",true,true,quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately
+weekend_se_2010,sd_se_ddof0_population_convention,weekend_se_2010 (ddof=0),57.5,57.46651072972147,"{""abs"":0.05,""unit"":""births""}",true,true,quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately
+se_diff_2010,sd_se_ddof0_population_convention,se_diff_2010 (ddof=0),83.0,83.02593266708311,"{""abs"":0.05,""unit"":""births""}",true,true,quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately
+contrast_1994_2010_Tuesday_gain,range_percent_change,Tuesday 1994->2010 percent change,"[6.96, 7.83] +/- 0.02",7.440961670463313,"{""abs_margin"":0.02,""range"":[6.96,7.83]}",true,true,Tuesday-Thursday gains expected between 6.96 and 7.83
+contrast_1994_2010_Wednesday_gain,range_percent_change,Wednesday 1994->2010 percent change,"[6.96, 7.83] +/- 0.02",7.830151047546139,"{""abs_margin"":0.02,""range"":[6.96,7.83]}",true,true,Tuesday-Thursday gains expected between 6.96 and 7.83
+contrast_1994_2010_Thursday_gain,range_percent_change,Thursday 1994->2010 percent change,"[6.96, 7.83] +/- 0.02",6.962181504102669,"{""abs_margin"":0.02,""range"":[6.96,7.83]}",true,true,Tuesday-Thursday gains expected between 6.96 and 7.83
+contrast_1994_2010_Friday_gain,rounded_percent_change,Friday 1994->2010 percent change,2.59,2.5889848324714704,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+contrast_1994_2010_Saturday_gain,rounded_percent_change,Saturday 1994->2010 percent change,-9.66,-9.663638561416679,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+contrast_1994_2010_Sunday_gain,rounded_percent_change,Sunday 1994->2010 percent change,-12.87,-12.86967757584804,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+contrast_1994_2010_gap_rise,rounded_gap_rise,gap rise 1994->2010 (26.63->38.88),12.25,12.249022526882904,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+gap_fall_2010_2014,gap_decomposition,gap fall G(2010)-G(2014),3.33,3.3328902830202267,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+gap_counterfactual_Gcf,gap_decomposition,counterfactual gap with weekend held at 2010 value,37.52,37.52834972406183,"{""abs"":0.02,""unit"":""percentage points""}",true,true,
+weekday_only_share,gap_decomposition,weekday-only share of gap fall,0.41,0.40585062182609305,"{""abs"":0.02,""unit"":""share (0-1)""}",true,true,
+weekend_only_share,gap_decomposition,weekend-only share of gap fall,0.59,0.594149378173907,"{""abs"":0.02,""unit"":""share (0-1)""}",true,true,
+gap_fall_births_equiv_417,noise_effect_size,"gap fall in births per weekday date (2010 W basis, ~417)",417.0,416.50121061032667,"{""abs"":2.0,""unit"":""births per weekday date""}",true,true,
+gap_fall_in_se_multiples_5,noise_effect_size,gap fall / SE of weekday-weekend difference (~5 SEs),5.0,5.0165195045795,"{""abs"":0.2,""unit"":""SE multiples""}",true,true,uses ddof=0 quoted SE of difference 83.0; ddof=1 gives 4.9999 as well
+overlap_calibration_gap_diff_2000,overlap_calibration,SSA minus CDC gap difference 2000,"[0.16, 0.28] +/- 0.01",0.16098403053619137,"{""abs_margin"":0.01,""range"":[0.16,0.28]}",true,true,calibration only; CDC 2000-2003 not in harmonized series
+overlap_calibration_gap_diff_2001,overlap_calibration,SSA minus CDC gap difference 2001,"[0.16, 0.28] +/- 0.01",0.20841675016996675,"{""abs_margin"":0.01,""range"":[0.16,0.28]}",true,true,calibration only; CDC 2000-2003 not in harmonized series
+overlap_calibration_gap_diff_2002,overlap_calibration,SSA minus CDC gap difference 2002,"[0.16, 0.28] +/- 0.01",0.2799887771352232,"{""abs_margin"":0.01,""range"":[0.16,0.28]}",true,true,calibration only; CDC 2000-2003 not in harmonized series
+overlap_calibration_gap_diff_2003,overlap_calibration,SSA minus CDC gap difference 2003,"[0.16, 0.28] +/- 0.01",0.2739636906135132,"{""abs_margin"":0.01,""range"":[0.16,0.28]}",true,true,calibration only; CDC 2000-2003 not in harmonized series
+overlap_calibration_rows,overlap_calibration,"overlap rows each table 2000-2003 (1,461 dates)","[1461,1461]","[1461,1461]","{""exact"":0}",true,true,calibration only
+overlap_calibration_dates_equal,overlap_calibration,2000-2003 date sets equal between CDC and SSA,true,true,"{""exact"":0}",true,true,calibration only
+weekday_date_counts_1994,date_counts,weekday date counts 1994,"{""1"":52,""2"":52,""3"":52,""4"":52,""5"":52,""6"":53,""7"":52,""n_weekdays"":260,""n_weekends"":105}","{""1"":52,""2"":52,""3"":52,""4"":52,""5"":52,""6"":53,""7"":52,""n_weekdays"":260,""n_weekends"":105}","{""exact"":0}",true,true,2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays
+weekday_date_counts_2010,date_counts,weekday date counts 2010,"{""1"":52,""2"":52,""3"":52,""4"":52,""5"":53,""6"":52,""7"":52,""n_weekdays"":261,""n_weekends"":104}","{""1"":52,""2"":52,""3"":52,""4"":52,""5"":53,""6"":52,""7"":52,""n_weekdays"":261,""n_weekends"":104}","{""exact"":0}",true,true,2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays
+weekday_date_counts_2014,date_counts,weekday date counts 2014,"{""1"":52,""2"":52,""3"":53,""4"":52,""5"":52,""6"":52,""7"":52,""n_weekdays"":261,""n_weekends"":104}","{""1"":52,""2"":52,""3"":53,""4"":52,""5"":52,""6"":52,""7"":52,""n_weekdays"":261,""n_weekends"":104}","{""exact"":0}",true,true,2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays
+group_date_counts_TTh,group_date_counts,date counts TTh,"{""2010"":156,""2014"":157}","{""2010"":156,""2014"":157}","{""exact"":0}",true,true,combined group date counts
+group_date_counts_WTh,group_date_counts,date counts WTh,"{""2010"":104,""2014"":105}","{""2010"":104,""2014"":105}","{""exact"":0}",true,true,combined group date counts
+group_date_counts_weekend,group_date_counts,date counts weekend,"{""2010"":104,""2014"":104}","{""2010"":104,""2014"":104}","{""exact"":0}",true,true,combined group date counts
+group_date_counts_MonFri,group_date_counts,date counts MonFri,"{""2010"":105,""2014"":104}","{""2010"":105,""2014"":104}","{""exact"":0}",true,true,combined group date counts
+group_date_counts_weekday,group_date_counts,date counts weekday,"{""2010"":261,""2014"":261}","{""2010"":261,""2014"":261}","{""exact"":0}",true,true,combined group date counts
+combined_group_mean_identity,group_identity,"group mean == total births on group dates / group date count == weighted per-date mean (all 5 groups, 2010 & 2014)",max abs residual <= 1e-9,0.0,"{""abs"":1e-09,""unit"":""births""}",true,true,combined-group mean identity exact to floating residual

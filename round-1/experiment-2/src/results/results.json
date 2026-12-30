@@ -1,0 +1,5563 @@
+{
+  "meta": {
+    "artifact": "gen_art_experiment_2",
+    "id": "gen_plan_experiment_2_idx2",
+    "title": "Which weekdays lost births between 2010 and 2014?",
+    "question": "Did births per day on Tuesday, Wednesday and Thursday dates fall by at least 2% between 2010 and 2014 while Saturday and Sunday rose by at least 2% and Monday and Friday barely changed, rather than all weekdays falling alike?",
+    "method_name": "weekday-specific per-date mean percent-change test on the harmonized CDC/SSA daily series, 2010 vs 2014",
+    "baseline_name": "pooled weekday-vs-weekend gap G and pooled weekday/total birth change (plus uniform-weekday null alternative)",
+    "numpy_version": "2.6.0",
+    "python_version": "3.12.14",
+    "seed": 12345,
+    "bootstrap_draws": 2000,
+    "pre_registered_primary_resampling": "day-level stratified within each year and weekday; each weekday's date count preserved (52 or 53); resamples dates with replacement; rng order year 2010 then 2014, dow 1..7",
+    "pre_registered_sensitivity_resampling": "seven-day-block: 52 complete consecutive seven-day blocks resampled with replacement plus fixed Dec 31 leftover day; trailing weekday 2010 Friday (5), 2014 Wednesday (3); rng order year then dow 1..7",
+    "reproduction_command": "uv run method.py",
+    "urls": {
+      "CDC": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "SSA": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+    },
+    "data_source_records": {
+      "CDC": {
+        "source": "verified_local_copy",
+        "urls": [
+          "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv"
+        ],
+        "bytes": 64494,
+        "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+        "attempts": [
+          {
+            "source": "existing_verified_local_copy",
+            "detail": "64494 bytes; SHA-256 matches recorded"
+          }
+        ]
+      },
+      "SSA": {
+        "source": "verified_local_copy",
+        "urls": [
+          "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+        ],
+        "bytes": 96748,
+        "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+        "attempts": [
+          {
+            "source": "existing_verified_local_copy",
+            "detail": "96748 bytes; SHA-256 matches recorded"
+          }
+        ]
+      }
+    },
+    "harmonized_series": {
+      "harmonized_rows": 7670,
+      "harmonized_cdc_rows_1994_1999": 2191,
+      "harmonized_ssa_rows_2000_2014": 5479,
+      "years": [
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "year_counts": {
+        "1994": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1995": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1996": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1997": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1998": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1999": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2000": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2001": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2002": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2003": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2004": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2005": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2006": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2007": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2008": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2009": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2010": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2011": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2012": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2013": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2014": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        }
+      },
+      "leap_years_366": [
+        1996,
+        2000,
+        2004,
+        2008,
+        2012
+      ],
+      "duplicate_count": 0,
+      "overlap_cdc_rows_2000_2003_excluded": 1461
+    },
+    "input_dependency_note": "depends_on=[]; no dependency workspace staged and no user_uploads directory present; tables fetched from the fixed FiveThirtyEight URLs",
+    "sample_item_ids_format": "YYYY-MM-DD",
+    "sample_item_count": 7670,
+    "k_folds": 1,
+    "n_frozen_items": 7670,
+    "sample_fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+    "sample_fingerprint_definition": "SHA-256 hex digest of the sorted harmonized date ids (YYYY-MM-DD) joined by a single newline; all 7,670 harmonized dates frozen and used (no subset)",
+    "all_calendar_dates_used": true,
+    "no_sha256_subset_selection_applied": true
+  },
+  "data_checks": {
+    "tables": {
+      "CDC": {
+        "rows": 3652,
+        "bytes": 64494,
+        "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+        "source": "verified_local_copy",
+        "duplicate_dates": 0,
+        "calendar_mismatches": 0,
+        "date_min": "1994-01-01",
+        "date_max": "2003-12-31"
+      },
+      "SSA": {
+        "rows": 5479,
+        "bytes": 96748,
+        "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+        "source": "verified_local_copy",
+        "duplicate_dates": 0,
+        "calendar_mismatches": 0,
+        "date_min": "2000-01-01",
+        "date_max": "2014-12-31"
+      }
+    },
+    "harmonized_series": {
+      "harmonized_rows": 7670,
+      "harmonized_cdc_rows_1994_1999": 2191,
+      "harmonized_ssa_rows_2000_2014": 5479,
+      "years": [
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "year_counts": {
+        "1994": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1995": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1996": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1997": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1998": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "1999": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2000": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2001": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2002": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2003": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2004": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2005": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2006": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2007": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2008": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2009": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2010": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2011": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2012": {
+          "rows": 366,
+          "expected_days_in_year": 366,
+          "leap_year": true,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2013": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        },
+        "2014": {
+          "rows": 365,
+          "expected_days_in_year": 365,
+          "leap_year": false,
+          "starts": "Jan 1",
+          "ends": "Dec 31",
+          "contiguous": true
+        }
+      },
+      "leap_years_366": [
+        1996,
+        2000,
+        2004,
+        2008,
+        2012
+      ],
+      "duplicate_count": 0,
+      "overlap_cdc_rows_2000_2003_excluded": 1461
+    },
+    "weekday_date_counts_1994_2010_2014": {
+      "1994": {
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 52,
+          "6": 53,
+          "7": 52
+        },
+        "counts_by_name": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 52,
+          "6": 53,
+          "7": 52
+        },
+        "n_weekdays": 260,
+        "n_weekends": 105,
+        "n_dates": 365
+      },
+      "2010": {
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52
+        },
+        "counts_by_name": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52
+        },
+        "n_weekdays": 261,
+        "n_weekends": 104,
+        "n_dates": 365
+      },
+      "2014": {
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52
+        },
+        "counts_by_name": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52
+        },
+        "n_weekdays": 261,
+        "n_weekends": 104,
+        "n_dates": 365
+      }
+    },
+    "calendar_check_method": "datetime.date(year,month,date_of_month).weekday()+1 == day_of_week for every row; mismatches must be 0",
+    "overlap_only_calibration_not_in_harmonized": true
+  },
+  "overlap_calibration": {
+    "overlap_rows_cdc": 1461,
+    "overlap_rows_ssa": 1461,
+    "overlap_dates_equal": true,
+    "overlap_dates_count": 1461,
+    "rows": [
+      {
+        "year": 2000,
+        "cdc_rows": 366,
+        "ssa_rows": 366,
+        "cdc_W": 12202.176923076922,
+        "cdc_E": 8360.830188679245,
+        "cdc_G_pct": 31.480831318982684,
+        "ssa_W": 12481.507692307692,
+        "ssa_E": 8532.132075471698,
+        "ssa_G_pct": 31.641815349518875,
+        "gap_diff_ssa_minus_cdc_points": 0.16098403053619137,
+        "expected_window_pts": [
+          0.16,
+          0.28
+        ],
+        "tolerance_pts": 0.01,
+        "within_expected_range_with_tolerance": true
+      },
+      {
+        "year": 2001,
+        "cdc_rows": 365,
+        "ssa_rows": 365,
+        "cdc_W": 12164.31417624521,
+        "cdc_E": 8183.1442307692305,
+        "cdc_G_pct": 32.72827294489411,
+        "ssa_W": 12429.371647509579,
+        "ssa_E": 8335.548076923076,
+        "ssa_G_pct": 32.936689695064075,
+        "gap_diff_ssa_minus_cdc_points": 0.20841675016996675,
+        "expected_window_pts": [
+          0.16,
+          0.28
+        ],
+        "tolerance_pts": 0.01,
+        "within_expected_range_with_tolerance": true
+      },
+      {
+        "year": 2002,
+        "cdc_rows": 365,
+        "ssa_rows": 365,
+        "cdc_W": 12201.459770114943,
+        "cdc_E": 8049.471153846154,
+        "cdc_G_pct": 34.02862193946877,
+        "ssa_W": 12447.846743295018,
+        "ssa_E": 8177.163461538462,
+        "ssa_G_pct": 34.308610716603994,
+        "gap_diff_ssa_minus_cdc_points": 0.2799887771352232,
+        "expected_window_pts": [
+          0.16,
+          0.28
+        ],
+        "tolerance_pts": 0.01,
+        "within_expected_range_with_tolerance": true
+      },
+      {
+        "year": 2003,
+        "cdc_rows": 365,
+        "ssa_rows": 365,
+        "cdc_W": 12449.065134099617,
+        "cdc_E": 8084.076923076923,
+        "cdc_G_pct": 35.06277912440526,
+        "ssa_W": 12682.597701149425,
+        "ssa_E": 8200.98076923077,
+        "ssa_G_pct": 35.33674281501877,
+        "gap_diff_ssa_minus_cdc_points": 0.2739636906135132,
+        "expected_window_pts": [
+          0.16,
+          0.28
+        ],
+        "tolerance_pts": 0.01,
+        "within_expected_range_with_tolerance": true
+      }
+    ],
+    "gap_diff_points_ssa_minus_cdc": [
+      0.16098403053619137,
+      0.20841675016996675,
+      0.2799887771352232,
+      0.2739636906135132
+    ],
+    "expected_window_pts": [
+      0.16,
+      0.28
+    ],
+    "tolerance_pts": 0.01,
+    "all_within_window_with_tolerance": true,
+    "range_observed_pts": [
+      0.16098403053619137,
+      0.2799887771352232
+    ],
+    "note": "Calibration only; CDC rows for 2000-2003 never enter the harmonized analysis series."
+  },
+  "yearly_gap_table_1994_2014": [
+    {
+      "year": 1994,
+      "n_dates": 365,
+      "n_weekdays": 260,
+      "n_weekends": 105,
+      "weekday_mean_W": 11728.011538461538,
+      "weekend_mean_E": 8604.609523809524,
+      "gap_pct_G": 26.63198279102083,
+      "weekday_weekend_relative_rate_W_over_E": 1.3629917204272146,
+      "total_births": 3952767,
+      "weekday_births_total": 3049283,
+      "weekend_births_total": 903484,
+      "weekday_daily_sd_ddof1": 725.8437906054983,
+      "weekend_daily_sd_ddof1": 496.33587215246484,
+      "weekday_se_ddof1": 45.01492096048899,
+      "weekend_se_ddof1": 48.43742138405643,
+      "se_of_weekday_weekend_difference_ddof1": 66.12508525072552,
+      "weekday_daily_sd_ddof0": 724.4465924079424,
+      "weekend_daily_sd_ddof0": 493.96671365084035,
+      "weekday_se_ddof0": 44.92827040668781,
+      "weekend_se_ddof0": 48.20621518860023,
+      "se_of_weekday_weekend_difference_ddof0": 65.89680314359788
+    },
+    {
+      "year": 1995,
+      "n_dates": 365,
+      "n_weekdays": 260,
+      "n_weekends": 105,
+      "weekday_mean_W": 11593.15,
+      "weekend_mean_E": 8432.095238095239,
+      "gap_pct_G": 27.266573467131547,
+      "weekday_weekend_relative_rate_W_over_E": 1.3748836644566678,
+      "total_births": 3899589,
+      "weekday_births_total": 3014219,
+      "weekend_births_total": 885370,
+      "weekday_daily_sd_ddof1": 837.7847079025534,
+      "weekend_daily_sd_ddof1": 539.1378716883509,
+      "weekday_se_ddof1": 51.95720194379537,
+      "weekend_se_ddof1": 52.61446883099786,
+      "se_of_weekday_weekend_difference_ddof1": 73.94479808746777,
+      "weekday_daily_sd_ddof0": 836.1720313198346,
+      "weekend_daily_sd_ddof0": 536.5644065331549,
+      "weekday_se_ddof0": 51.85718798783749,
+      "weekend_se_ddof0": 52.363324347729225,
+      "se_of_weekday_weekend_difference_ddof0": 73.6959000403103
+    },
+    {
+      "year": 1996,
+      "n_dates": 366,
+      "n_weekdays": 262,
+      "n_weekends": 104,
+      "weekday_mean_W": 11533.958015267175,
+      "weekend_mean_E": 8361.509615384615,
+      "gap_pct_G": 27.505288259964875,
+      "weekday_weekend_relative_rate_W_over_E": 1.379410961155324,
+      "total_births": 3891494,
+      "weekday_births_total": 3021897,
+      "weekend_births_total": 869597,
+      "weekday_daily_sd_ddof1": 861.2564877515466,
+      "weekend_daily_sd_ddof1": 513.0084311120858,
+      "weekday_se_ddof1": 53.20860350903954,
+      "weekend_se_ddof1": 50.304615401502794,
+      "se_of_weekday_weekend_difference_ddof1": 73.22369710739336,
+      "weekday_daily_sd_ddof0": 859.6112971609598,
+      "weekend_daily_sd_ddof0": 510.53608693351987,
+      "weekday_se_ddof0": 53.10696329491486,
+      "weekend_se_ddof0": 50.06218210898693,
+      "se_of_weekday_weekend_difference_ddof0": 72.98336541925704
+    },
+    {
+      "year": 1997,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 11592.24521072797,
+      "weekend_mean_E": 8224.211538461539,
+      "gap_pct_G": 29.05419624103108,
+      "weekday_weekend_relative_rate_W_over_E": 1.4095266344397157,
+      "total_births": 3880894,
+      "weekday_births_total": 3025576,
+      "weekend_births_total": 855318,
+      "weekday_daily_sd_ddof1": 845.5815984518799,
+      "weekend_daily_sd_ddof1": 517.6686850084587,
+      "weekday_se_ddof1": 52.34018696027131,
+      "weekend_se_ddof1": 50.76159089296246,
+      "se_of_weekday_weekend_difference_ddof1": 72.91251114192025,
+      "weekday_daily_sd_ddof0": 843.9601557356841,
+      "weekend_daily_sd_ddof0": 515.1738816442487,
+      "weekday_se_ddof0": 52.23982217576508,
+      "weekend_se_ddof0": 50.516955296103156,
+      "se_of_weekday_weekend_difference_ddof0": 72.67022631961484
+    },
+    {
+      "year": 1998,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 11803.249042145593,
+      "weekend_mean_E": 8277.932692307691,
+      "gap_pct_G": 29.867338537466544,
+      "weekday_weekend_relative_rate_W_over_E": 1.4258691730018316,
+      "total_births": 3941553,
+      "weekday_births_total": 3080648,
+      "weekend_births_total": 860905,
+      "weekday_daily_sd_ddof1": 888.7669133136101,
+      "weekend_daily_sd_ddof1": 534.4543222859713,
+      "weekday_se_ddof1": 55.01329084278179,
+      "weekend_se_ddof1": 52.40755804731106,
+      "se_of_weekday_weekend_difference_ddof1": 75.98035476249619,
+      "weekday_daily_sd_ddof0": 887.0626607132382,
+      "weekend_daily_sd_ddof0": 531.878623813436,
+      "weekday_se_ddof0": 54.90780025512673,
+      "weekend_se_ddof0": 52.15499003245358,
+      "se_of_weekday_weekend_difference_ddof0": 75.72984559697866
+    },
+    {
+      "year": 1999,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 11905.904214559387,
+      "weekend_mean_E": 8192.076923076924,
+      "gap_pct_G": 31.193156139631384,
+      "weekday_weekend_relative_rate_W_over_E": 1.4533438011331026,
+      "total_births": 3959417,
+      "weekday_births_total": 3107441,
+      "weekend_births_total": 851976,
+      "weekday_daily_sd_ddof1": 916.9699487680649,
+      "weekend_daily_sd_ddof1": 617.912688907398,
+      "weekday_se_ddof1": 56.759014911559916,
+      "weekend_se_ddof1": 60.59132420068097,
+      "se_of_weekday_weekend_difference_ddof1": 83.02345657778113,
+      "weekday_daily_sd_ddof0": 915.2116155130336,
+      "weekend_daily_sd_ddof0": 614.934779098059,
+      "weekday_se_ddof0": 56.650176815419584,
+      "weekend_se_ddof0": 60.29931611938215,
+      "se_of_weekday_weekend_difference_ddof0": 82.73602635903832
+    },
+    {
+      "year": 2000,
+      "n_dates": 366,
+      "n_weekdays": 260,
+      "n_weekends": 106,
+      "weekday_mean_W": 12481.507692307692,
+      "weekend_mean_E": 8532.132075471698,
+      "gap_pct_G": 31.641815349518875,
+      "weekday_weekend_relative_rate_W_over_E": 1.4628826161973885,
+      "total_births": 4149598,
+      "weekday_births_total": 3245192,
+      "weekend_births_total": 904406,
+      "weekday_daily_sd_ddof1": 909.2212947764492,
+      "weekend_daily_sd_ddof1": 614.0626162498833,
+      "weekday_se_ddof1": 56.38751099022667,
+      "weekend_se_ddof1": 59.64303377656256,
+      "se_of_weekday_weekend_difference_ddof1": 82.07827284820945,
+      "weekday_daily_sd_ddof0": 907.4711077931296,
+      "weekend_daily_sd_ddof0": 611.159230640902,
+      "weekday_se_ddof0": 56.27896900124791,
+      "weekend_se_ddof0": 59.36103203706506,
+      "se_of_weekday_weekend_difference_ddof0": 81.79886598449202
+    },
+    {
+      "year": 2001,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12429.371647509579,
+      "weekend_mean_E": 8335.548076923076,
+      "gap_pct_G": 32.936689695064075,
+      "weekday_weekend_relative_rate_W_over_E": 1.491128301679434,
+      "total_births": 4110963,
+      "weekday_births_total": 3244066,
+      "weekend_births_total": 866897,
+      "weekday_daily_sd_ddof1": 1031.406412753948,
+      "weekend_daily_sd_ddof1": 649.9723799928328,
+      "weekday_se_ddof1": 63.842454204774775,
+      "weekend_se_ddof1": 63.735035555380755,
+      "se_of_weekday_weekend_difference_ddof1": 90.21094011334996,
+      "weekday_daily_sd_ddof0": 1029.4286421656816,
+      "weekend_daily_sd_ddof0": 646.8399647488563,
+      "weekday_se_ddof0": 63.72003327869986,
+      "weekend_se_ddof0": 63.42787696973246,
+      "se_of_weekday_weekend_difference_ddof0": 89.90738689299192
+    },
+    {
+      "year": 2002,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12447.846743295018,
+      "weekend_mean_E": 8177.163461538462,
+      "gap_pct_G": 34.308610716603994,
+      "weekday_weekend_relative_rate_W_over_E": 1.5222695255932996,
+      "total_births": 4099313,
+      "weekday_births_total": 3248888,
+      "weekend_births_total": 850425,
+      "weekday_daily_sd_ddof1": 1032.380844064474,
+      "weekend_daily_sd_ddof1": 617.659693757619,
+      "weekday_se_ddof1": 63.902769988687595,
+      "weekend_se_ddof1": 60.56651598518929,
+      "se_of_weekday_weekend_difference_ddof1": 88.04468678353795,
+      "weekday_daily_sd_ddof0": 1030.401204958073,
+      "weekend_daily_sd_ddof0": 614.6830032091107,
+      "weekday_se_ddof0": 63.78023340424371,
+      "weekend_se_ddof0": 60.27462746225138,
+      "se_of_weekday_weekend_difference_ddof0": 87.75505050316474
+    },
+    {
+      "year": 2003,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12682.597701149425,
+      "weekend_mean_E": 8200.98076923077,
+      "gap_pct_G": 35.33674281501877,
+      "weekday_weekend_relative_rate_W_over_E": 1.546473288747758,
+      "total_births": 4163060,
+      "weekday_births_total": 3310158,
+      "weekend_births_total": 852902,
+      "weekday_daily_sd_ddof1": 1068.4129041185354,
+      "weekend_daily_sd_ddof1": 622.1708000870468,
+      "weekday_se_ddof1": 66.13309851433918,
+      "weekend_se_ddof1": 61.00886635445168,
+      "se_of_weekday_weekend_difference_ddof1": 89.97593285408402,
+      "weekday_daily_sd_ddof0": 1066.3641718324445,
+      "weekend_daily_sd_ddof0": 619.1723691405332,
+      "weekday_se_ddof0": 66.00628516943922,
+      "weekend_se_ddof0": 60.71484601009719,
+      "se_of_weekday_weekend_difference_ddof0": 89.68345559744644
+    },
+    {
+      "year": 2004,
+      "n_dates": 366,
+      "n_weekdays": 262,
+      "n_weekends": 104,
+      "weekday_mean_W": 12757.396946564886,
+      "weekend_mean_E": 8119.471153846154,
+      "gap_pct_G": 36.35479723759446,
+      "weekday_weekend_relative_rate_W_over_E": 1.5712103294463666,
+      "total_births": 4186863,
+      "weekday_births_total": 3342438,
+      "weekend_births_total": 844425,
+      "weekday_daily_sd_ddof1": 986.1355916141107,
+      "weekend_daily_sd_ddof1": 619.3015633310534,
+      "weekday_se_ddof1": 60.923660310915466,
+      "weekend_se_ddof1": 60.72751454276076,
+      "se_of_weekday_weekend_difference_ddof1": 86.02048249237524,
+      "weekday_daily_sd_ddof0": 984.2518542844774,
+      "weekend_daily_sd_ddof0": 616.3169601120397,
+      "weekday_se_ddof0": 60.807282630035175,
+      "weekend_se_ddof0": 60.43485011864379,
+      "se_of_weekday_weekend_difference_ddof0": 85.7315387107447
+    },
+    {
+      "year": 2005,
+      "n_dates": 365,
+      "n_weekdays": 260,
+      "n_weekends": 105,
+      "weekday_mean_W": 12956.057692307691,
+      "weekend_mean_E": 8032.057142857143,
+      "gap_pct_G": 38.00539227587757,
+      "weekday_weekend_relative_rate_W_over_E": 1.613043515736119,
+      "total_births": 4211941,
+      "weekday_births_total": 3368575,
+      "weekend_births_total": 843366,
+      "weekday_daily_sd_ddof1": 1036.4843908191008,
+      "weekend_daily_sd_ddof1": 672.7446342091052,
+      "weekday_se_ddof1": 64.28003316055229,
+      "weekend_se_ddof1": 65.65315376004001,
+      "se_of_weekday_weekend_difference_ddof1": 91.88176784194543,
+      "weekday_daily_sd_ddof0": 1034.4892313352134,
+      "weekend_daily_sd_ddof0": 669.533424302703,
+      "weekday_se_ddof0": 64.15629862202873,
+      "weekend_se_ddof0": 65.33977176184891,
+      "se_of_weekday_weekend_difference_ddof0": 91.57137340222343
+    },
+    {
+      "year": 2006,
+      "n_dates": 365,
+      "n_weekdays": 260,
+      "n_weekends": 105,
+      "weekday_mean_W": 13336.746153846154,
+      "weekend_mean_E": 8262.857142857143,
+      "gap_pct_G": 38.04442967166893,
+      "weekday_weekend_relative_rate_W_over_E": 1.6140598733907863,
+      "total_births": 4335154,
+      "weekday_births_total": 3467554,
+      "weekend_births_total": 867600,
+      "weekday_daily_sd_ddof1": 1183.6847795427032,
+      "weekend_daily_sd_ddof1": 722.3691847047388,
+      "weekday_se_ddof1": 73.40901373393245,
+      "weekend_se_ddof1": 70.49601400491271,
+      "se_of_weekday_weekend_difference_ddof1": 101.77706661114543,
+      "weekday_daily_sd_ddof0": 1181.4062696734213,
+      "weekend_daily_sd_ddof0": 718.9211020831202,
+      "weekday_se_ddof0": 73.26770655048483,
+      "weekend_se_ddof0": 70.15951559671569,
+      "se_of_weekday_weekend_difference_ddof0": 101.44217294564302
+    },
+    {
+      "year": 2007,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 13460.015325670498,
+      "weekend_mean_E": 8343.461538461539,
+      "gap_pct_G": 38.012986340742394,
+      "weekday_weekend_relative_rate_W_over_E": 1.613241130629387,
+      "total_births": 4380784,
+      "weekday_births_total": 3513064,
+      "weekend_births_total": 867720,
+      "weekday_daily_sd_ddof1": 1215.7503380133624,
+      "weekend_daily_sd_ddof1": 701.2246281248772,
+      "weekday_se_ddof1": 75.25305671875215,
+      "weekend_se_ddof1": 68.76073196578064,
+      "se_of_weekday_weekend_difference_ddof1": 101.9365528453148,
+      "weekday_daily_sd_ddof0": 1213.4190792278196,
+      "weekend_daily_sd_ddof0": 697.845212657078,
+      "weekday_se_ddof0": 75.10875542256562,
+      "weekend_se_ddof0": 68.42935301549515,
+      "se_of_weekday_weekend_difference_ddof0": 101.60660163220713
+    },
+    {
+      "year": 2008,
+      "n_dates": 366,
+      "n_weekdays": 262,
+      "n_weekends": 104,
+      "weekday_mean_W": 13211.351145038168,
+      "weekend_mean_E": 8166.951923076923,
+      "gap_pct_G": 38.182311306257176,
+      "weekday_weekend_relative_rate_W_over_E": 1.6176599629180568,
+      "total_births": 4310737,
+      "weekday_births_total": 3461374,
+      "weekend_births_total": 849363,
+      "weekday_daily_sd_ddof1": 1119.9056400019879,
+      "weekend_daily_sd_ddof1": 636.421616064637,
+      "weekday_se_ddof1": 69.18800149995845,
+      "weekend_se_ddof1": 62.406273830496914,
+      "se_of_weekday_weekend_difference_ddof1": 93.17468843503163,
+      "weekday_daily_sd_ddof0": 1117.7663722606367,
+      "weekend_daily_sd_ddof0": 633.3545060871654,
+      "weekday_se_ddof0": 69.0558370975208,
+      "weekend_se_ddof0": 62.10551895308417,
+      "se_of_weekday_weekend_difference_ddof0": 92.87520724968115
+    },
+    {
+      "year": 2009,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12912.524904214559,
+      "weekend_mean_E": 7892.5192307692305,
+      "gap_pct_G": 38.87702607107331,
+      "weekday_weekend_relative_rate_W_over_E": 1.6360460490073538,
+      "total_births": 4190991,
+      "weekday_births_total": 3370169,
+      "weekend_births_total": 820822,
+      "weekday_daily_sd_ddof1": 1102.7782835396358,
+      "weekend_daily_sd_ddof1": 601.5824113825465,
+      "weekday_se_ddof1": 68.26026209873383,
+      "weekend_se_ddof1": 58.99000874372706,
+      "se_of_weekday_weekend_difference_ddof1": 90.21798331470745,
+      "weekday_daily_sd_ddof0": 1100.6636540128131,
+      "weekend_daily_sd_ddof0": 598.6832021639278,
+      "weekday_se_ddof0": 68.129369817033,
+      "weekend_se_ddof0": 58.70571789027081,
+      "se_of_weekday_weekend_difference_ddof0": 89.93315486892533
+    },
+    {
+      "year": 2010,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12496.697318007662,
+      "weekend_mean_E": 7637.8557692307695,
+      "gap_pct_G": 38.881005317903735,
+      "weekday_weekend_relative_rate_W_over_E": 1.6361525663198324,
+      "total_births": 4055975,
+      "weekday_births_total": 3261638,
+      "weekend_births_total": 794337,
+      "weekday_daily_sd_ddof1": 969.9644781127149,
+      "weekend_daily_sd_ddof1": 588.8837295737454,
+      "weekday_se_ddof1": 60.039293927622744,
+      "weekend_se_ddof1": 57.744800544881244,
+      "se_of_weekday_weekend_difference_ddof1": 83.30173350714614,
+      "weekday_daily_sd_ddof0": 968.104525340701,
+      "weekend_daily_sd_ddof0": 586.0457191778778,
+      "weekday_se_ddof0": 59.92416574129192,
+      "weekend_se_ddof0": 57.46651072972147,
+      "se_of_weekday_weekend_difference_ddof0": 83.02593266708311
+    },
+    {
+      "year": 2011,
+      "n_dates": 365,
+      "n_weekdays": 260,
+      "n_weekends": 105,
+      "weekday_mean_W": 12340.288461538461,
+      "weekend_mean_E": 7604.1238095238095,
+      "gap_pct_G": 38.379691583191686,
+      "weekday_weekend_relative_rate_W_over_E": 1.6228416015639864,
+      "total_births": 4006908,
+      "weekday_births_total": 3208475,
+      "weekend_births_total": 798433,
+      "weekday_daily_sd_ddof1": 978.1575450191717,
+      "weekend_daily_sd_ddof1": 626.4130748100972,
+      "weekday_se_ddof1": 60.662755741442346,
+      "weekend_se_ddof1": 61.13165654030889,
+      "se_of_weekday_weekend_difference_ddof1": 86.12229308087532,
+      "weekday_daily_sd_ddof0": 976.2746606072428,
+      "weekend_daily_sd_ddof0": 623.4230191945738,
+      "weekday_se_ddof0": 60.54598420729447,
+      "weekend_se_ddof0": 60.83985699097794,
+      "se_of_weekday_weekend_difference_ddof0": 85.83300299018204
+    },
+    {
+      "year": 2012,
+      "n_dates": 366,
+      "n_weekdays": 261,
+      "n_weekends": 105,
+      "weekday_mean_W": 12234.781609195403,
+      "weekend_mean_E": 7691.333333333333,
+      "gap_pct_G": 37.13550777602201,
+      "weekday_weekend_relative_rate_W_over_E": 1.590723100788169,
+      "total_births": 4000868,
+      "weekday_births_total": 3193278,
+      "weekend_births_total": 807590,
+      "weekday_daily_sd_ddof1": 1044.3693359220788,
+      "weekend_daily_sd_ddof1": 646.3532563941192,
+      "weekday_se_ddof1": 64.6448390052645,
+      "weekend_se_ddof1": 63.077619006554286,
+      "se_of_weekday_weekend_difference_ddof1": 90.32021495519474,
+      "weekday_daily_sd_ddof0": 1042.366708315412,
+      "weekend_daily_sd_ddof0": 643.2680203707829,
+      "weekday_se_ddof0": 64.52087946837695,
+      "weekend_se_ddof0": 62.77653080053056,
+      "se_of_weekday_weekend_difference_ddof0": 90.02131251388633
+    },
+    {
+      "year": 2013,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12144.655172413793,
+      "weekend_mean_E": 7726.75,
+      "gap_pct_G": 36.37736197277077,
+      "weekday_weekend_relative_rate_W_over_E": 1.5717675830606392,
+      "total_births": 3973337,
+      "weekday_births_total": 3169755,
+      "weekend_births_total": 803582,
+      "weekday_daily_sd_ddof1": 962.7167387649096,
+      "weekend_daily_sd_ddof1": 608.9252468987303,
+      "weekday_se_ddof1": 59.5906701245528,
+      "weekend_se_ddof1": 59.71003300492173,
+      "se_of_weekday_weekend_difference_ddof1": 84.35837840630954,
+      "weekday_daily_sd_ddof0": 960.8706838759573,
+      "weekend_daily_sd_ddof0": 605.9906503150281,
+      "weekday_se_ddof0": 59.476402195587,
+      "weekend_se_ddof0": 59.42227213482904,
+      "se_of_weekday_weekend_difference_ddof0": 84.07406760587301
+    },
+    {
+      "year": 2014,
+      "n_dates": 365,
+      "n_weekdays": 261,
+      "n_weekends": 104,
+      "weekday_mean_W": 12226.114942528735,
+      "weekend_mean_E": 7879.961538461538,
+      "gap_pct_G": 35.54811503488351,
+      "weekday_weekend_relative_rate_W_over_E": 1.551545002200065,
+      "total_births": 4010532,
+      "weekday_births_total": 3191016,
+      "weekend_births_total": 819516,
+      "weekday_daily_sd_ddof1": 928.5768195547009,
+      "weekend_daily_sd_ddof1": 578.1544444291198,
+      "weekday_se_ddof1": 57.47746217686049,
+      "weekend_se_ddof1": 56.692707577201496,
+      "se_of_weekday_weekend_difference_ddof1": 80.7324083050079,
+      "weekday_daily_sd_ddof0": 926.7962295758605,
+      "weekend_daily_sd_ddof0": 575.3681417324999,
+      "weekday_se_ddof0": 57.36724642410201,
+      "weekend_se_ddof0": 56.419488119108394,
+      "se_of_weekday_weekend_difference_ddof0": 80.4621625480316
+    }
+  ],
+  "weekday_point_and_interval_table_2010_2014": {
+    "1": {
+      "dow": 1,
+      "weekday": "Monday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 11820.788461538461,
+      "mean_births_per_date_2014": 11872.596153846154,
+      "total_births_2010": 614681.0,
+      "total_births_2014": 617375.0,
+      "sd_daily_2010_ddof1": 1074.2406955711165,
+      "sd_daily_2014_ddof1": 946.478846176409,
+      "sd_daily_2010_ddof0": 1063.8613150026517,
+      "sd_daily_2014_ddof0": 937.3339085614331,
+      "pct_change_2010_to_2014": 0.43827611395179794,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 0.4637790512315071,
+        "ci_low_95": -2.649291115415261,
+        "ci_high_95": 3.820794793947043,
+        "bootstrap_se": 1.6830937464636953,
+        "prob_gt_zero": 0.6005,
+        "prob_lt_zero": 0.3995,
+        "prob_le_minus_2pct": 0.0625,
+        "prob_ge_plus_2pct": 0.1885,
+        "prob_ge_plus_1pt": 0.387,
+        "draw_min": -5.028130237968547,
+        "draw_max": 6.547239296938028,
+        "point_estimate": 0.43827611395179794,
+        "point_in_interval": true,
+        "dow": 1,
+        "weekday": "Monday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 0.4135670781820987,
+        "ci_low_95": -2.536493255488413,
+        "ci_high_95": 3.8746077354475106,
+        "bootstrap_se": 1.6609569243531557,
+        "prob_gt_zero": 0.5995,
+        "prob_lt_zero": 0.4005,
+        "prob_le_minus_2pct": 0.0605,
+        "prob_ge_plus_2pct": 0.1775,
+        "prob_ge_plus_1pt": 0.3705,
+        "draw_min": -4.507091037932219,
+        "draw_max": 6.655134465687782,
+        "point_estimate": 0.43827611395179794,
+        "point_in_interval": true,
+        "dow": 1,
+        "weekday": "Monday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "2": {
+      "dow": 2,
+      "weekday": "Tuesday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 13033.807692307691,
+      "mean_births_per_date_2014": 12724.557692307691,
+      "total_births_2010": 677758.0,
+      "total_births_2014": 661677.0,
+      "sd_daily_2010_ddof1": 389.92623930242365,
+      "sd_daily_2014_ddof1": 499.42831684352694,
+      "sd_daily_2010_ddof0": 386.15874767039384,
+      "sd_daily_2014_ddof0": 494.60280931196695,
+      "pct_change_2010_to_2014": -2.372675792834611,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -2.398133195018684,
+        "ci_low_95": -3.639567621126469,
+        "ci_high_95": -1.0496312306338296,
+        "bootstrap_se": 0.6509933284363135,
+        "prob_gt_zero": 0.0005,
+        "prob_lt_zero": 0.9995,
+        "prob_le_minus_2pct": 0.734,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -4.69816203963358,
+        "draw_max": 0.20720920969600878,
+        "point_estimate": -2.372675792834611,
+        "point_in_interval": true,
+        "dow": 2,
+        "weekday": "Tuesday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -2.400673315794245,
+        "ci_low_95": -3.735001195400538,
+        "ci_high_95": -1.1000731303836608,
+        "bootstrap_se": 0.6656233664964087,
+        "prob_gt_zero": 0.0005,
+        "prob_lt_zero": 0.9995,
+        "prob_le_minus_2pct": 0.7235,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -4.382510836921307,
+        "draw_max": 0.09702207698673022,
+        "point_estimate": -2.372675792834611,
+        "point_in_interval": true,
+        "dow": 2,
+        "weekday": "Tuesday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "3": {
+      "dow": 3,
+      "weekday": "Wednesday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 53,
+      "mean_births_per_date_2010": 12840.26923076923,
+      "mean_births_per_date_2014": 12238.283018867925,
+      "total_births_2010": 667694.0,
+      "total_births_2014": 648629.0,
+      "sd_daily_2010_ddof1": 462.60100605099933,
+      "sd_daily_2014_ddof1": 898.2398252942013,
+      "sd_daily_2010_ddof0": 458.13132629212066,
+      "sd_daily_2014_ddof0": 889.7255115697516,
+      "pct_change_2010_to_2014": -4.688267832100912,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -4.620358306530699,
+        "ci_low_95": -6.782255017119933,
+        "ci_high_95": -2.770315672331681,
+        "bootstrap_se": 1.043072654109689,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.9975,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -8.695271999179923,
+        "draw_max": -1.5367255565863747,
+        "point_estimate": -4.688267832100912,
+        "point_in_interval": true,
+        "dow": 3,
+        "weekday": "Wednesday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 53
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -4.655658446587394,
+        "ci_low_95": -6.906881047408333,
+        "ci_high_95": -2.6928409885432316,
+        "bootstrap_se": 1.0848378536543635,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.9975,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -9.104589286520344,
+        "draw_max": -1.4323156022504564,
+        "point_estimate": -4.688267832100912,
+        "point_in_interval": true,
+        "dow": 3,
+        "weekday": "Wednesday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 53
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "4": {
+      "dow": 4,
+      "weekday": "Thursday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 12669.711538461539,
+      "mean_births_per_date_2014": 12181.461538461539,
+      "total_births_2010": 658825.0,
+      "total_births_2014": 633436.0,
+      "sd_daily_2010_ddof1": 919.0409608430903,
+      "sd_daily_2014_ddof1": 1163.1771982678029,
+      "sd_daily_2010_ddof0": 910.1611297866747,
+      "sd_daily_2014_ddof0": 1151.938507666007,
+      "pct_change_2010_to_2014": -3.853678898038174,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -3.8281221326768495,
+        "ci_low_95": -7.044724761584791,
+        "ci_high_95": -0.7949339603521568,
+        "bootstrap_se": 1.594694422329923,
+        "prob_gt_zero": 0.0075,
+        "prob_lt_zero": 0.9925,
+        "prob_le_minus_2pct": 0.872,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0005,
+        "draw_min": -10.223648828630138,
+        "draw_max": 1.5039876326277102,
+        "point_estimate": -3.853678898038174,
+        "point_in_interval": true,
+        "dow": 4,
+        "weekday": "Thursday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -3.8104914366352722,
+        "ci_low_95": -6.944862543194424,
+        "ci_high_95": -0.8357667173766479,
+        "bootstrap_se": 1.5691319194364652,
+        "prob_gt_zero": 0.0075,
+        "prob_lt_zero": 0.9925,
+        "prob_le_minus_2pct": 0.874,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.001,
+        "draw_min": -9.657991904759754,
+        "draw_max": 1.714356754272909,
+        "point_estimate": -3.853678898038174,
+        "point_in_interval": true,
+        "dow": 4,
+        "weekday": "Thursday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "5": {
+      "dow": 5,
+      "weekday": "Friday",
+      "n_dates_2010": 53,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 12126.037735849057,
+      "mean_births_per_date_2014": 12113.442307692309,
+      "total_births_2010": 642680.0,
+      "total_births_2014": 629899.0,
+      "sd_daily_2010_ddof1": 1162.5884244660565,
+      "sd_daily_2014_ddof1": 824.0440549202889,
+      "sd_daily_2010_ddof0": 1151.5683802645253,
+      "sd_daily_2014_ddof0": 816.0820898909793,
+      "pct_change_2010_to_2014": -0.10387092990409855,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -0.1594903637849117,
+        "ci_low_95": -3.0978375429892453,
+        "ci_high_95": 3.3118991882025104,
+        "bootstrap_se": 1.6638748999310877,
+        "prob_gt_zero": 0.4655,
+        "prob_lt_zero": 0.5345,
+        "prob_le_minus_2pct": 0.121,
+        "prob_ge_plus_2pct": 0.1145,
+        "prob_ge_plus_1pt": 0.264,
+        "draw_min": -5.126358239825079,
+        "draw_max": 5.368384283620016,
+        "point_estimate": -0.10387092990409855,
+        "point_in_interval": true,
+        "dow": 5,
+        "weekday": "Friday",
+        "n_dates_year0": 53,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -0.11598597856620191,
+        "ci_low_95": -3.0406358781133953,
+        "ci_high_95": 3.276207153717171,
+        "bootstrap_se": 1.5944119274816981,
+        "prob_gt_zero": 0.468,
+        "prob_lt_zero": 0.532,
+        "prob_le_minus_2pct": 0.1075,
+        "prob_ge_plus_2pct": 0.107,
+        "prob_ge_plus_1pt": 0.2425,
+        "draw_min": -4.597966180203129,
+        "draw_max": 6.657016700782354,
+        "point_estimate": -0.10387092990409855,
+        "point_in_interval": true,
+        "dow": 5,
+        "weekday": "Friday",
+        "n_dates_year0": 53,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "6": {
+      "dow": 6,
+      "weekday": "Saturday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 8091.615384615385,
+      "mean_births_per_date_2014": 8363.096153846154,
+      "total_births_2010": 420764.0,
+      "total_births_2014": 434881.0,
+      "sd_daily_2010_ddof1": 427.67768484176713,
+      "sd_daily_2014_ddof1": 338.7327745198811,
+      "sd_daily_2010_ddof0": 423.5454363895219,
+      "sd_daily_2014_ddof0": 335.4599173359661,
+      "pct_change_2010_to_2014": 3.355087412421218,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.3939629730279117,
+        "ci_low_95": 1.638340141645127,
+        "ci_high_95": 5.23684488728111,
+        "bootstrap_se": 0.9160570428538204,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.9385,
+        "prob_ge_plus_1pt": 0.999,
+        "draw_min": 0.7768026149235064,
+        "draw_max": 6.821394795597035,
+        "point_estimate": 3.355087412421218,
+        "point_in_interval": true,
+        "dow": 6,
+        "weekday": "Saturday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.3842296162823384,
+        "ci_low_95": 1.6408508109175879,
+        "ci_high_95": 5.2905383588760335,
+        "bootstrap_se": 0.9346028559714914,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.9385,
+        "prob_ge_plus_1pt": 0.9965,
+        "draw_min": 0.41197466843468494,
+        "draw_max": 7.068797029219196,
+        "point_estimate": 3.355087412421218,
+        "point_in_interval": true,
+        "dow": 6,
+        "weekday": "Saturday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "7": {
+      "dow": 7,
+      "weekday": "Sunday",
+      "n_dates_2010": 52,
+      "n_dates_2014": 52,
+      "mean_births_per_date_2010": 7184.096153846154,
+      "mean_births_per_date_2014": 7396.826923076923,
+      "total_births_2010": 373573.0,
+      "total_births_2014": 384635.0,
+      "sd_daily_2010_ddof1": 312.39330788038086,
+      "sd_daily_2014_ddof1": 290.42657748214776,
+      "sd_daily_2010_ddof0": 309.3749442651315,
+      "sd_daily_2014_ddof0": 287.6204577854058,
+      "pct_change_2010_to_2014": 2.9611347715172047,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 2.9786728612167748,
+        "ci_low_95": 1.3303661347934241,
+        "ci_high_95": 4.577758186085123,
+        "bootstrap_se": 0.8392524589693889,
+        "prob_gt_zero": 0.9995,
+        "prob_lt_zero": 0.0005,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.8875,
+        "prob_ge_plus_1pt": 0.9885,
+        "draw_min": -0.3246659434356238,
+        "draw_max": 6.27823006160766,
+        "point_estimate": 2.9611347715172047,
+        "point_in_interval": true,
+        "dow": 7,
+        "weekday": "Sunday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 2.991033897101025,
+        "ci_low_95": 1.3410968589134176,
+        "ci_high_95": 4.622893354740636,
+        "bootstrap_se": 0.8254270468646385,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.881,
+        "prob_ge_plus_1pt": 0.9905,
+        "draw_min": 0.14460128711035777,
+        "draw_max": 6.305722993565867,
+        "point_estimate": 2.9611347715172047,
+        "point_in_interval": true,
+        "dow": 7,
+        "weekday": "Sunday",
+        "n_dates_year0": 52,
+        "n_dates_year1": 52
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    }
+  },
+  "combined_group_table_2010_2014": {
+    "TTh": {
+      "group": "TTh",
+      "dows": [
+        2,
+        3,
+        4
+      ],
+      "dows_by_name": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "n_dates_2010": 156,
+      "n_dates_2014": 157,
+      "mean_births_per_date_2010": 12847.929487179486,
+      "mean_births_per_date_2014": 12380.52229299363,
+      "total_births_2010": 2004277.0,
+      "total_births_2014": 1943742.0,
+      "pct_change_2010_to_2014": -3.6379962596484225,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -3.628144662168816,
+        "ci_low_95": -4.99439858187568,
+        "ci_high_95": -2.322578833127148,
+        "bootstrap_se": 0.6755893523336319,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.9925,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -6.03223339595899,
+        "draw_max": -1.59259679957196,
+        "point_estimate": -3.6379962596484225,
+        "point_in_interval": true,
+        "group": "TTh",
+        "dows": [
+          2,
+          3,
+          4
+        ],
+        "n_dates_year0": 156,
+        "n_dates_year1": 157
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -3.639562352516574,
+        "ci_low_95": -4.954372572706389,
+        "ci_high_95": -2.371266837171805,
+        "bootstrap_se": 0.6688996377438237,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.995,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -5.662918339943533,
+        "draw_max": -1.384322587604255,
+        "point_estimate": -3.6379962596484225,
+        "point_in_interval": true,
+        "group": "TTh",
+        "dows": [
+          2,
+          3,
+          4
+        ],
+        "n_dates_year0": 156,
+        "n_dates_year1": 157
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "WTh": {
+      "group": "WTh",
+      "dows": [
+        3,
+        4
+      ],
+      "dows_by_name": [
+        "Wednesday",
+        "Thursday"
+      ],
+      "n_dates_2010": 104,
+      "n_dates_2014": 105,
+      "mean_births_per_date_2010": 12754.990384615385,
+      "mean_births_per_date_2014": 12210.142857142857,
+      "total_births_2010": 1326519.0,
+      "total_births_2014": 1282065.0,
+      "pct_change_2010_to_2014": -4.271642008681587,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -4.239228616826866,
+        "ci_low_95": -6.170570204877138,
+        "ci_high_95": -2.3770352650115125,
+        "bootstrap_se": 0.9508352516720879,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.9935,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -7.680230245362667,
+        "draw_max": -1.2114433840363428,
+        "point_estimate": -4.271642008681587,
+        "point_in_interval": true,
+        "group": "WTh",
+        "dows": [
+          3,
+          4
+        ],
+        "n_dates_year0": 104,
+        "n_dates_year1": 105
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -4.236708654168673,
+        "ci_low_95": -6.12782591903671,
+        "ci_high_95": -2.4089330482438807,
+        "bootstrap_se": 0.95004969397779,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.993,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -7.454827420950042,
+        "draw_max": -1.230544612660145,
+        "point_estimate": -4.271642008681587,
+        "point_in_interval": true,
+        "group": "WTh",
+        "dows": [
+          3,
+          4
+        ],
+        "n_dates_year0": 104,
+        "n_dates_year1": 105
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "weekend": {
+      "group": "weekend",
+      "dows": [
+        6,
+        7
+      ],
+      "dows_by_name": [
+        "Saturday",
+        "Sunday"
+      ],
+      "n_dates_2010": 104,
+      "n_dates_2014": 104,
+      "mean_births_per_date_2010": 7637.8557692307695,
+      "mean_births_per_date_2014": 7879.961538461538,
+      "total_births_2010": 794337.0,
+      "total_births_2014": 819516.0,
+      "pct_change_2010_to_2014": 3.1698133160107025,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.192632276785165,
+        "ci_low_95": 1.9857699595902525,
+        "ci_high_95": 4.415657323139979,
+        "bootstrap_se": 0.6294308686337939,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.9745,
+        "prob_ge_plus_1pt": 1.0,
+        "draw_min": 1.0676196661248412,
+        "draw_max": 5.224964642664137,
+        "point_estimate": 3.1698133160107025,
+        "point_in_interval": true,
+        "group": "weekend",
+        "dows": [
+          6,
+          7
+        ],
+        "n_dates_year0": 104,
+        "n_dates_year1": 104
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.187016340342187,
+        "ci_low_95": 2.0008992366721947,
+        "ci_high_95": 4.416627584934654,
+        "bootstrap_se": 0.6167090401093394,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.975,
+        "prob_ge_plus_1pt": 0.9995,
+        "draw_min": 0.9493513594115088,
+        "draw_max": 5.322294802976308,
+        "point_estimate": 3.1698133160107025,
+        "point_in_interval": true,
+        "group": "weekend",
+        "dows": [
+          6,
+          7
+        ],
+        "n_dates_year0": 104,
+        "n_dates_year1": 104
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "MonFri": {
+      "group": "MonFri",
+      "dows": [
+        1,
+        5
+      ],
+      "dows_by_name": [
+        "Monday",
+        "Friday"
+      ],
+      "n_dates_2010": 105,
+      "n_dates_2014": 104,
+      "mean_births_per_date_2010": 11974.866666666667,
+      "mean_births_per_date_2014": 11993.01923076923,
+      "total_births_2010": 1257361.0,
+      "total_births_2014": 1247274.0,
+      "pct_change_2010_to_2014": 0.15158886197115934,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 0.16809251550343368,
+        "ci_low_95": -2.055674350213462,
+        "ci_high_95": 2.590936208155752,
+        "bootstrap_se": 1.195030967542713,
+        "prob_gt_zero": 0.5575,
+        "prob_lt_zero": 0.4425,
+        "prob_le_minus_2pct": 0.028,
+        "prob_ge_plus_2pct": 0.072,
+        "prob_ge_plus_1pt": 0.2365,
+        "draw_min": -4.1697870348701205,
+        "draw_max": 4.903119112819108,
+        "point_estimate": 0.15158886197115934,
+        "point_in_interval": true,
+        "group": "MonFri",
+        "dows": [
+          1,
+          5
+        ],
+        "n_dates_year0": 105,
+        "n_dates_year1": 104
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 0.18470886552925275,
+        "ci_low_95": -1.9837089948510307,
+        "ci_high_95": 2.488868420910844,
+        "bootstrap_se": 1.1449107981751614,
+        "prob_gt_zero": 0.5715,
+        "prob_lt_zero": 0.4285,
+        "prob_le_minus_2pct": 0.0235,
+        "prob_ge_plus_2pct": 0.0635,
+        "prob_ge_plus_1pt": 0.2395,
+        "draw_min": -2.871672921688771,
+        "draw_max": 4.0523124141399185,
+        "point_estimate": 0.15158886197115934,
+        "point_in_interval": true,
+        "group": "MonFri",
+        "dows": [
+          1,
+          5
+        ],
+        "n_dates_year0": 105,
+        "n_dates_year1": 104
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    },
+    "weekday": {
+      "group": "weekday",
+      "dows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dows_by_name": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "n_dates_2010": 261,
+      "n_dates_2014": 261,
+      "mean_births_per_date_2010": 12496.697318007662,
+      "mean_births_per_date_2014": 12226.114942528735,
+      "total_births_2010": 3261638.0,
+      "total_births_2014": 3191016.0,
+      "pct_change_2010_to_2014": -2.1652310894096765,
+      "day_level_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -2.156812143854494,
+        "ci_low_95": -3.342447162156203,
+        "ci_high_95": -0.9490048927368248,
+        "bootstrap_se": 0.6129676212399644,
+        "prob_gt_zero": 0.0005,
+        "prob_lt_zero": 0.9995,
+        "prob_le_minus_2pct": 0.5965,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -4.06082288172947,
+        "draw_max": 0.04079804070124033,
+        "point_estimate": -2.1652310894096765,
+        "point_in_interval": true,
+        "group": "weekday",
+        "dows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_dates_year0": 261,
+        "n_dates_year1": 261
+      },
+      "seven_day_block_bootstrap": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": -2.1418815439985917,
+        "ci_low_95": -3.360437252677464,
+        "ci_high_95": -0.9355528120996779,
+        "bootstrap_se": 0.6042650131867667,
+        "prob_gt_zero": 0.0,
+        "prob_lt_zero": 1.0,
+        "prob_le_minus_2pct": 0.597,
+        "prob_ge_plus_2pct": 0.0,
+        "prob_ge_plus_1pt": 0.0,
+        "draw_min": -4.239219857465542,
+        "draw_max": -0.07108911437473842,
+        "point_estimate": -2.1652310894096765,
+        "point_in_interval": true,
+        "group": "weekday",
+        "dows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_dates_year0": 261,
+        "n_dates_year1": 261
+      },
+      "point_in_day_level_interval": true,
+      "point_in_block_level_interval": true
+    }
+  },
+  "gap_fall_bootstrap": {
+    "point_gap_fall_points": 3.3328902830202267,
+    "day_level_primary": {
+      "n_draws": 2000,
+      "finite": true,
+      "nan_count": 0,
+      "median": 3.353203393347826,
+      "ci_low_95": 2.289642165831711,
+      "ci_high_95": 4.362634571984554,
+      "bootstrap_se": 0.5467860141150787,
+      "prob_gt_zero": 1.0,
+      "prob_lt_zero": 0.0,
+      "prob_le_minus_2pct": 0.0,
+      "prob_ge_plus_2pct": 0.994,
+      "prob_ge_plus_1pt": 1.0,
+      "draw_min": 1.6686697337075316,
+      "draw_max": 5.328692562672423,
+      "point_estimate": 3.3328902830202267,
+      "point_in_interval": true,
+      "gap_key": "gap_change_points",
+      "unit": "percentage points (G_pct difference)"
+    },
+    "seven_day_block_confirmation": {
+      "n_draws": 2000,
+      "finite": true,
+      "nan_count": 0,
+      "median": 3.3382485290538675,
+      "ci_low_95": 2.2744524857738466,
+      "ci_high_95": 4.367500605503367,
+      "bootstrap_se": 0.5358105515673562,
+      "prob_gt_zero": 1.0,
+      "prob_lt_zero": 0.0,
+      "prob_le_minus_2pct": 0.0,
+      "prob_ge_plus_2pct": 0.9935,
+      "prob_ge_plus_1pt": 1.0,
+      "draw_min": 1.3787640641733887,
+      "draw_max": 5.266215458622966,
+      "point_estimate": 3.3328902830202267,
+      "point_in_interval": true,
+      "gap_key": "gap_change_points",
+      "unit": "percentage points (G_pct difference)"
+    }
+  },
+  "baselines": {
+    "named_baselines_from_plan": [
+      "pooled weekday per-date mean change 2010->2014",
+      "total births change 2010->2014",
+      "descriptive 1994->2010 weekday percent-change contrast",
+      "pooled weekday-vs-weekend gap G = 100*(W-E)/W 2010 vs 2014 (field's usual weekday-vs-weekend comparison)",
+      "uniform-weekday-decline null alternative (all five weekday changes negative and not separated from Monday/Friday, or no weekend rise)"
+    ],
+    "pooled_weekday_vs_weekend_gap_G_pct": {
+      "1994": 26.63198279102083,
+      "2010": 38.881005317903735,
+      "2014": 35.54811503488351,
+      "gap_fall_2010_2014_points": 3.3328902830202267,
+      "gap_rise_1994_2010_points": 12.249022526882904
+    },
+    "weekday_weekend_relative_rate_W_over_E": {
+      "1994": 1.3629917204272146,
+      "2010": 1.6361525663198324,
+      "2014": 1.551545002200065,
+      "note_identifier": "weekday/weekend relative rate; e.g. field studies report weekday/weekend relative rates such as Clark et al. 1.36"
+    },
+    "pooled_weekday_per_date_mean_2010": 12496.697318007662,
+    "pooled_weekday_per_date_mean_2014": 12226.114942528735,
+    "pooled_weekday_per_date_change_pct": -2.1652310894096765,
+    "pooled_weekend_per_date_mean_2010": 7637.8557692307695,
+    "pooled_weekend_per_date_mean_2014": 7879.961538461538,
+    "pooled_weekend_per_date_change_pct": 3.1698133160107025,
+    "total_births_2010": 4055975,
+    "total_births_2014": 4010532,
+    "total_birth_change_pct": -1.1203964521477574,
+    "total_change_volume_decomposition": {
+      "total_2010": 4055975,
+      "total_2014": 4010532,
+      "total_change_pct": -1.1203964521477574,
+      "weekday_births_2010": 3261638,
+      "weekday_births_2014": 3191016,
+      "weekend_births_2010": 794337,
+      "weekend_births_2014": 819516,
+      "weekday_volume_change_pct": -2.165231089409677,
+      "weekend_volume_change_pct": 3.169813316010711,
+      "weekday_contribution_to_total_change_pts": -1.7411843021714877,
+      "weekend_contribution_to_total_change_pts": 0.6207878500237304,
+      "weekday_share_2010_pct": 80.41563372555304,
+      "weekend_share_2010_pct": 19.584366274446957,
+      "weekday_share_2014_pct": 79.56590297746035,
+      "weekend_share_2014_pct": 20.434097022539653
+    },
+    "weekday_specific_dispersion_points_range_of_weekday_point_changes": 8.04335524452213,
+    "null_alternative_filled_after_verdict": {
+      "uniform_other": false,
+      "uniform_other_details": {
+        "all_five_weekday_point_changes_negative": false,
+        "tue_wed_thu_magnitudes_not_separated_from_mon_fri_within_0_5": false,
+        "no_weekend_mean_rise_p_weekend_le_0": false
+      },
+      "no_material": false,
+      "no_material_details": {
+        "gap_fall_below_1_point": false,
+        "weekday_only_share_ge_0_90_and_abs_weekend_pct_le_1": false
+      },
+      "null_alternative_consistent_with_uniform_weekday_decline": false,
+      "weekday_specific_pattern_separated_from_uniform_null": true
+    },
+    "gap_fall_bootstrap": {
+      "point_gap_fall_points": 3.3328902830202267,
+      "day_level_primary": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.353203393347826,
+        "ci_low_95": 2.289642165831711,
+        "ci_high_95": 4.362634571984554,
+        "bootstrap_se": 0.5467860141150787,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.994,
+        "prob_ge_plus_1pt": 1.0,
+        "draw_min": 1.6686697337075316,
+        "draw_max": 5.328692562672423,
+        "point_estimate": 3.3328902830202267,
+        "point_in_interval": true,
+        "gap_key": "gap_change_points",
+        "unit": "percentage points (G_pct difference)"
+      },
+      "seven_day_block_confirmation": {
+        "n_draws": 2000,
+        "finite": true,
+        "nan_count": 0,
+        "median": 3.3382485290538675,
+        "ci_low_95": 2.2744524857738466,
+        "ci_high_95": 4.367500605503367,
+        "bootstrap_se": 0.5358105515673562,
+        "prob_gt_zero": 1.0,
+        "prob_lt_zero": 0.0,
+        "prob_le_minus_2pct": 0.0,
+        "prob_ge_plus_2pct": 0.9935,
+        "prob_ge_plus_1pt": 1.0,
+        "draw_min": 1.3787640641733887,
+        "draw_max": 5.266215458622966,
+        "point_estimate": 3.3328902830202267,
+        "point_in_interval": true,
+        "gap_key": "gap_change_points",
+        "unit": "percentage points (G_pct difference)"
+      },
+      "gap_fall_ge_1_point": true,
+      "gap_fall_ci_excludes_zero_day_level": true,
+      "gap_fall_ci_excludes_zero_block_level": true
+    }
+  },
+  "contrast_1994_2010": {
+    "descriptive_point_table": {
+      "1": {
+        "dow": 1,
+        "weekday": "Monday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 52,
+        "mean_1994": 10936.0,
+        "mean_2010": 11820.788461538461,
+        "pct_change_1994_to_2010": 8.090604074053228
+      },
+      "2": {
+        "dow": 2,
+        "weekday": "Tuesday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 52,
+        "mean_1994": 12131.134615384615,
+        "mean_2010": 13033.807692307691,
+        "pct_change_1994_to_2010": 7.440961670463313
+      },
+      "3": {
+        "dow": 3,
+        "weekday": "Wednesday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 52,
+        "mean_1994": 11907.865384615385,
+        "mean_2010": 12840.26923076923,
+        "pct_change_1994_to_2010": 7.830151047546139
+      },
+      "4": {
+        "dow": 4,
+        "weekday": "Thursday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 52,
+        "mean_1994": 11845.038461538461,
+        "mean_2010": 12669.711538461539,
+        "pct_change_1994_to_2010": 6.962181504102669
+      },
+      "5": {
+        "dow": 5,
+        "weekday": "Friday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 53,
+        "mean_1994": 11820.01923076923,
+        "mean_2010": 12126.037735849057,
+        "pct_change_1994_to_2010": 2.5889848324714704
+      },
+      "6": {
+        "dow": 6,
+        "weekday": "Saturday",
+        "n_dates_1994": 53,
+        "n_dates_2010": 52,
+        "mean_1994": 8957.207547169812,
+        "mean_2010": 8091.615384615385,
+        "pct_change_1994_to_2010": -9.663638561416679
+      },
+      "7": {
+        "dow": 7,
+        "weekday": "Sunday",
+        "n_dates_1994": 52,
+        "n_dates_2010": 52,
+        "mean_1994": 8245.23076923077,
+        "mean_2010": 7184.096153846154,
+        "pct_change_1994_to_2010": -12.86967757584804
+      },
+      "gap": {
+        "G_1994_pct": 26.63198279102083,
+        "G_2010_pct": 38.881005317903735,
+        "gap_rise_1994_to_2010_points": 12.249022526882904
+      },
+      "groups": {
+        "TTh": {
+          "dows": [
+            2,
+            3,
+            4
+          ],
+          "n_dates_1994": 156,
+          "n_dates_2010": 156,
+          "mean_1994": 11961.346153846154,
+          "mean_2010": 12847.929487179486,
+          "pct_change_1994_to_2010": 7.412069861787693
+        },
+        "WTh": {
+          "dows": [
+            3,
+            4
+          ],
+          "n_dates_1994": 104,
+          "n_dates_2010": 104,
+          "mean_1994": 11876.451923076924,
+          "mean_2010": 12754.990384615385,
+          "pct_change_1994_to_2010": 7.397314174542217
+        },
+        "weekend": {
+          "dows": [
+            6,
+            7
+          ],
+          "n_dates_1994": 105,
+          "n_dates_2010": 104,
+          "mean_1994": 8604.609523809524,
+          "mean_2010": 7637.8557692307695,
+          "pct_change_1994_to_2010": -11.235300706019059
+        },
+        "MonFri": {
+          "dows": [
+            1,
+            5
+          ],
+          "n_dates_1994": 104,
+          "n_dates_2010": 105,
+          "mean_1994": 11378.009615384615,
+          "mean_2010": 11974.866666666667,
+          "pct_change_1994_to_2010": 5.245707038909685
+        },
+        "weekday": {
+          "dows": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_dates_1994": 260,
+          "n_dates_2010": 261,
+          "mean_1994": 11728.011538461538,
+          "mean_2010": 12496.697318007662,
+          "pct_change_1994_to_2010": 6.554272026636825
+        }
+      },
+      "role": "descriptive_only_not_verdict_driving"
+    },
+    "day_level_bootstrap_descriptive": {
+      "method": "day_level",
+      "years": [
+        1994,
+        2010
+      ],
+      "seed": 12345,
+      "B": 2000,
+      "role": "descriptive_only_not_verdict_driving",
+      "never_used_for_verdict": true,
+      "weekday": {
+        "1": {
+          "dow": 1,
+          "weekday": "Monday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": 8.090604074053228,
+          "median_draw_pct": 8.161092317958637,
+          "ci_low_95": 4.817391664554968,
+          "ci_high_95": 11.502615784733038,
+          "bootstrap_se": 1.7382428419056664,
+          "point_in_interval": true
+        },
+        "2": {
+          "dow": 2,
+          "weekday": "Tuesday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": 7.440961670463313,
+          "median_draw_pct": 7.4263248696437625,
+          "ci_low_95": 6.226555085989843,
+          "ci_high_95": 8.72639910679768,
+          "bootstrap_se": 0.6305877401447457,
+          "point_in_interval": true
+        },
+        "3": {
+          "dow": 3,
+          "weekday": "Wednesday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": 7.830151047546139,
+          "median_draw_pct": 7.854330526509778,
+          "ci_low_95": 6.39106859765444,
+          "ci_high_95": 9.265889588317059,
+          "bootstrap_se": 0.7340080182428671,
+          "point_in_interval": true
+        },
+        "4": {
+          "dow": 4,
+          "weekday": "Thursday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": 6.962181504102669,
+          "median_draw_pct": 6.9675920907374636,
+          "ci_low_95": 4.0926379354782885,
+          "ci_high_95": 9.624265070387809,
+          "bootstrap_se": 1.3920611829181126,
+          "point_in_interval": true
+        },
+        "5": {
+          "dow": 5,
+          "weekday": "Friday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 53,
+          "point_pct_change_1994_to_2010": 2.5889848324714704,
+          "median_draw_pct": 2.705921064447958,
+          "ci_low_95": -0.5120489975983123,
+          "ci_high_95": 5.55294809723389,
+          "bootstrap_se": 1.5584858204874261,
+          "point_in_interval": true
+        },
+        "6": {
+          "dow": 6,
+          "weekday": "Saturday",
+          "n_dates_1994": 53,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": -9.663638561416679,
+          "median_draw_pct": -9.637739292814084,
+          "ci_low_95": -11.321556353864713,
+          "ci_high_95": -7.944045472111052,
+          "bootstrap_se": 0.8458403812225854,
+          "point_in_interval": true
+        },
+        "7": {
+          "dow": 7,
+          "weekday": "Sunday",
+          "n_dates_1994": 52,
+          "n_dates_2010": 52,
+          "point_pct_change_1994_to_2010": -12.86967757584804,
+          "median_draw_pct": -12.865439560632625,
+          "ci_low_95": -14.24989101441085,
+          "ci_high_95": -11.470791402671566,
+          "bootstrap_se": 0.7023433742914724,
+          "point_in_interval": true
+        }
+      },
+      "group": {
+        "TTh": {
+          "point_pct_change_1994_to_2010": 7.412069861787693,
+          "median_draw_pct": 7.405621430944405,
+          "ci_low_95": 6.327604680075874,
+          "ci_high_95": 8.466054185649359,
+          "bootstrap_se": 0.5487835151615359,
+          "point_in_interval": true
+        },
+        "WTh": {
+          "point_pct_change_1994_to_2010": 7.397314174542217,
+          "median_draw_pct": 7.394962005289573,
+          "ci_low_95": 5.855651715452032,
+          "ci_high_95": 8.889543285633911,
+          "bootstrap_se": 0.7707783947261139,
+          "point_in_interval": true
+        },
+        "weekend": {
+          "point_pct_change_1994_to_2010": -11.235300706019059,
+          "median_draw_pct": -11.238731549512591,
+          "ci_low_95": -12.313322284117879,
+          "ci_high_95": -10.113860225908331,
+          "bootstrap_se": 0.5522476770717466,
+          "point_in_interval": true
+        },
+        "MonFri": {
+          "point_pct_change_1994_to_2010": 5.245707038909685,
+          "median_draw_pct": 5.299192032090175,
+          "ci_low_95": 2.931838672329334,
+          "ci_high_95": 7.557966680843775,
+          "bootstrap_se": 1.18571701810891,
+          "point_in_interval": true
+        },
+        "weekday": {
+          "point_pct_change_1994_to_2010": 6.554272026636825,
+          "median_draw_pct": 6.5625983729025155,
+          "ci_low_95": 5.438942671993178,
+          "ci_high_95": 7.616224218951326,
+          "bootstrap_se": 0.5696963058132858,
+          "point_in_interval": true
+        }
+      },
+      "gap_rise_points_1994_to_2010": {
+        "point": 12.249022526882904,
+        "median": 12.245516077330931,
+        "ci_low_95": 11.239142673107215,
+        "ci_high_95": 13.287010871856468,
+        "bootstrap_se": 0.5405920167851429
+      },
+      "gap_change_points_direction": -12.249022526882904,
+      "all_point_inside_interval": true,
+      "all_finite": true
+    },
+    "role": "descriptive only; never verdict-driving"
+  },
+  "gap_decomposition": {
+    "G_2010_pct": 38.881005317903735,
+    "G_2014_pct": 35.54811503488351,
+    "gap_fall_points": 3.3328902830202267,
+    "Gcf_weekend_held_at_2010_pct": 37.52834972406183,
+    "weekday_only_contribution_points": 1.3526555938419023,
+    "weekend_only_contribution_points": 1.9802346891783245,
+    "weekday_only_share": 0.40585062182609305,
+    "weekend_only_share": 0.594149378173907,
+    "weekday_only_contribution_pct_of_gap_fall": 40.585062182609306,
+    "weekend_only_contribution_pct_of_gap_fall": 59.4149378173907,
+    "counterfactual_definition": "Gcf = 100*(W_2014 - E_2010)/W_2014: weekday mean moves 2010->2014, weekend mean held at its 2010 value",
+    "alternate_fixed_weekday_counterfactual_G_pct": 36.94364728585877,
+    "alternate_fixed_weekday_weekend_only_contribution_points": 1.937358032044962,
+    "weekday_births_2010": 3261638,
+    "weekday_births_2014": 3191016,
+    "weekend_births_2010": 794337,
+    "weekend_births_2014": 819516,
+    "weekday_births_change_pct": -2.165231089409677,
+    "weekend_births_change_pct": 3.169813316010711
+  },
+  "noise_scale_2010": {
+    "year": 2010,
+    "weekday_daily_sd_ddof1": 969.9644781127149,
+    "weekend_daily_sd_ddof1": 588.8837295737454,
+    "weekday_se_ddof1": 60.039293927622744,
+    "weekend_se_ddof1": 57.744800544881244,
+    "se_of_weekday_weekend_difference_ddof1": 83.30173350714614,
+    "weekday_daily_sd_ddof0": 968.104525340701,
+    "weekend_daily_sd_ddof0": 586.0457191778778,
+    "weekday_se_ddof0": 59.92416574129192,
+    "weekend_se_ddof0": 57.46651072972147,
+    "se_of_weekday_weekend_difference_ddof0": 83.02593266708311,
+    "gap_fall_points": 3.3328902830202267,
+    "weekday_n_dates_2010": 261,
+    "weekend_n_dates_2010": 104,
+    "weekday_daily_se_as_pct_of_2010_weekday_mean_ddof1": 0.4804412910049962,
+    "weekend_daily_se_as_pct_of_2010_weekend_mean_ddof1": 0.7560341840638984,
+    "gap_fall_births_per_weekday_date_2010_W_basis": 416.50121061032667,
+    "gap_fall_births_per_weekday_date_2014_W_basis": 407.48299691042416,
+    "gap_fall_in_se_multiples_ddof0": 5.0165195045795,
+    "gap_fall_in_se_multiples_ddof1": 4.999910482950473,
+    "ddof_convention_identifier": "quoted SD/SE targets 968.1/59.9/586.0/57.5/83.0 match ddof=0 population SD; ddof=1 sample SD values 969.96/60.04/588.88/57.74/83.30 also reported",
+    "weekday_point_change_pct_2010_2014_by_dow": {
+      "1": 0.43827611395179794,
+      "2": -2.372675792834611,
+      "3": -4.688267832100912,
+      "4": -3.853678898038174,
+      "5": -0.10387092990409855,
+      "6": 3.355087412421218,
+      "7": 2.9611347715172047
+    },
+    "weekend_point_change_pct_2010_2014": 3.1698133160107025
+  },
+  "holiday_excluded_descriptive": {
+    "role": "descriptive_only_not_verdict_driving",
+    "primary_verdict_rule_remains_on_all_calendar_dates": true,
+    "rule_text": "New Year's Day Jan 1; Martin Luther King Jr. Day 3rd Monday of January; Washington's Birthday 3rd Monday of February; Memorial Day last Monday of May; Independence Day Jul 4 plus Monday substitute if Jul 4 is Sunday; Labor Day 1st Monday of September; Columbus Day 2nd Monday of October; Veterans Day Nov 11 plus Monday substitute if Nov 11 is Sunday; Thanksgiving 4th Thursday of November; Christmas Day Dec 25. Only Sunday-to-Monday observed substitutes are included.",
+    "observed_rule_note": "Hard-coded dates include the actual holiday date plus a Monday substitute only when the holiday falls on Sunday (Independence Day 2010-07-04 Sunday -> 2010-07-05 Monday). Saturday holidays stay on the actual date (Christmas Day 2010-12-25 Saturday; no Friday substitute).",
+    "hard_coded_hardcode_rule_consistency": {
+      "2010": true,
+      "2014": true
+    },
+    "per_year": {
+      "2010": {
+        "holiday_entries": [
+          {
+            "label": "New Year's Day (actual)",
+            "date": "2010-01-01",
+            "date_tuple": [
+              2010,
+              1,
+              1
+            ],
+            "day_of_week": 5,
+            "weekday_name": "Friday"
+          },
+          {
+            "label": "Martin Luther King Jr. Day (actual, 3rd Mon Jan)",
+            "date": "2010-01-18",
+            "date_tuple": [
+              2010,
+              1,
+              18
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Washington's Birthday (actual, 3rd Mon Feb)",
+            "date": "2010-02-15",
+            "date_tuple": [
+              2010,
+              2,
+              15
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Memorial Day (actual, last Mon May)",
+            "date": "2010-05-31",
+            "date_tuple": [
+              2010,
+              5,
+              31
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Independence Day (actual, Jul 4 Sunday)",
+            "date": "2010-07-04",
+            "date_tuple": [
+              2010,
+              7,
+              4
+            ],
+            "day_of_week": 7,
+            "weekday_name": "Sunday"
+          },
+          {
+            "label": "Independence Day observed Monday (Jul 4 Sunday -> Jul 5)",
+            "date": "2010-07-05",
+            "date_tuple": [
+              2010,
+              7,
+              5
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Labor Day (actual, 1st Mon Sep)",
+            "date": "2010-09-06",
+            "date_tuple": [
+              2010,
+              9,
+              6
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Columbus Day (actual, 2nd Mon Oct)",
+            "date": "2010-10-11",
+            "date_tuple": [
+              2010,
+              10,
+              11
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Veterans Day (actual, Nov 11 Thursday)",
+            "date": "2010-11-11",
+            "date_tuple": [
+              2010,
+              11,
+              11
+            ],
+            "day_of_week": 4,
+            "weekday_name": "Thursday"
+          },
+          {
+            "label": "Thanksgiving (actual, 4th Thu Nov)",
+            "date": "2010-11-25",
+            "date_tuple": [
+              2010,
+              11,
+              25
+            ],
+            "day_of_week": 4,
+            "weekday_name": "Thursday"
+          },
+          {
+            "label": "Christmas Day (actual, Dec 25 Saturday)",
+            "date": "2010-12-25",
+            "date_tuple": [
+              2010,
+              12,
+              25
+            ],
+            "day_of_week": 6,
+            "weekday_name": "Saturday"
+          }
+        ],
+        "holiday_total": 11,
+        "holiday_counts_by_dow": {
+          "1": 6,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 1,
+          "6": 1,
+          "7": 1
+        },
+        "holiday_n_weekdays": 9,
+        "holiday_n_weekends": 2,
+        "rows_after_exclusion": 354,
+        "date_counts_after_exclusion_by_dow": {
+          "1": 46,
+          "2": 52,
+          "3": 52,
+          "4": 50,
+          "5": 52,
+          "6": 51,
+          "7": 51
+        }
+      },
+      "2014": {
+        "holiday_entries": [
+          {
+            "label": "New Year's Day (actual)",
+            "date": "2014-01-01",
+            "date_tuple": [
+              2014,
+              1,
+              1
+            ],
+            "day_of_week": 3,
+            "weekday_name": "Wednesday"
+          },
+          {
+            "label": "Martin Luther King Jr. Day (actual, 3rd Mon Jan)",
+            "date": "2014-01-20",
+            "date_tuple": [
+              2014,
+              1,
+              20
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Washington's Birthday (actual, 3rd Mon Feb)",
+            "date": "2014-02-17",
+            "date_tuple": [
+              2014,
+              2,
+              17
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Memorial Day (actual, last Mon May)",
+            "date": "2014-05-26",
+            "date_tuple": [
+              2014,
+              5,
+              26
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Independence Day (actual, Jul 4 Friday)",
+            "date": "2014-07-04",
+            "date_tuple": [
+              2014,
+              7,
+              4
+            ],
+            "day_of_week": 5,
+            "weekday_name": "Friday"
+          },
+          {
+            "label": "Labor Day (actual, 1st Mon Sep)",
+            "date": "2014-09-01",
+            "date_tuple": [
+              2014,
+              9,
+              1
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Columbus Day (actual, 2nd Mon Oct)",
+            "date": "2014-10-13",
+            "date_tuple": [
+              2014,
+              10,
+              13
+            ],
+            "day_of_week": 1,
+            "weekday_name": "Monday"
+          },
+          {
+            "label": "Veterans Day (actual, Nov 11 Tuesday)",
+            "date": "2014-11-11",
+            "date_tuple": [
+              2014,
+              11,
+              11
+            ],
+            "day_of_week": 2,
+            "weekday_name": "Tuesday"
+          },
+          {
+            "label": "Thanksgiving (actual, 4th Thu Nov)",
+            "date": "2014-11-27",
+            "date_tuple": [
+              2014,
+              11,
+              27
+            ],
+            "day_of_week": 4,
+            "weekday_name": "Thursday"
+          },
+          {
+            "label": "Christmas Day (actual, Dec 25 Thursday)",
+            "date": "2014-12-25",
+            "date_tuple": [
+              2014,
+              12,
+              25
+            ],
+            "day_of_week": 4,
+            "weekday_name": "Thursday"
+          }
+        ],
+        "holiday_total": 10,
+        "holiday_counts_by_dow": {
+          "1": 5,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 1,
+          "6": 0,
+          "7": 0
+        },
+        "holiday_n_weekdays": 10,
+        "holiday_n_weekends": 0,
+        "rows_after_exclusion": 355,
+        "date_counts_after_exclusion_by_dow": {
+          "1": 47,
+          "2": 51,
+          "3": 52,
+          "4": 50,
+          "5": 51,
+          "6": 52,
+          "7": 52
+        }
+      }
+    },
+    "weekday_changes_2010_2014": {
+      "1": {
+        "dow": 1,
+        "weekday": "Monday",
+        "n_dates_2010_excl": 46,
+        "n_dates_2014_excl": 47,
+        "mean_2010_excl": 12097.304347826086,
+        "mean_2014_excl": 12090.765957446809,
+        "pct_change_excl": -0.054048325075430156
+      },
+      "2": {
+        "dow": 2,
+        "weekday": "Tuesday",
+        "n_dates_2010_excl": 52,
+        "n_dates_2014_excl": 51,
+        "mean_2010_excl": 13033.807692307691,
+        "mean_2014_excl": 12723.196078431372,
+        "pct_change_excl": -2.383122577906656
+      },
+      "3": {
+        "dow": 3,
+        "weekday": "Wednesday",
+        "n_dates_2010_excl": 52,
+        "n_dates_2014_excl": 52,
+        "mean_2010_excl": 12840.26923076923,
+        "mean_2014_excl": 12319.442307692309,
+        "pct_change_excl": -4.056199396729631
+      },
+      "4": {
+        "dow": 4,
+        "weekday": "Thursday",
+        "n_dates_2010_excl": 50,
+        "n_dates_2014_excl": 50,
+        "mean_2010_excl": 12777.8,
+        "mean_2014_excl": 12386.72,
+        "pct_change_excl": -3.060620764137801
+      },
+      "5": {
+        "dow": 5,
+        "weekday": "Friday",
+        "n_dates_2010_excl": 52,
+        "n_dates_2014_excl": 51,
+        "mean_2010_excl": 12207.865384615385,
+        "mean_2014_excl": 12169.039215686274,
+        "pct_change_excl": -0.3180422433068426
+      },
+      "6": {
+        "dow": 6,
+        "weekday": "Saturday",
+        "n_dates_2010_excl": 51,
+        "n_dates_2014_excl": 52,
+        "mean_2010_excl": 8129.509803921569,
+        "mean_2014_excl": 8363.096153846154,
+        "pct_change_excl": 2.873314081150455
+      },
+      "7": {
+        "dow": 7,
+        "weekday": "Sunday",
+        "n_dates_2010_excl": 51,
+        "n_dates_2014_excl": 52,
+        "mean_2010_excl": 7182.235294117647,
+        "mean_2014_excl": 7396.826923076923,
+        "pct_change_excl": 2.9878111781582763
+      }
+    },
+    "group_changes_2010_2014": {
+      "TTh": {
+        "dows": [
+          2,
+          3,
+          4
+        ],
+        "n_dates_2010_excl": 154,
+        "n_dates_2014_excl": 153,
+        "mean_2010_excl": 12885.337662337663,
+        "mean_2014_excl": 12476.013071895424,
+        "pct_change_excl": -3.1766694918569836
+      },
+      "WTh": {
+        "dows": [
+          3,
+          4
+        ],
+        "n_dates_2010_excl": 102,
+        "n_dates_2014_excl": 102,
+        "mean_2010_excl": 12809.64705882353,
+        "mean_2014_excl": 12352.421568627451,
+        "pct_change_excl": -3.569383981435562
+      },
+      "weekend": {
+        "dows": [
+          6,
+          7
+        ],
+        "n_dates_2010_excl": 102,
+        "n_dates_2014_excl": 104,
+        "mean_2010_excl": 7655.8725490196075,
+        "mean_2014_excl": 7879.961538461538,
+        "pct_change_excl": 2.927020898102946
+      },
+      "MonFri": {
+        "dows": [
+          1,
+          5
+        ],
+        "n_dates_2010_excl": 98,
+        "n_dates_2014_excl": 98,
+        "mean_2010_excl": 12155.969387755102,
+        "mean_2014_excl": 12131.5,
+        "pct_change_excl": -0.2012952400139318
+      },
+      "weekday": {
+        "dows": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_dates_2010_excl": 252,
+        "n_dates_2014_excl": 251,
+        "mean_2010_excl": 12601.694444444445,
+        "mean_2014_excl": 12341.501992031872,
+        "pct_change_excl": -2.064741797697541
+      }
+    },
+    "gap_excluded": {
+      "W_2010_excl": 12601.694444444445,
+      "E_2010_excl": 7655.8725490196075,
+      "G_2010_excl": 39.247276762889946,
+      "W_2014_excl": 12341.501992031872,
+      "E_2014_excl": 7879.961538461538,
+      "G_2014_excl": 36.150708855784885,
+      "gap_fall_excl_points": 3.0965679071050616,
+      "shared_protocol_quote_gap_fall_3_02_note": "Not asserted: the shared-protocol quote of 3.02 pts belongs to another holiday convention; this descriptive table uses actual dates plus Sunday->Monday substitutes and yields the recorded value."
+    },
+    "descriptive_rule_consistency": {
+      "Tue_Wed_Thu_each_le_minus2": true,
+      "Sat_Sun_each_ge_plus2": true,
+      "Mon_Fri_abs_le_0_5": true,
+      "shape_expected_excluded_descriptive": true
+    }
+  },
+  "reference_checks": [
+    {
+      "check_id": "total_2010",
+      "category": "integer_total",
+      "quantity": "total births 2010",
+      "expected": 4055975,
+      "actual": 4055975,
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "integer totals hard"
+    },
+    {
+      "check_id": "total_2014",
+      "category": "integer_total",
+      "quantity": "total births 2014",
+      "expected": 4010532,
+      "actual": 4010532,
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "integer totals hard"
+    },
+    {
+      "check_id": "pooled_weekday_pct_change",
+      "category": "rounded_percent_change",
+      "quantity": "pooled weekday per-date mean change 2010->2014",
+      "expected": "-2.16 (or -2.17 within 0.02)",
+      "actual": -2.1652310894096765,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "plan accepts -2.17 within 0.02 of -2.16"
+    },
+    {
+      "check_id": "total_change_pct",
+      "category": "rounded_percent_change",
+      "quantity": "total births change 2010->2014",
+      "expected": -1.12,
+      "actual": -1.1203964521477574,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "G_1994",
+      "category": "rounded_gap_pct",
+      "quantity": "weekday-weekend gap G 1994",
+      "expected": 26.63,
+      "actual": 26.63198279102083,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "G_2010",
+      "category": "rounded_gap_pct",
+      "quantity": "weekday-weekend gap G 2010",
+      "expected": 38.88,
+      "actual": 38.881005317903735,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "G_2014",
+      "category": "rounded_gap_pct",
+      "quantity": "weekday-weekend gap G 2014",
+      "expected": 35.55,
+      "actual": 35.54811503488351,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "W_1994",
+      "category": "rounded_mean_births",
+      "quantity": "weekday per-date mean W 1994",
+      "expected": 11728.0,
+      "actual": 11728.011538461538,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "E_1994",
+      "category": "rounded_mean_births",
+      "quantity": "weekend per-date mean E 1994",
+      "expected": 8604.6,
+      "actual": 8604.609523809524,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "E_2010",
+      "category": "rounded_mean_births",
+      "quantity": "weekend per-date mean E 2010",
+      "expected": 7637.9,
+      "actual": 7637.8557692307695,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "E_2014",
+      "category": "rounded_mean_births",
+      "quantity": "weekend per-date mean E 2014",
+      "expected": 7880.0,
+      "actual": 7879.961538461538,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "E_weekend_pct_change_2010_2014",
+      "category": "rounded_percent_change",
+      "quantity": "weekend per-date mean change 2010->2014",
+      "expected": 3.17,
+      "actual": 3.1698133160107025,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "Tue_mean_2010",
+      "category": "rounded_mean_births",
+      "quantity": "Tuesday per-date mean births 2010",
+      "expected": 13033.8,
+      "actual": 13033.807692307691,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "Tue_mean_2014",
+      "category": "rounded_mean_births",
+      "quantity": "Tuesday per-date mean births 2014",
+      "expected": 12724.6,
+      "actual": 12724.557692307691,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births per date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "Tue_pct_change",
+      "category": "rounded_percent_change",
+      "quantity": "Tuesday per-date percent change 2010->2014",
+      "expected": -2.37,
+      "actual": -2.372675792834611,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow1_Monday",
+      "category": "rounded_percent_change",
+      "quantity": "Monday per-date percent change 2010->2014",
+      "expected": 0.44,
+      "actual": 0.43827611395179794,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow2_Tuesday",
+      "category": "rounded_percent_change",
+      "quantity": "Tuesday per-date percent change 2010->2014",
+      "expected": -2.37,
+      "actual": -2.372675792834611,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow3_Wednesday",
+      "category": "rounded_percent_change",
+      "quantity": "Wednesday per-date percent change 2010->2014",
+      "expected": -4.69,
+      "actual": -4.688267832100912,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow4_Thursday",
+      "category": "rounded_percent_change",
+      "quantity": "Thursday per-date percent change 2010->2014",
+      "expected": -3.85,
+      "actual": -3.853678898038174,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow5_Friday",
+      "category": "rounded_percent_change",
+      "quantity": "Friday per-date percent change 2010->2014",
+      "expected": -0.1,
+      "actual": -0.10387092990409855,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow6_Saturday",
+      "category": "rounded_percent_change",
+      "quantity": "Saturday per-date percent change 2010->2014",
+      "expected": 3.36,
+      "actual": 3.355087412421218,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_pct_dow7_Sunday",
+      "category": "rounded_percent_change",
+      "quantity": "Sunday per-date percent change 2010->2014",
+      "expected": 2.96,
+      "actual": 2.9611347715172047,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_sd_2010",
+      "category": "sd_se_ddof0_population_convention",
+      "quantity": "weekday_sd_2010 (ddof=0)",
+      "expected": 968.1,
+      "actual": 968.104525340701,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately"
+    },
+    {
+      "check_id": "weekday_se_2010",
+      "category": "sd_se_ddof0_population_convention",
+      "quantity": "weekday_se_2010 (ddof=0)",
+      "expected": 59.9,
+      "actual": 59.92416574129192,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately"
+    },
+    {
+      "check_id": "weekend_sd_2010",
+      "category": "sd_se_ddof0_population_convention",
+      "quantity": "weekend_sd_2010 (ddof=0)",
+      "expected": 586.0,
+      "actual": 586.0457191778778,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately"
+    },
+    {
+      "check_id": "weekend_se_2010",
+      "category": "sd_se_ddof0_population_convention",
+      "quantity": "weekend_se_2010 (ddof=0)",
+      "expected": 57.5,
+      "actual": 57.46651072972147,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately"
+    },
+    {
+      "check_id": "se_diff_2010",
+      "category": "sd_se_ddof0_population_convention",
+      "quantity": "se_diff_2010 (ddof=0)",
+      "expected": 83.0,
+      "actual": 83.02593266708311,
+      "tolerance": {
+        "abs": 0.05,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "quoted SD/SE targets match ddof=0 population SD; ddof=1 sample SD also reported separately"
+    },
+    {
+      "check_id": "contrast_1994_2010_Tuesday_gain",
+      "category": "range_percent_change",
+      "quantity": "Tuesday 1994->2010 percent change",
+      "expected": "[6.96, 7.83] +/- 0.02",
+      "actual": 7.440961670463313,
+      "tolerance": {
+        "range": [
+          6.96,
+          7.83
+        ],
+        "abs_margin": 0.02
+      },
+      "hard": true,
+      "pass": true,
+      "note": "Tuesday-Thursday gains expected between 6.96 and 7.83"
+    },
+    {
+      "check_id": "contrast_1994_2010_Wednesday_gain",
+      "category": "range_percent_change",
+      "quantity": "Wednesday 1994->2010 percent change",
+      "expected": "[6.96, 7.83] +/- 0.02",
+      "actual": 7.830151047546139,
+      "tolerance": {
+        "range": [
+          6.96,
+          7.83
+        ],
+        "abs_margin": 0.02
+      },
+      "hard": true,
+      "pass": true,
+      "note": "Tuesday-Thursday gains expected between 6.96 and 7.83"
+    },
+    {
+      "check_id": "contrast_1994_2010_Thursday_gain",
+      "category": "range_percent_change",
+      "quantity": "Thursday 1994->2010 percent change",
+      "expected": "[6.96, 7.83] +/- 0.02",
+      "actual": 6.962181504102669,
+      "tolerance": {
+        "range": [
+          6.96,
+          7.83
+        ],
+        "abs_margin": 0.02
+      },
+      "hard": true,
+      "pass": true,
+      "note": "Tuesday-Thursday gains expected between 6.96 and 7.83"
+    },
+    {
+      "check_id": "contrast_1994_2010_Friday_gain",
+      "category": "rounded_percent_change",
+      "quantity": "Friday 1994->2010 percent change",
+      "expected": 2.59,
+      "actual": 2.5889848324714704,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "contrast_1994_2010_Saturday_gain",
+      "category": "rounded_percent_change",
+      "quantity": "Saturday 1994->2010 percent change",
+      "expected": -9.66,
+      "actual": -9.663638561416679,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "contrast_1994_2010_Sunday_gain",
+      "category": "rounded_percent_change",
+      "quantity": "Sunday 1994->2010 percent change",
+      "expected": -12.87,
+      "actual": -12.86967757584804,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "contrast_1994_2010_gap_rise",
+      "category": "rounded_gap_rise",
+      "quantity": "gap rise 1994->2010 (26.63->38.88)",
+      "expected": 12.25,
+      "actual": 12.249022526882904,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "gap_fall_2010_2014",
+      "category": "gap_decomposition",
+      "quantity": "gap fall G(2010)-G(2014)",
+      "expected": 3.33,
+      "actual": 3.3328902830202267,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "gap_counterfactual_Gcf",
+      "category": "gap_decomposition",
+      "quantity": "counterfactual gap with weekend held at 2010 value",
+      "expected": 37.52,
+      "actual": 37.52834972406183,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "percentage points"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekday_only_share",
+      "category": "gap_decomposition",
+      "quantity": "weekday-only share of gap fall",
+      "expected": 0.41,
+      "actual": 0.40585062182609305,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "share (0-1)"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "weekend_only_share",
+      "category": "gap_decomposition",
+      "quantity": "weekend-only share of gap fall",
+      "expected": 0.59,
+      "actual": 0.594149378173907,
+      "tolerance": {
+        "abs": 0.02,
+        "unit": "share (0-1)"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "gap_fall_births_equiv_417",
+      "category": "noise_effect_size",
+      "quantity": "gap fall in births per weekday date (2010 W basis, ~417)",
+      "expected": 417.0,
+      "actual": 416.50121061032667,
+      "tolerance": {
+        "abs": 2.0,
+        "unit": "births per weekday date"
+      },
+      "hard": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "check_id": "gap_fall_in_se_multiples_5",
+      "category": "noise_effect_size",
+      "quantity": "gap fall / SE of weekday-weekend difference (~5 SEs)",
+      "expected": 5.0,
+      "actual": 5.0165195045795,
+      "tolerance": {
+        "abs": 0.2,
+        "unit": "SE multiples"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "uses ddof=0 quoted SE of difference 83.0; ddof=1 gives 4.9999 as well"
+    },
+    {
+      "check_id": "overlap_calibration_gap_diff_2000",
+      "category": "overlap_calibration",
+      "quantity": "SSA minus CDC gap difference 2000",
+      "expected": "[0.16, 0.28] +/- 0.01",
+      "actual": 0.16098403053619137,
+      "tolerance": {
+        "range": [
+          0.16,
+          0.28
+        ],
+        "abs_margin": 0.01
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only; CDC 2000-2003 not in harmonized series"
+    },
+    {
+      "check_id": "overlap_calibration_gap_diff_2001",
+      "category": "overlap_calibration",
+      "quantity": "SSA minus CDC gap difference 2001",
+      "expected": "[0.16, 0.28] +/- 0.01",
+      "actual": 0.20841675016996675,
+      "tolerance": {
+        "range": [
+          0.16,
+          0.28
+        ],
+        "abs_margin": 0.01
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only; CDC 2000-2003 not in harmonized series"
+    },
+    {
+      "check_id": "overlap_calibration_gap_diff_2002",
+      "category": "overlap_calibration",
+      "quantity": "SSA minus CDC gap difference 2002",
+      "expected": "[0.16, 0.28] +/- 0.01",
+      "actual": 0.2799887771352232,
+      "tolerance": {
+        "range": [
+          0.16,
+          0.28
+        ],
+        "abs_margin": 0.01
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only; CDC 2000-2003 not in harmonized series"
+    },
+    {
+      "check_id": "overlap_calibration_gap_diff_2003",
+      "category": "overlap_calibration",
+      "quantity": "SSA minus CDC gap difference 2003",
+      "expected": "[0.16, 0.28] +/- 0.01",
+      "actual": 0.2739636906135132,
+      "tolerance": {
+        "range": [
+          0.16,
+          0.28
+        ],
+        "abs_margin": 0.01
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only; CDC 2000-2003 not in harmonized series"
+    },
+    {
+      "check_id": "overlap_calibration_rows",
+      "category": "overlap_calibration",
+      "quantity": "overlap rows each table 2000-2003 (1,461 dates)",
+      "expected": [
+        1461,
+        1461
+      ],
+      "actual": [
+        1461,
+        1461
+      ],
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only"
+    },
+    {
+      "check_id": "overlap_calibration_dates_equal",
+      "category": "overlap_calibration",
+      "quantity": "2000-2003 date sets equal between CDC and SSA",
+      "expected": true,
+      "actual": true,
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "calibration only"
+    },
+    {
+      "check_id": "weekday_date_counts_1994",
+      "category": "date_counts",
+      "quantity": "weekday date counts 1994",
+      "expected": {
+        "1": 52,
+        "2": 52,
+        "3": 52,
+        "4": 52,
+        "5": 52,
+        "6": 53,
+        "7": 52,
+        "n_weekdays": 260,
+        "n_weekends": 105
+      },
+      "actual": {
+        "1": 52,
+        "2": 52,
+        "3": 52,
+        "4": 52,
+        "5": 52,
+        "6": 53,
+        "7": 52,
+        "n_weekdays": 260,
+        "n_weekends": 105
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays"
+    },
+    {
+      "check_id": "weekday_date_counts_2010",
+      "category": "date_counts",
+      "quantity": "weekday date counts 2010",
+      "expected": {
+        "1": 52,
+        "2": 52,
+        "3": 52,
+        "4": 52,
+        "5": 53,
+        "6": 52,
+        "7": 52,
+        "n_weekdays": 261,
+        "n_weekends": 104
+      },
+      "actual": {
+        "1": 52,
+        "2": 52,
+        "3": 52,
+        "4": 52,
+        "5": 53,
+        "6": 52,
+        "7": 52,
+        "n_weekdays": 261,
+        "n_weekends": 104
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays"
+    },
+    {
+      "check_id": "weekday_date_counts_2014",
+      "category": "date_counts",
+      "quantity": "weekday date counts 2014",
+      "expected": {
+        "1": 52,
+        "2": 52,
+        "3": 53,
+        "4": 52,
+        "5": 52,
+        "6": 52,
+        "7": 52,
+        "n_weekdays": 261,
+        "n_weekends": 104
+      },
+      "actual": {
+        "1": 52,
+        "2": 52,
+        "3": 53,
+        "4": 52,
+        "5": 52,
+        "6": 52,
+        "7": 52,
+        "n_weekdays": 261,
+        "n_weekends": 104
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays"
+    },
+    {
+      "check_id": "group_date_counts_TTh",
+      "category": "group_date_counts",
+      "quantity": "date counts TTh",
+      "expected": {
+        "2010": 156,
+        "2014": 157
+      },
+      "actual": {
+        "2010": 156,
+        "2014": 157
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined group date counts"
+    },
+    {
+      "check_id": "group_date_counts_WTh",
+      "category": "group_date_counts",
+      "quantity": "date counts WTh",
+      "expected": {
+        "2010": 104,
+        "2014": 105
+      },
+      "actual": {
+        "2010": 104,
+        "2014": 105
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined group date counts"
+    },
+    {
+      "check_id": "group_date_counts_weekend",
+      "category": "group_date_counts",
+      "quantity": "date counts weekend",
+      "expected": {
+        "2010": 104,
+        "2014": 104
+      },
+      "actual": {
+        "2010": 104,
+        "2014": 104
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined group date counts"
+    },
+    {
+      "check_id": "group_date_counts_MonFri",
+      "category": "group_date_counts",
+      "quantity": "date counts MonFri",
+      "expected": {
+        "2010": 105,
+        "2014": 104
+      },
+      "actual": {
+        "2010": 105,
+        "2014": 104
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined group date counts"
+    },
+    {
+      "check_id": "group_date_counts_weekday",
+      "category": "group_date_counts",
+      "quantity": "date counts weekday",
+      "expected": {
+        "2010": 261,
+        "2014": 261
+      },
+      "actual": {
+        "2010": 261,
+        "2014": 261
+      },
+      "tolerance": {
+        "exact": 0
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined group date counts"
+    },
+    {
+      "check_id": "combined_group_mean_identity",
+      "category": "group_identity",
+      "quantity": "group mean == total births on group dates / group date count == weighted per-date mean (all 5 groups, 2010 & 2014)",
+      "expected": "max abs residual <= 1e-9",
+      "actual": 0.0,
+      "tolerance": {
+        "abs": 1e-09,
+        "unit": "births"
+      },
+      "hard": true,
+      "pass": true,
+      "note": "combined-group mean identity exact to floating residual"
+    }
+  ],
+  "reference_checks_summary": {
+    "n_checks": 55,
+    "hard_checks_count": 55,
+    "all_hard_passed": true,
+    "hard_failed_ids": [],
+    "soft_checks_count": 0,
+    "soft_failed_ids": [],
+    "tolerances": {
+      "births_abs": 0.05,
+      "pct_points_abs": 0.02,
+      "sd_se_abs": 0.05,
+      "contrast_range_margin": 0.02,
+      "integer_total": "exact"
+    },
+    "ddof_convention_note": "The quoted SD/SE targets 968.1, 59.9, 586.0, 57.5, 83.0 match population SD (ddof=0); the plan line names ddof=1 sample SD, whose values 969.96, 60.04, 588.88, 57.74, 83.30 are also reported in the yearly table/noise block; this convention difference does not change the verdict."
+  },
+  "toy_bootstrap_unit_tests": {
+    "toy_seed": 12345,
+    "toy_draws": 20,
+    "constant_values_by_dow": {
+      "1": 1000.0,
+      "2": 1100.0,
+      "3": 1200.0,
+      "4": 1300.0,
+      "5": 1400.0,
+      "6": 500.0,
+      "7": 400.0
+    },
+    "altered_2014_values_by_dow": {
+      "1": 1000.0,
+      "2": 1078.0,
+      "3": 1200.0,
+      "4": 1300.0,
+      "5": 1400.0,
+      "6": 525.0,
+      "7": 400.0
+    },
+    "expected_altered_pct_changes_by_dow": {
+      "2": -2.0,
+      "6": 5.0
+    },
+    "day_level": {
+      "constant_toy": {
+        "resampling_order": [
+          2010,
+          2014
+        ],
+        "draws": 20,
+        "dow_point_estimates_all_zero_expected": true,
+        "group_points_composition_weighted_expected": {
+          "TTh": 0.0,
+          "WTh": -0.03809523809522943,
+          "weekend": 0.0,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.06381620931715794
+        },
+        "percent_change_collapse": {
+          "keys_checked": 12,
+          "shapes_(20,)": true,
+          "max_abs_deviation_from_point": 0.0,
+          "collapse_within_1e-9": true
+        },
+        "mboot_no_leak": {
+          "shapes_(20,)": true,
+          "mboot_mean_abs_dev_max": 0.0,
+          "mboot_resample_std_max": 0.0,
+          "means_equal_expected": true,
+          "distinct_weekday_means_preserved_no_leak": true,
+          "mboot_means_by_dow": {
+            "1": 1000.0,
+            "2": 1100.0,
+            "3": 1200.0,
+            "4": 1300.0,
+            "5": 1400.0,
+            "6": 500.0,
+            "7": 400.0
+          }
+        },
+        "gap_change_collapse_to_expected": true,
+        "gap_change_expected": 0.02393107849393772,
+        "gap_change_observed": 0.02393107849393772,
+        "gap_change_draw_collapse_max_dev": 0.0,
+        "group_points": {
+          "TTh": 0.0,
+          "WTh": -0.03809523809522943,
+          "weekend": 0.0,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.06381620931715794
+        },
+        "passed": true
+      },
+      "altered_toy": {
+        "points_by_weekday": {
+          "1": 0.0,
+          "2": -2.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 5.0,
+          "7": 0.0
+        },
+        "points_by_group": {
+          "TTh": -0.6072186836518085,
+          "WTh": -0.03809523809522943,
+          "weekend": 2.7777777777777777,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.4288449266113558
+        },
+        "expected_group_points_independent": {
+          "TTh": -0.6072186836518085,
+          "WTh": -0.03809523809522943,
+          "weekend": 2.7777777777777777,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.4288449266113558
+        },
+        "gap_change_points": 1.2068918291284376,
+        "expected_gap_change_independent": 1.2068918291284376,
+        "percent_change_collapse": {
+          "keys_checked": 12,
+          "shapes_(20,)": true,
+          "max_abs_deviation_from_point": 0.0,
+          "collapse_within_1e-9": true
+        },
+        "mboot_2010_matches_base": true,
+        "mboot_2014_matches_altered": true,
+        "sign_checks": {
+          "Tue_lt_0": true,
+          "Sat_gt_0": true,
+          "Tue_equals_minus2": true,
+          "Sat_equals_plus5": true,
+          "other_weekdays_zero": true,
+          "TTh_lt_0": true,
+          "WTh_lt_0": true,
+          "weekend_gt_0": true,
+          "MonFri_lt_0": true,
+          "weekday_lt_0": true,
+          "gap_fall_gt_0": true,
+          "group_points_match_independent_weighted_expected": true,
+          "gap_fall_matches_independent_weighted_expected": true
+        },
+        "gap_fall_draw_collapse_max_dev": 0.0,
+        "passed": true
+      }
+    },
+    "block_level": {
+      "constant_toy": {
+        "trailing_dow_2010": 5,
+        "trailing_weekday_2010": "Friday",
+        "trailing_dow_2014": 3,
+        "trailing_weekday_2014": "Wednesday",
+        "trailing_dows_identified_correctly": true,
+        "n_blocks_52_shape_52x7_each_block_all_seven_weekdays": true,
+        "group_combined_mean_equals_weighted_direct_mean": true,
+        "group_points_composition_weighted_expected": {
+          "TTh": 0.0,
+          "WTh": -0.03809523809522943,
+          "weekend": 0.0,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.06381620931715794
+        },
+        "group_points_match_independent_weighted_expected": true,
+        "percent_change_collapse": {
+          "keys_checked": 12,
+          "shapes_(20,)": true,
+          "max_abs_deviation_from_point": 0.0,
+          "collapse_within_1e-9": true
+        },
+        "mboot_no_leak": {
+          "shapes_(20,)": true,
+          "mboot_mean_abs_dev_max": 0.0,
+          "mboot_resample_std_max": 0.0,
+          "means_equal_expected": true,
+          "distinct_weekday_means_preserved_no_leak": true,
+          "mboot_means_by_dow": {
+            "1": 1000.0,
+            "2": 1100.0,
+            "3": 1200.0,
+            "4": 1300.0,
+            "5": 1400.0,
+            "6": 500.0,
+            "7": 400.0
+          }
+        },
+        "gap_change_collapse_to_expected": true,
+        "gap_change_expected": 0.02393107849393772,
+        "gap_change_observed": 0.02393107849393772,
+        "gap_change_draw_collapse_max_dev": 0.0,
+        "passed": true
+      },
+      "altered_toy": {
+        "points_by_weekday": {
+          "1": 0.0,
+          "2": -2.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 5.0,
+          "7": 0.0
+        },
+        "points_by_group": {
+          "TTh": -0.6072186836518085,
+          "WTh": -0.03809523809522943,
+          "weekend": 2.7777777777777777,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.4288449266113558
+        },
+        "expected_group_points_independent": {
+          "TTh": -0.6072186836518085,
+          "WTh": -0.03809523809522943,
+          "weekend": 2.7777777777777777,
+          "MonFri": -0.15847860538827438,
+          "weekday": -0.4288449266113558
+        },
+        "gap_change_points": 1.2068918291284376,
+        "expected_gap_change_independent": 1.2068918291284376,
+        "percent_change_collapse": {
+          "keys_checked": 12,
+          "shapes_(20,)": true,
+          "max_abs_deviation_from_point": 0.0,
+          "collapse_within_1e-9": true
+        },
+        "mboot_2010_matches_base": true,
+        "mboot_2014_matches_altered": true,
+        "sign_checks": {
+          "Tue_equals_minus2": true,
+          "Sat_equals_plus5": true,
+          "other_weekdays_zero": true,
+          "TTh_lt_0": true,
+          "WTh_lt_0": true,
+          "weekend_gt_0": true,
+          "MonFri_lt_0": true,
+          "weekday_lt_0": true,
+          "gap_fall_gt_0": true,
+          "group_points_match_independent_weighted_expected": true,
+          "gap_fall_matches_independent_weighted_expected": true
+        },
+        "trailing_dows_identified_correctly": true,
+        "gap_fall_draw_collapse_max_dev": 0.0,
+        "passed": true
+      }
+    },
+    "all_passed": true
+  },
+  "determinism": {
+    "seed": 12345,
+    "bootstrap_draws": 2000,
+    "numpy_version": "2.6.0",
+    "day_level_second_run_identical": true,
+    "block_level_second_run_identical": true,
+    "point_tables_identical_recomputation": true,
+    "resampling_order_fixed": "day-level and block-level: fresh rng(12345), years (2010, 2014), dow 1..7"
+  },
+  "verdict": {
+    "rule_text_verbatim": "as expected if Tuesday, Wednesday and Thursday point changes are each at most -2%, their combined percent-change interval is below 0, Saturday and Sunday point changes are each at least +2% with a combined interval above 0, and Monday and Friday point changes lie within +/-0.5%; the other way if all five weekday point changes are negative with magnitudes not separated from Monday and Friday, or no weekend mean rises; no material difference if the pooled weekday decline alone reproduces the gap fall while weekend means stay at 2010 values; cannot tell if the bootstrap intervals overlap these bands.",
+    "shared_protocol_wording": "Tuesday–Thursday and Wednesday–Thursday weekday per-date means each fall at least 2% with the combined Tuesday–Thursday interval below 0, Saturday and Sunday rise at least 2% with the combined weekend interval above 0, and Monday and Friday point changes lie within ±0.5% of their 2010 per-date means",
+    "thresholds": {
+      "thresholds": {
+        "tue_wed_thu_max_pct_change": -2.0,
+        "sat_sun_min_pct_change": 2.0,
+        "mon_fri_abs_max_pct_change": 0.5,
+        "strict_band_ci_high_max": -0.5,
+        "strict_band_ci_low_min": 0.0,
+        "gap_fall_min_pts": 1.0,
+        "gap_fall_ci_excludes_zero": 0.0,
+        "weekday_only_share_min": 0.9,
+        "no_material_weekend_abs_max_pct": 1.0
+      },
+      "literal_match_preregistered": true,
+      "thresholds_unchanged": true
+    },
+    "criteria_booleans": {
+      "shape_expected": true,
+      "ci_separated_day_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "ci_separated_block_level_TTh_high_lt_0_and_weekend_low_gt_0": true,
+      "strict_band_guard": true,
+      "strict_weekday_day_level_endpoints": {
+        "2": {
+          "ci_high_95": -1.0496312306338296,
+          "ci_high_le_minus_0_5": true
+        },
+        "3": {
+          "ci_high_95": -2.770315672331681,
+          "ci_high_le_minus_0_5": true
+        },
+        "4": {
+          "ci_high_95": -0.7949339603521568,
+          "ci_high_le_minus_0_5": true
+        }
+      },
+      "strict_weekend_day_level_endpoints": {
+        "6": {
+          "ci_low_95": 1.638340141645127,
+          "ci_low_ge_0_0": true
+        },
+        "7": {
+          "ci_low_95": 1.3303661347934241,
+          "ci_low_ge_0_0": true
+        }
+      },
+      "block_weekday_strict_band_details": {
+        "negative_weekdays": {
+          "2": {
+            "ci_high_95": -1.1000731303836608,
+            "ci_high_le_minus_0_5": true
+          },
+          "3": {
+            "ci_high_95": -2.6928409885432316,
+            "ci_high_le_minus_0_5": true
+          },
+          "4": {
+            "ci_high_95": -0.8357667173766479,
+            "ci_high_le_minus_0_5": true
+          }
+        },
+        "weekend": {
+          "6": {
+            "ci_low_95": 1.6408508109175879,
+            "ci_low_ge_0_0": true
+          },
+          "7": {
+            "ci_low_95": 1.3410968589134176,
+            "ci_low_ge_0_0": true
+          }
+        }
+      },
+      "block_weekday_strict_band": true,
+      "uniform_other": false,
+      "uniform_other_details": {
+        "all_five_weekday_point_changes_negative": false,
+        "tue_wed_thu_magnitudes_not_separated_from_mon_fri_within_0_5": false,
+        "no_weekend_mean_rise_p_weekend_le_0": false
+      },
+      "no_material": false,
+      "no_material_details": {
+        "gap_fall_below_1_point": false,
+        "weekday_only_share_ge_0_90_and_abs_weekend_pct_le_1": false
+      },
+      "gap_fall_points": 3.3328902830202267,
+      "gap_fall_ge_1_point": true,
+      "gap_fall_ci_excludes_zero_day_level": true,
+      "gap_fall_ci_excludes_zero_block_level": true,
+      "shared_gap_criterion_day_level": true,
+      "shared_gap_criterion_block_level": true,
+      "shared_wth_consistency": true,
+      "shared_wth_details": {
+        "TTh_point_le_minus2": true,
+        "TTh_ci_high_lt_0_day": true,
+        "WTh_point_le_minus2": true,
+        "WTh_ci_high_lt_0_day": true
+      },
+      "weekday_points": {
+        "Monday": 0.43827611395179794,
+        "Tuesday": -2.372675792834611,
+        "Wednesday": -4.688267832100912,
+        "Thursday": -3.853678898038174,
+        "Friday": -0.10387092990409855,
+        "Saturday": 3.355087412421218,
+        "Sunday": 2.9611347715172047
+      },
+      "group_points": {
+        "TTh": -3.6379962596484225,
+        "WTh": -4.271642008681587,
+        "weekend": 3.1698133160107025,
+        "MonFri": 0.15158886197115934,
+        "weekday": -2.1652310894096765
+      }
+    },
+    "decision_order": [
+      "(a) shape_expected and ci_separated and strict-band guard true -> as expected: weekday redistribution toward weekends",
+      "(b) shape_expected and ci_separated but strict band or block sign fails -> cannot tell (interval overlaps null/band)",
+      "(c) shape_expected but ci not separated -> cannot tell",
+      "(d) uniform_other -> other way: uniform weekday decline / no weekend rise",
+      "(e) no_material -> no material difference",
+      "(f) otherwise cannot tell"
+    ],
+    "decision_branch": "a",
+    "decision_branch_rule": "shape_expected and ci_separated_day_level and strict_band_guard all true",
+    "final_verdict": "as expected: weekday redistribution toward weekends",
+    "flags": {
+      "primary_method": "day_level (pre-registered)",
+      "sensitivity_method": "seven-day-block (confirmation)",
+      "day_block_combined_signs_agree": true,
+      "block_confirms_day_level_combined_signs": true,
+      "block_confirms_primary_pattern_all_five_bands": true,
+      "block_weekday_strict_band_clears": true,
+      "strict_band_guard_day_level_weekday_endpoints": true,
+      "monday_friday_intervals_cross_zero_normal_not_disqualifying": true,
+      "verdict_sensitivity_dependent_day_vs_block": false,
+      "block_level_only_used_as_confirmation_not_primary": true,
+      "holiday_excluded_table_descriptive_only_not_verdict_driving": true,
+      "holiday_excluded_descriptive_shape_expected": true,
+      "shared_wth_consistency_supplementary": true,
+      "shared_gap_criterion_day_level_supplementary": true,
+      "shared_gap_criterion_block_level_supplementary": true,
+      "reduced_bootstrap_B_used": false,
+      "bootstrap_B_pre_registered": 2000,
+      "seed_tuned_to_quoted_intervals": false,
+      "verdict_thresholds_changed": false
+    },
+    "sensitivity": {
+      "primary_day_level": {
+        "TTh_ci_95": [
+          -4.99439858187568,
+          -2.322578833127148
+        ],
+        "weekend_ci_95": [
+          1.9857699595902525,
+          4.415657323139979
+        ],
+        "gap_fall_pts_ci_95": [
+          2.289642165831711,
+          4.362634571984554
+        ],
+        "ci_separated_combined_signs": true,
+        "strict_band_guard": true
+      },
+      "seven_day_block_confirmation": {
+        "TTh_ci_95": [
+          -4.954372572706389,
+          -2.371266837171805
+        ],
+        "weekend_ci_95": [
+          2.0008992366721947,
+          4.416627584934654
+        ],
+        "gap_fall_pts_ci_95": [
+          2.2744524857738466,
+          4.367500605503367
+        ],
+        "ci_separated_combined_signs": true,
+        "block_weekday_strict_band_clears": true
+      },
+      "day_block_combined_signs_agree": true,
+      "verdict_sensitivity_dependent": false,
+      "pre_registered_primary_method": "day-level",
+      "block_level_used_as_confirmation": true
+    },
+    "not_computed_in_this_piece": [
+      "shared-protocol annual gap peak in 2009-2010 and bootstrap probability of a peak in those two years: the turning-point check is a separate piece; this piece compares 2010 and 2014 and reports the descriptive 1994-2014 gap series only",
+      "continuous post-2010 slope estimate and its interval: not estimated here (only 2010 and 2014 annual slices are used for the weekday-specific test)",
+      "delivery method, place, indication, or individual birth records: unavailable in the aggregate daily tables; association only",
+      "holiday-excluded gap of 3.02 points quoted for the shared investigation: not asserted; the descriptive holiday-excluded table computed here yields the recorded value"
+    ],
+    "notes": [
+      "The verdict-driving rule is the fixed weekday-specific rule above; the supplementary shared-protocol checks and holiday-excluded table are descriptive/confirmatory and do not replace the thresholds.",
+      "Monday and Friday intervals crossing zero is expected at n=52 and does not disqualify the +/-0.5 point-change criterion.",
+      "No threshold was altered; thresholds_unchanged=True and literal pre-registered values asserted."
+    ]
+  },
+  "verdict_final": "as expected: weekday redistribution toward weekends",
+  "verdict_text_path": "results/verdict.txt",
+  "checks": {
+    "fetch_byte_sizes_and_sha256": {
+      "value": {
+        "CDC_bytes": 64494,
+        "SSA_bytes": 96748,
+        "CDC_sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+        "SSA_sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+        "CDC_source": "verified_local_copy",
+        "SSA_source": "verified_local_copy"
+      },
+      "limit": {
+        "CDC_bytes": 64494,
+        "SSA_bytes": 96748,
+        "sha256": "matches recorded digests; HTTP 200 or verified local copy"
+      },
+      "pass": true,
+      "hard": true,
+      "note": "fixed FiveThirtyEight GitHub URLs; no fabricated or substituted data"
+    },
+    "header_fields_exact": {
+      "value": {
+        "CDC_header": [
+          "year",
+          "month",
+          "date_of_month",
+          "day_of_week",
+          "births"
+        ],
+        "SSA_header": [
+          "year",
+          "month",
+          "date_of_month",
+          "day_of_week",
+          "births"
+        ]
+      },
+      "limit": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "pass": true,
+      "hard": true
+    },
+    "cdc_row_count": {
+      "value": 3652,
+      "limit": 3652,
+      "pass": true,
+      "hard": true
+    },
+    "ssa_row_count": {
+      "value": 5479,
+      "limit": 5479,
+      "pass": true,
+      "hard": true
+    },
+    "duplicate_dates_per_table": {
+      "value": {
+        "CDC": 0,
+        "SSA": 0
+      },
+      "limit": {
+        "CDC": 0,
+        "SSA": 0
+      },
+      "pass": true,
+      "hard": true
+    },
+    "calendar_mismatches": {
+      "value": {
+        "CDC": 0,
+        "SSA": 0
+      },
+      "limit": 0,
+      "pass": true,
+      "hard": true
+    },
+    "value_domain_int_parse": {
+      "value": {
+        "invalid_rows_CDC": 0,
+        "invalid_rows_SSA": 0,
+        "births_min_CDC": 6443,
+        "births_max_CDC": 14540,
+        "births_min_SSA": 5728,
+        "births_max_SSA": 16081,
+        "day_of_week_range": [
+          1,
+          7
+        ]
+      },
+      "limit": "births integers >=0, day_of_week integer 1..7",
+      "pass": true,
+      "hard": true,
+      "note": "parse_table rejects missing/negative births and day_of_week outside 1..7"
+    },
+    "harmonized_rows": {
+      "value": 7670,
+      "limit": 7670,
+      "pass": true,
+      "hard": true
+    },
+    "harmonized_filters": {
+      "value": {
+        "CDC_1994_1999_rows": 2191,
+        "SSA_2000_2014_rows": 5479,
+        "CDC_2000_2003_rows_excluded": 1461
+      },
+      "limit": {
+        "CDC_1994_1999_rows": 2191,
+        "SSA_2000_2014_rows": 5479,
+        "CDC_2000_2003_rows_excluded": 1461
+      },
+      "pass": true,
+      "hard": true
+    },
+    "harmonized_year_coverage": {
+      "value": "years 1994..2014 (21 years)",
+      "limit": "all years 1994..2014 (21 years)",
+      "pass": true,
+      "hard": true
+    },
+    "harmonized_per_year_day_counts": {
+      "value": {
+        "mismatched_years": 0,
+        "total_rows": 7670,
+        "366_years": [
+          1996,
+          2000,
+          2004,
+          2008,
+          2012
+        ]
+      },
+      "limit": "each year has 365 dates; leap years 1996,2000,2004,2008,2012 have 366",
+      "pass": true,
+      "hard": true
+    },
+    "harmonized_unique_contiguous": {
+      "value": {
+        "duplicates": 0,
+        "gaps": 0,
+        "years_span_Jan1_to_Dec31": true
+      },
+      "limit": "no duplicate dates; every year contiguous Jan 1..Dec 31",
+      "pass": true,
+      "hard": true,
+      "note": "separate duplicate/gap assertions raise HardCheckFailure inside harmonize()"
+    },
+    "weekday_date_counts_1994_2010_2014": {
+      "value": {
+        "1994": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 52,
+          "6": 53,
+          "7": 52,
+          "n_weekdays": 260,
+          "n_weekends": 105
+        },
+        "2010": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52,
+          "n_weekdays": 261,
+          "n_weekends": 104
+        },
+        "2014": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52,
+          "n_weekdays": 261,
+          "n_weekends": 104
+        }
+      },
+      "limit": {
+        "1994": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 52,
+          "6": 53,
+          "7": 52,
+          "n_weekdays": 260,
+          "n_weekends": 105
+        },
+        "2010": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52,
+          "n_weekdays": 261,
+          "n_weekends": 104
+        },
+        "2014": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52,
+          "n_weekdays": 261,
+          "n_weekends": 104
+        }
+      },
+      "pass": true,
+      "hard": true,
+      "note": "2010 has 53 Fridays; 2014 has 53 Wednesdays; 1994 has 53 Saturdays"
+    },
+    "overlap_calibration_gap_diff_window": {
+      "value": {
+        "per_year_diffs_SSA_minus_CDC_pts": {
+          "2000": 0.16098403053619137,
+          "2001": 0.20841675016996675,
+          "2002": 0.2799887771352232,
+          "2003": 0.2739636906135132
+        },
+        "observed_range_pts": [
+          0.16098403053619137,
+          0.2799887771352232
+        ]
+      },
+      "limit": {
+        "window_pts": [
+          0.16,
+          0.28
+        ],
+        "tolerance_pts": 0.01
+      },
+      "pass": true,
+      "hard": true
+    },
+    "overlap_calibration_alignment": {
+      "value": {
+        "rows_each": [
+          1461,
+          1461
+        ],
+        "dates_equal": true,
+        "overlap_dates_count": 1461
+      },
+      "limit": {
+        "rows_each": [
+          1461,
+          1461
+        ],
+        "dates_equal": true,
+        "overlap_dates_count": 1461
+      },
+      "pass": true,
+      "hard": true
+    },
+    "combined_group_mean_identity": {
+      "value": {
+        "max_abs_residual_births": 0.0,
+        "groups_checked": 5,
+        "years_checked": [
+          2010,
+          2014
+        ]
+      },
+      "limit": {
+        "abs_limit_births": 1e-09
+      },
+      "pass": true,
+      "hard": true
+    },
+    "holiday_excluded_descriptive_table": {
+      "value": {
+        "holiday_counts": {
+          "2010": {
+            "holiday_total": 11,
+            "holiday_n_weekdays": 9,
+            "holiday_n_weekends": 2,
+            "rows_after_exclusion": 354
+          },
+          "2014": {
+            "holiday_total": 10,
+            "holiday_n_weekdays": 10,
+            "holiday_n_weekends": 0,
+            "rows_after_exclusion": 355
+          }
+        },
+        "hard_coded_dates_match_rule_2010": true,
+        "hard_coded_dates_match_rule_2014": true,
+        "descriptive_only_not_verdict_driving": true
+      },
+      "limit": {
+        "2010": {
+          "holiday_total": 11,
+          "holiday_n_weekdays": 9,
+          "holiday_n_weekends": 2,
+          "rows_after_exclusion": 354
+        },
+        "2014": {
+          "holiday_total": 10,
+          "holiday_n_weekdays": 10,
+          "holiday_n_weekends": 0,
+          "rows_after_exclusion": 355
+        },
+        "hard_coded_dates_match_rule": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "holiday_excluded_descriptive_shape_consistency": {
+      "value": {
+        "Tue_Wed_Thu_each_le_minus2": true,
+        "Sat_Sun_each_ge_plus2": true,
+        "Mon_Fri_abs_le_0_5": true,
+        "shape_expected_excluded_descriptive": true
+      },
+      "limit": "descriptive consistency only; never alters primary verdict",
+      "pass": true,
+      "hard": false,
+      "note": "holiday-excluded point changes inspected as a descriptive sensitivity; verdict unchanged"
+    },
+    "reference_checks_all_hard_pass": {
+      "value": {
+        "n_checks": 55,
+        "hard_checks_count": 55,
+        "hard_failed_ids": [],
+        "passed_by_category": {
+          "integer_total": {
+            "n_checks": 2,
+            "passed": 2
+          },
+          "rounded_percent_change": {
+            "n_checks": 14,
+            "passed": 14
+          },
+          "rounded_gap_pct": {
+            "n_checks": 3,
+            "passed": 3
+          },
+          "rounded_mean_births": {
+            "n_checks": 6,
+            "passed": 6
+          },
+          "sd_se_ddof0_population_convention": {
+            "n_checks": 5,
+            "passed": 5
+          },
+          "range_percent_change": {
+            "n_checks": 3,
+            "passed": 3
+          },
+          "rounded_gap_rise": {
+            "n_checks": 1,
+            "passed": 1
+          },
+          "gap_decomposition": {
+            "n_checks": 4,
+            "passed": 4
+          },
+          "noise_effect_size": {
+            "n_checks": 2,
+            "passed": 2
+          },
+          "overlap_calibration": {
+            "n_checks": 6,
+            "passed": 6
+          },
+          "date_counts": {
+            "n_checks": 3,
+            "passed": 3
+          },
+          "group_date_counts": {
+            "n_checks": 5,
+            "passed": 5
+          },
+          "group_identity": {
+            "n_checks": 1,
+            "passed": 1
+          }
+        },
+        "tolerances": {
+          "births_abs": 0.05,
+          "pct_points_abs": 0.02,
+          "sd_se_abs": 0.05,
+          "contrast_range_margin": 0.02,
+          "integer_total": "exact"
+        }
+      },
+      "limit": {
+        "births_abs": 0.05,
+        "pct_points_abs": 0.02,
+        "sd_se_ddof0_abs": 0.05,
+        "contrast_range_margin_pts": 0.02,
+        "integer_totals": "exact"
+      },
+      "pass": true,
+      "hard": true,
+      "note": "The quoted SD/SE targets 968.1, 59.9, 586.0, 57.5, 83.0 match population SD (ddof=0); the plan line names ddof=1 sample SD, whose values 969.96, 60.04, 588.88, 57.74, 83.30 are also reported in the yearly table/noise block; this convention difference does not change the verdict."
+    },
+    "toy_bootstrap_unit_tests": {
+      "value": {
+        "all_passed": true,
+        "constant_toy_day_level_passed": true,
+        "altered_toy_day_level_passed": true,
+        "constant_toy_block_level_passed": true,
+        "altered_toy_block_level_passed": true,
+        "constant_day_level_collapse_max_dev": 0.0,
+        "altered_day_level_collapse_max_dev": 0.0,
+        "block_trailing_weekday_2010": "Friday",
+        "block_trailing_weekday_2014": "Wednesday",
+        "block_each_block_has_all_seven_weekdays": true,
+        "no_cross_weekday_leak": true
+      },
+      "limit": {
+        "collapse_tol": 1e-09,
+        "draws_shape": "(20,)",
+        "toy_draws": 20,
+        "no_leak": true,
+        "trailing_dows": {
+          "2010": 5,
+          "2014": 3
+        }
+      },
+      "pass": true,
+      "hard": true,
+      "note": "synthetic 365-day constant-by-weekday and altered single-weekday toys run through both bootstrap functions before real data"
+    },
+    "day_level_bootstrap_arrays_finite_length": {
+      "value": {
+        "arrays_checked": 14,
+        "n_draws": 2000,
+        "nan_count_total": 0,
+        "all_finite": true
+      },
+      "limit": {
+        "n_draws": 2000,
+        "nan": 0,
+        "finite": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "day_level_point_inside_own_interval_all": {
+      "value": {
+        "items_checked": 14,
+        "all_point_in_interval": true
+      },
+      "limit": {
+        "all": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "day_level_combined_signs": {
+      "value": {
+        "TTh_ci_high_95": -2.322578833127148,
+        "weekend_ci_low_95": 1.9857699595902525,
+        "TTh_point": -3.6379962596484225,
+        "weekend_point": 3.1698133160107025
+      },
+      "limit": {
+        "TTh_ci_high_95": "< 0",
+        "weekend_ci_low_95": "> 0"
+      },
+      "pass": true,
+      "hard": true,
+      "note": "combined Tuesday-Thursday interval below 0 and combined weekend interval above 0"
+    },
+    "day_level_Monday_Friday_intervals_cross_zero": {
+      "value": {
+        "Monday_day": true,
+        "Friday_day": true,
+        "Monday_ci": [
+          -2.649291115415261,
+          3.820794793947043
+        ],
+        "Friday_ci": [
+          -3.0978375429892453,
+          3.3118991882025104
+        ]
+      },
+      "limit": "observed crossing zero is normal at n=52 and not disqualifying",
+      "pass": true,
+      "hard": false,
+      "note": "the +/-0.5 band applies to Monday/Friday point changes, not to their CI crossing zero"
+    },
+    "day_level_quoted_approximate_intervals_soft_sanity": {
+      "value": {
+        "quoted_deviation_by_weekday": {
+          "Tuesday": {
+            "ci_actual": [
+              -3.639567621126469,
+              -1.0496312306338296
+            ],
+            "ci_quoted_approx": [
+              -3.69,
+              -1.08
+            ],
+            "endpoint_dev_max": 0.050432378873531025,
+            "point_inside": true
+          },
+          "Wednesday": {
+            "ci_actual": [
+              -6.782255017119933,
+              -2.770315672331681
+            ],
+            "ci_quoted_approx": [
+              -6.93,
+              -2.84
+            ],
+            "endpoint_dev_max": 0.14774498288006654,
+            "point_inside": true
+          },
+          "Thursday": {
+            "ci_actual": [
+              -7.044724761584791,
+              -0.7949339603521568
+            ],
+            "ci_quoted_approx": [
+              -7.0,
+              -0.8
+            ],
+            "endpoint_dev_max": 0.04472476158479122,
+            "point_inside": true
+          },
+          "Saturday": {
+            "ci_actual": [
+              1.638340141645127,
+              5.23684488728111
+            ],
+            "ci_quoted_approx": [
+              1.49,
+              5.28
+            ],
+            "endpoint_dev_max": 0.1483401416451271,
+            "point_inside": true
+          },
+          "Sunday": {
+            "ci_actual": [
+              1.3303661347934241,
+              4.577758186085123
+            ],
+            "ci_quoted_approx": [
+              1.29,
+              4.48
+            ],
+            "endpoint_dev_max": 0.09775818608512221,
+            "point_inside": true
+          }
+        },
+        "max_endpoint_dev_pts": 0.1483401416451271,
+        "soft_acceptable_dev_limit_pts": 0.5,
+        "point_inside_each_own_interval": true,
+        "signs_and_order_match": true
+      },
+      "limit": {
+        "soft_limit_pts": 0.5,
+        "signs_orders_match": true,
+        "points_inside": true
+      },
+      "pass": true,
+      "hard": false,
+      "note": "quoted endpoints are approximate from another RNG order; actual seed-12345 intervals are reported; seed not tuned"
+    },
+    "day_level_medians_near_point_estimates": {
+      "value": {
+        "max_median_minus_point_abs_pts": 0.06790952557021335,
+        "items": 14
+      },
+      "limit": {
+        "abs_limit_pts": 0.1
+      },
+      "pass": true,
+      "hard": false,
+      "note": "median near the point estimate across weekdays, combined groups and gap fall"
+    },
+    "block_level_structure": {
+      "value": {
+        "trailing_dow_2010": 5,
+        "trailing_weekday_2010": "Friday",
+        "trailing_dow_2014": 3,
+        "trailing_weekday_2014": "Wednesday",
+        "n_blocks": [
+          52,
+          52
+        ],
+        "block_val_shape": [
+          [
+            52,
+            7
+          ],
+          [
+            52,
+            7
+          ]
+        ],
+        "every_block_has_all_seven_weekdays_once": true,
+        "leftover_date": [
+          "2010-12-31",
+          "2014-12-31"
+        ],
+        "weekday_counts_by_dow": {
+          "2010": {
+            "1": 52,
+            "2": 52,
+            "3": 52,
+            "4": 52,
+            "5": 53,
+            "6": 52,
+            "7": 52
+          },
+          "2014": {
+            "1": 52,
+            "2": 52,
+            "3": 53,
+            "4": 52,
+            "5": 52,
+            "6": 52,
+            "7": 52
+          }
+        },
+        "group_counts": {
+          "TTh": {
+            "2010": 156,
+            "2014": 157
+          },
+          "WTh": {
+            "2010": 104,
+            "2014": 105
+          },
+          "weekend": {
+            "2010": 104,
+            "2014": 104
+          },
+          "MonFri": {
+            "2010": 105,
+            "2014": 104
+          },
+          "weekday": {
+            "2010": 261,
+            "2014": 261
+          }
+        }
+      },
+      "limit": {
+        "trailing_dow": {
+          "2010": 5,
+          "2014": 3
+        },
+        "n_blocks": 52,
+        "shape": [
+          52,
+          7
+        ],
+        "leftover": [
+          "2010-12-31",
+          "2014-12-31"
+        ],
+        "counts_2010": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52
+        },
+        "counts_2014": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52
+        },
+        "group_counts": {
+          "TTh": {
+            "2010": 156,
+            "2014": 157
+          },
+          "WTh": {
+            "2010": 104,
+            "2014": 105
+          },
+          "weekend": {
+            "2010": 104,
+            "2014": 104
+          },
+          "MonFri": {
+            "2010": 105,
+            "2014": 104
+          },
+          "weekday": {
+            "2010": 261,
+            "2014": 261
+          }
+        }
+      },
+      "pass": true,
+      "hard": true
+    },
+    "block_level_bootstrap_arrays_finite_length": {
+      "value": {
+        "arrays_checked": 14,
+        "n_draws": 2000,
+        "nan_count_total": 0,
+        "all_finite": true
+      },
+      "limit": {
+        "n_draws": 2000,
+        "nan": 0,
+        "finite": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "block_level_point_inside_own_interval_all": {
+      "value": {
+        "items_checked": 14,
+        "all_point_in_interval": true
+      },
+      "limit": {
+        "all": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "block_level_combined_signs_confirmation": {
+      "value": {
+        "TTh_ci_high_95": -2.371266837171805,
+        "weekend_ci_low_95": 2.0008992366721947,
+        "block_weekday_signs_tue_wed_thu_negative_sat_sun_positive": true,
+        "block_weekday_strict_band_clears": true,
+        "day_and_block_combined_signs_agree": true
+      },
+      "limit": {
+        "TTh_ci_high_95": "< 0",
+        "weekend_ci_low_95": "> 0",
+        "agreement": true
+      },
+      "pass": true,
+      "hard": false,
+      "note": "block-level is confirmation; if day/block combined signs disagreed the verdict would be sensitivity-dependent/cannot tell per fallback #10"
+    },
+    "block_level_medians_near_point_estimates": {
+      "value": {
+        "max_median_minus_point_abs_pts": 0.04318746140290175,
+        "items": 14
+      },
+      "limit": {
+        "abs_limit_pts": 0.1
+      },
+      "pass": true,
+      "hard": false
+    },
+    "determinism_repeat_run_identical": {
+      "value": {
+        "seed": 12345,
+        "bootstrap_draws": 2000,
+        "numpy_version": "2.6.0",
+        "day_level_second_run_identical": true,
+        "block_level_second_run_identical": true,
+        "point_tables_identical_recomputation": true,
+        "resampling_order_fixed": "day-level and block-level: fresh rng(12345), years (2010, 2014), dow 1..7"
+      },
+      "limit": {
+        "identical_arrays": true,
+        "identical_point_tables": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "contrast_1994_2010_daylevel_bootstrap_descriptive": {
+      "value": {
+        "all_finite": true,
+        "point_inside_all": true,
+        "draws": 2000,
+        "seed": 12345,
+        "role": "descriptive only, never verdict-driving"
+      },
+      "limit": {
+        "finite": true,
+        "point_inside": true,
+        "not_verdict_driving": true
+      },
+      "pass": true,
+      "hard": false
+    },
+    "verdict_thresholds_unchanged": {
+      "value": {
+        "thresholds": {
+          "tue_wed_thu_max_pct_change": -2.0,
+          "sat_sun_min_pct_change": 2.0,
+          "mon_fri_abs_max_pct_change": 0.5,
+          "strict_band_ci_high_max": -0.5,
+          "strict_band_ci_low_min": 0.0,
+          "gap_fall_min_pts": 1.0,
+          "gap_fall_ci_excludes_zero": 0.0,
+          "weekday_only_share_min": 0.9,
+          "no_material_weekend_abs_max_pct": 1.0
+        },
+        "literal_match_preregistered": true,
+        "thresholds_unchanged": true
+      },
+      "limit": {
+        "literal_pre_registered_thresholds": true
+      },
+      "pass": true,
+      "hard": true,
+      "note": "thresholds asserted equal to pre-registered literal values"
+    },
+    "verdict_decision_rule_applied": {
+      "value": {
+        "decision_branch": "a",
+        "decision_branch_rule": "shape_expected and ci_separated_day_level and strict_band_guard all true",
+        "shape_expected": true,
+        "ci_separated_day_level": true,
+        "ci_separated_block_level": true,
+        "strict_band_guard": true,
+        "uniform_other": false,
+        "no_material": false,
+        "final_verdict": "as expected: weekday redistribution toward weekends"
+      },
+      "limit": {
+        "decision_order_fixed": true
+      },
+      "pass": true,
+      "hard": true,
+      "note": "decision branch independently re-evaluated from recorded booleans; thresholds fixed"
+    },
+    "verdict_final_category": {
+      "value": {
+        "final_verdict": "as expected: weekday redistribution toward weekends"
+      },
+      "limit": {
+        "allowed_categories": [
+          "as expected: weekday redistribution toward weekends",
+          "cannot tell (interval overlaps null/band)",
+          "cannot tell",
+          "other way: uniform weekday decline / no weekend rise",
+          "no material difference",
+          "cannot tell"
+        ]
+      },
+      "pass": true,
+      "hard": true
+    },
+    "supplementary_shared_protocol_checks": {
+      "value": {
+        "gap_fall_ge_1_point": true,
+        "gap_fall_ci_excludes_zero_day_level": true,
+        "gap_fall_ci_excludes_zero_block_level": true,
+        "shared_gap_criterion_day_level": true,
+        "shared_gap_criterion_block_level": true,
+        "shared_wth_consistency": true,
+        "shared_gap_criterion_day_ci_95": [
+          2.289642165831711,
+          4.362634571984554
+        ],
+        "shared_gap_criterion_block_ci_95": [
+          2.2744524857738466,
+          4.367500605503367
+        ]
+      },
+      "limit": {
+        "role": "supplementary/confirmatory only; never verdict-driving"
+      },
+      "pass": true,
+      "hard": false,
+      "note": "gap fall >=1.0 pt with 95% CI excluding 0 computed as extra shared-protocol confirmation; day and block agree"
+    },
+    "bootstrap_seed_and_B_pre_registered_not_reduced": {
+      "value": {
+        "seed": 12345,
+        "B": 2000
+      },
+      "limit": {
+        "seed": 12345,
+        "B": 2000,
+        "not_reduced": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "numpy_version_recorded": {
+      "value": {
+        "numpy_version": "2.6.0",
+        "python_version": "3.12.14"
+      },
+      "limit": {
+        "recorded": true
+      },
+      "pass": true,
+      "hard": true,
+      "note": "recorded for deterministic rerun provenance"
+    },
+    "sample_fingerprint": {
+      "value": {
+        "sample_fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+        "sample_item_count": 7670,
+        "id_format": "YYYY-MM-DD",
+        "joined_by": "newline",
+        "sorted": true
+      },
+      "limit": {
+        "sha256_hex_length": 64,
+        "count": 7670
+      },
+      "pass": true,
+      "hard": true,
+      "note": "SHA-256 of all 7,670 harmonized date ids; all rows used as one fold k=1; no subset/order selection"
+    },
+    "output_files_written_and_nonempty": {
+      "value": {
+        "disk_files": {
+          "gap_series_csv": {
+            "path": "results/gap_series_1994_2014.csv",
+            "exists": true,
+            "bytes": 6605,
+            "rows": 21,
+            "expected_rows": 21,
+            "row_count_ok": true
+          },
+          "weekday_changes_csv": {
+            "path": "results/weekday_changes_2010_2014.csv",
+            "exists": true,
+            "bytes": 2509,
+            "rows": 7,
+            "expected_rows": 7,
+            "row_count_ok": true
+          },
+          "bootstrap_stats_csv": {
+            "path": "results/bootstrap_stats.csv",
+            "exists": true,
+            "bytes": 5644,
+            "rows": 26,
+            "expected_rows": 26,
+            "row_count_ok": true
+          },
+          "reference_checks_csv": {
+            "path": "results/reference_checks.csv",
+            "exists": true,
+            "bytes": 10731,
+            "rows": 55,
+            "expected_rows": 55,
+            "row_count_ok": true
+          },
+          "holiday_excluded_csv": {
+            "path": "results/holiday_excluded_weekday_changes.csv",
+            "exists": true,
+            "bytes": 591,
+            "rows": 7,
+            "expected_rows": 7,
+            "row_count_ok": true
+          },
+          "verdict_txt": {
+            "path": "results/verdict.txt",
+            "exists": true,
+            "bytes": 9204,
+            "rows": 153,
+            "expected_rows": null,
+            "row_count_ok": true
+          },
+          "results_json": {
+            "path": "results/results.json",
+            "exists": true,
+            "bytes": 165269,
+            "rows": null,
+            "expected_rows": null,
+            "row_count_ok": true
+          }
+        },
+        "all_csv_row_counts_match": true
+      },
+      "limit": {
+        "files": [
+          "results/bootstrap_stats.csv",
+          "results/gap_series_1994_2014.csv",
+          "results/holiday_excluded_weekday_changes.csv",
+          "results/reference_checks.csv",
+          "results/results.json",
+          "results/verdict.txt",
+          "results/weekday_changes_2010_2014.csv"
+        ],
+        "rows": {
+          "gap": 21,
+          "weekday": 7,
+          "bootstrap": 26,
+          "reference": 55,
+          "holiday": 7
+        }
+      },
+      "pass": true,
+      "hard": true,
+      "note": "CSV row counts verified by reading each file back from disk; verdict.txt non-empty"
+    },
+    "output_files_relative_paths_only": {
+      "value": {
+        "paths": [
+          "results/bootstrap_stats.csv",
+          "results/gap_series_1994_2014.csv",
+          "results/holiday_excluded_weekday_changes.csv",
+          "results/reference_checks.csv",
+          "results/results.json",
+          "results/verdict.txt",
+          "results/weekday_changes_2010_2014.csv"
+        ]
+      },
+      "limit": {
+        "relative_only": true,
+        "no_absolute_server_path": true
+      },
+      "pass": true,
+      "hard": true
+    },
+    "results_json_roundtrip_required_keys": {
+      "value": {
+        "missing_required_keys": [],
+        "required_keys_count": 23,
+        "non_finite_float_count": 0,
+        "sample_fingerprint_valid_hex64": true,
+        "reference_check_rows": 55,
+        "top_keys_count": 26
+      },
+      "limit": {
+        "all_required_keys_present": true,
+        "non_finite": 0,
+        "fingerprint_hex64": true
+      },
+      "pass": true,
+      "hard": true,
+      "note": "results/results.json parsed back after writing and required keys/non-finite/fingerprint checked"
+    },
+    "results_json_roundtrip_after_output_checks": {
+      "value": {
+        "json_roundtrip_valid": true,
+        "required_keys_present": true,
+        "final_verdict": "as expected: weekday redistribution toward weekends",
+        "results_json_bytes": 168907
+      },
+      "limit": {
+        "json_roundtrip_valid": true,
+        "required_keys_present": true,
+        "bytes_lt": 10000000
+      },
+      "pass": true,
+      "hard": true,
+      "note": "results.json read back after final rewrite including output checks; byte size below 10 MB"
+    },
+    "figure_artifacts_exist_informational": {
+      "value": {
+        "figure_id": "fig_weekday_changes",
+        "png_path": "results/fig_weekday_changes.png",
+        "png_bytes": 138470,
+        "spec_path": "results/fig_weekday_changes_spec.json",
+        "pdf_path": "results/fig_weekday_changes.pdf"
+      },
+      "limit": {
+        "png_bytes_gt_0": true,
+        "spec_json_present": true
+      },
+      "pass": true,
+      "hard": false,
+      "note": "figure rendered after core results; data figure informational only, not verdict-driving"
+    },
+    "output_payload_schema_exp_gen_sol_out_structural_valid": {
+      "value": {
+        "valid": true,
+        "error_count": 0,
+        "errors": [],
+        "n_datasets": 1,
+        "n_examples": 53,
+        "top_keys": [
+          "datasets",
+          "metadata"
+        ]
+      },
+      "limit": {
+        "valid": true,
+        "datasets_min1": true,
+        "examples_min1": true,
+        "examples_target_min": 50,
+        "example_keys_metadata_or_predict_only": true
+      },
+      "pass": true,
+      "hard": true,
+      "note": "internal structural validation mirroring exp_gen_sol_out schema; external schema validator run separately"
+    }
+  },
+  "deviations": [
+    {
+      "name": "ddof_convention_for_quoted_sd_se",
+      "kind": "convention_note",
+      "detail": "quoted reference SD/SE targets 968.1/59.9/586.0/57.5/83.0 match ddof=0 population SD; the plan line listed ddof=1; both conventions are reported; verdict unaffected",
+      "status": "documented_not_failed"
+    },
+    {
+      "name": "shared_turning_point_peak_probability_2009_2010",
+      "kind": "not_computed_in_this_piece",
+      "detail": "turning-point peak-in-2009-2010 probability belongs to a separate piece (departure b); this piece compares 2010 and 2014 and gives the descriptive 1994-2014 gap series",
+      "status": "not_computed"
+    },
+    {
+      "name": "shared_post_2010_slope_interval",
+      "kind": "not_computed_in_this_piece",
+      "detail": "no continuous post-2010 slope estimate or slope interval in this piece (departure b; only 2010 and 2014 slices for the weekday test)",
+      "status": "not_computed"
+    },
+    {
+      "name": "shared_gap_fall_ge_1pt_ci_excludes_zero",
+      "kind": "computed_as_extra_confirmation",
+      "detail": "computed from the same day-level and block draws as supplementary shared-protocol confirmation; both intervals exclude 0",
+      "status": "computed_extra_not_verdict_driving"
+    },
+    {
+      "name": "holiday_excluded_gap_shared_quote_3_02",
+      "kind": "not_asserted",
+      "detail": "the shared-protocol quote 3.02 pts is not asserted; descriptive holiday-excluded table uses plan's actual+Sunday->Monday rule",
+      "status": "descriptive_only"
+    },
+    {
+      "name": "quoted_bootstrap_intervals_approximate",
+      "kind": "soft_sanity_only",
+      "detail": "quoted endpoints come from another RNG order; actual seed-12345 intervals reported; max endpoint deviation 0.148 pts (<0.5 soft tolerance); seed not tuned",
+      "status": "soft_sanity_passed"
+    },
+    {
+      "name": "delivery_method_place_indication_not_in_data",
+      "kind": "limitation",
+      "detail": "aggregate national daily tables have no delivery method, place or indication; weekday pattern is association, not causal proof",
+      "status": "limitation"
+    },
+    {
+      "name": "no_dependency_files_staged",
+      "kind": "data_source_note",
+      "detail": "depends_on=[]; no dependency workspace staged and no user_uploads directory present; tables fetched from fixed FiveThirtyEight URLs",
+      "status": "note"
+    },
+    {
+      "name": "block_level_scope_365_day_years_only",
+      "kind": "definition_note",
+      "detail": "seven-day-block resampling used for 365-day years 2010 and 2014 only (52 complete blocks + fixed Dec 31 leftover day); 1994 contrast bootstrap is day-level only",
+      "status": "definition"
+    },
+    {
+      "name": "holiday_observed_substitution_scope",
+      "kind": "definition_note",
+      "detail": "holiday exclusion applies Sunday->Monday observed substitutes only; Saturday Christmas 2010-12-25 stays on actual date; descriptive only",
+      "status": "definition"
+    },
+    {
+      "name": "no_sha256_subset_selection_k1",
+      "kind": "protocol_note",
+      "detail": "all 7,670 harmonized dates used; k=1; no subset, train/test split or SHA-256 ordering selection",
+      "status": "protocol"
+    },
+    {
+      "name": "bootstrap_draws_and_seed_fixed",
+      "kind": "protocol_note",
+      "detail": "B=2000 draws in both resampling designs, not reduced; seed 12345 only for resampling, not tuned to quoted intervals",
+      "status": "protocol"
+    },
+    {
+      "name": "source_change_control",
+      "kind": "control_note",
+      "detail": "both 2010 and 2014 endpoints are SSA; harmonized series uses CDC 1994-1999 plus SSA 2000-2014",
+      "status": "control"
+    },
+    {
+      "name": "weekday_only_share_and_gap_decomposition",
+      "kind": "reference_match",
+      "detail": "weekday-only share 0.4059 (~0.41), weekend share 0.5941 (~0.59), Gcf 37.5283 (~37.52), gap fall 3.3329 pts (~3.33)",
+      "status": "matches_reference"
+    },
+    {
+      "name": "combined_weekday_shared_protocol_both_tth_wth_fall_ge_2pct",
+      "kind": "supplementary_match",
+      "detail": "TTh point -3.6380% and WTh point -4.2716% each <= -2% with day-level CI high below 0: True",
+      "status": "supplementary_check"
+    },
+    {
+      "name": "holiday_excluded_descriptive_only",
+      "kind": "sensitivity_note",
+      "detail": "holiday-excluded weekday percent-change table reported descriptively; primary verdict stays on all calendar dates",
+      "status": "descriptive"
+    }
+  ],
+  "sample_fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+  "reproduction_command": "uv run method.py",
+  "output_files": {
+    "gap_series_csv": {
+      "path": "results/gap_series_1994_2014.csv",
+      "rows": 21,
+      "bytes": 6605,
+      "fieldnames": [
+        "year",
+        "n_dates",
+        "n_weekdays",
+        "n_weekends",
+        "weekday_mean_W",
+        "weekend_mean_E",
+        "gap_pct_G",
+        "weekday_weekend_relative_rate_W_over_E",
+        "total_births",
+        "weekday_births_total",
+        "weekend_births_total",
+        "weekday_daily_sd_ddof1",
+        "weekend_daily_sd_ddof1",
+        "weekday_se_ddof1",
+        "weekend_se_ddof1",
+        "se_of_weekday_weekend_difference_ddof1",
+        "weekday_daily_sd_ddof0",
+        "weekend_daily_sd_ddof0",
+        "weekday_se_ddof0",
+        "weekend_se_ddof0",
+        "se_of_weekday_weekend_difference_ddof0"
+      ]
+    },
+    "weekday_changes_csv": {
+      "path": "results/weekday_changes_2010_2014.csv",
+      "rows": 7,
+      "bytes": 2509,
+      "fieldnames": [
+        "weekday",
+        "dow",
+        "n_dates_2010",
+        "mean_births_per_date_2010",
+        "n_dates_2014",
+        "mean_births_per_date_2014",
+        "pct_change_2010_to_2014",
+        "day_level_median_pct",
+        "day_level_ci_low_95",
+        "day_level_ci_high_95",
+        "day_level_bootstrap_se",
+        "day_level_prob_gt0",
+        "day_level_prob_lt0",
+        "day_level_prob_le_minus2",
+        "day_level_prob_ge_plus2",
+        "day_level_point_in_interval",
+        "block_level_median_pct",
+        "block_level_ci_low_95",
+        "block_level_ci_high_95",
+        "block_level_bootstrap_se",
+        "block_level_prob_gt0",
+        "block_level_prob_lt0",
+        "block_level_prob_le_minus2",
+        "block_level_prob_ge_plus2",
+        "block_level_point_in_interval"
+      ]
+    },
+    "bootstrap_stats_csv": {
+      "path": "results/bootstrap_stats.csv",
+      "rows": 26,
+      "bytes": 5644,
+      "fieldnames": [
+        "method",
+        "scope",
+        "label",
+        "dow",
+        "group",
+        "dows",
+        "unit",
+        "n_dates_year0",
+        "n_dates_year1",
+        "seed",
+        "point_pct_change_actual",
+        "point_estimate",
+        "median",
+        "ci_low_95",
+        "ci_high_95",
+        "bootstrap_se",
+        "prob_gt_zero",
+        "prob_lt_zero",
+        "prob_le_minus_2pct",
+        "prob_ge_plus_2pct",
+        "prob_ge_plus_1pt",
+        "point_in_interval",
+        "n_draws"
+      ]
+    },
+    "reference_checks_csv": {
+      "path": "results/reference_checks.csv",
+      "rows": 55,
+      "bytes": 10731,
+      "fieldnames": [
+        "check_id",
+        "category",
+        "quantity",
+        "expected",
+        "actual",
+        "tolerance",
+        "hard",
+        "pass",
+        "note"
+      ]
+    },
+    "holiday_excluded_csv": {
+      "path": "results/holiday_excluded_weekday_changes.csv",
+      "rows": 7,
+      "bytes": 591,
+      "fieldnames": [
+        "weekday",
+        "dow",
+        "n_dates_2010_excl",
+        "n_dates_2014_excl",
+        "mean_2010_excl",
+        "mean_2014_excl",
+        "pct_change_excl"
+      ]
+    },
+    "verdict_txt": {
+      "path": "results/verdict.txt",
+      "rows": 153,
+      "bytes": 9204
+    },
+    "results_json": {
+      "path": "results/results.json"
+    }
+  },
+  "limitations_identifiers": [
+    "ddof_convention_for_quoted_sd_se",
+    "shared_turning_point_peak_probability_2009_2010",
+    "shared_post_2010_slope_interval",
+    "shared_gap_fall_ge_1pt_ci_excludes_zero",
+    "holiday_excluded_gap_shared_quote_3_02",
+    "quoted_bootstrap_intervals_approximate",
+    "delivery_method_place_indication_not_in_data",
+    "no_dependency_files_staged",
+    "block_level_scope_365_day_years_only",
+    "holiday_observed_substitution_scope",
+    "no_sha256_subset_selection_k1",
+    "bootstrap_draws_and_seed_fixed",
+    "source_change_control",
+    "weekday_only_share_and_gap_decomposition",
+    "combined_weekday_shared_protocol_both_tth_wth_fall_ge_2pct",
+    "holiday_excluded_descriptive_only"
+  ],
+  "not_computed_in_this_piece_identifiers": [
+    "shared_turning_point_peak_probability_2009_2010",
+    "shared_post_2010_slope_interval",
+    "shared_gap_fall_ge_1pt_ci_excludes_zero (computed as extra confirmation only)",
+    "holiday_excluded_gap_shared_quote_3_02 (not asserted)",
+    "delivery_method_place_indication_not_in_data"
+  ]
+}
