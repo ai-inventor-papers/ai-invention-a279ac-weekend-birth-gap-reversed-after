@@ -1,0 +1,95 @@
+{
+  "definition": "uniform proportional-decline null: every date scaled by k = total_births_2014/total_births_2009; predicted p_d = p_total for every weekday, predicted e_d = 0, predicted D = 0, predicted G2014 = G2009, predicted delta = 0",
+  "k_raw": 0.9569412103247179,
+  "k_display": "0.95694",
+  "p_total_observed_raw": -4.305878967528209,
+  "p_total_observed_display": "-4.31",
+  "predicted_m2014_raw": {
+    "Monday": 11730.05653715131,
+    "Tuesday": 12974.945038205851,
+    "Wednesday": 12683.427620652894,
+    "Thursday": 12388.633130841936,
+    "Friday": 12004.956302532668,
+    "Saturday": 8042.7228184675905,
+    "Sunday": 7062.630991939248
+  },
+  "predicted_m2014_display": {
+    "Monday": "11730.1",
+    "Tuesday": "12974.9",
+    "Wednesday": "12683.4",
+    "Thursday": "12388.6",
+    "Friday": "12005.0",
+    "Saturday": "8042.7",
+    "Sunday": "7062.6"
+  },
+  "predicted_p_d_raw": {
+    "Monday": -4.305878967528215,
+    "Tuesday": -4.305878967528214,
+    "Wednesday": -4.305878967528204,
+    "Thursday": -4.305878967528212,
+    "Friday": -4.305878967528211,
+    "Saturday": -4.305878967528213,
+    "Sunday": -4.305878967528211
+  },
+  "predicted_p_d_display": {
+    "Monday": "-4.31",
+    "Tuesday": "-4.31",
+    "Wednesday": "-4.31",
+    "Thursday": "-4.31",
+    "Friday": "-4.31",
+    "Saturday": "-4.31",
+    "Sunday": "-4.31"
+  },
+  "predicted_e_d_raw": {
+    "Monday": -5.329070518200751e-15,
+    "Tuesday": -4.440892098500626e-15,
+    "Wednesday": 5.329070518200751e-15,
+    "Thursday": -2.6645352591003757e-15,
+    "Friday": -1.7763568394002505e-15,
+    "Saturday": -3.552713678800501e-15,
+    "Sunday": -1.7763568394002505e-15
+  },
+  "predicted_e_d_display": {
+    "Monday": "0.00",
+    "Tuesday": "0.00",
+    "Wednesday": "+0.00",
+    "Thursday": "0.00",
+    "Friday": "0.00",
+    "Saturday": "0.00",
+    "Sunday": "0.00"
+  },
+  "predicted_p_groups_raw": {
+    "TTh": -4.305878967528209,
+    "MonFri": -4.305878967528209,
+    "weekend": -4.305878967528209,
+    "weekday": -4.305878967528209
+  },
+  "predicted_p_groups_display": {
+    "TTh": "-4.31",
+    "MonFri": "-4.31",
+    "weekend": "-4.31",
+    "weekday": "-4.31"
+  },
+  "predicted_D_raw": 0.0,
+  "predicted_D_display": "0.00",
+  "predicted_W2014_raw": 12356.527210187141,
+  "predicted_E2014_raw": 7552.676905203419,
+  "predicted_G2014_raw": 38.87702607107331,
+  "predicted_G2014_display": "38.88",
+  "predicted_delta_raw": 0.0,
+  "predicted_delta_display": "0.00",
+  "observed_vs_predicted": {
+    "p_d_max_abs_residual_raw": 4.528140563955344,
+    "e_d_max_abs_residual_raw": 4.528140563955344,
+    "D_observed_minus_predicted_raw": -3.2756154374629314,
+    "delta_observed_minus_predicted_raw": -3.328911036189801,
+    "G2014_observed_minus_predicted_raw": -3.328911036189801
+  },
+  "identity_check": {
+    "max_abs_predicted_p_d_minus_p_total_raw": 5.329070518200751e-15,
+    "max_abs_predicted_e_d_raw": 5.329070518200751e-15,
+    "predicted_D_raw": 0.0,
+    "predicted_delta_raw": 0.0,
+    "predicted_G2014_equals_G2009_abs_diff": 0.0
+  }
+}

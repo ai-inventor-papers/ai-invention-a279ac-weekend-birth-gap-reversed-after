@@ -1,0 +1,35 @@
+{
+  "naive_identity_2009_birth_weights": {
+    "weighted_p_d_raw": -4.3072347681110825,
+    "p_total_raw": -4.305878967528209,
+    "residual_raw": -0.0013558005828731012,
+    "residual_display": "-0.001356",
+    "meets_strict_1e-9": false
+  },
+  "naive_identity_2014_birth_weights": {
+    "weighted_p_d_raw": -4.244041247190529,
+    "p_total_raw": -4.305878967528209,
+    "residual_raw": 0.06183772033768076,
+    "residual_display": "+0.061838",
+    "meets_strict_1e-9": false
+  },
+  "corrected_identity_with_calendar_count_factors": {
+    "weighted_p_d_raw": -4.305878967528204,
+    "p_total_raw": -4.305878967528209,
+    "residual_raw": 5.329070518200751e-15,
+    "residual_display": "5.329e-15",
+    "meets_strict_1e-9": true,
+    "formula": "100*sum_d (b09_d/total09)*[(n14_d/n09_d)*(1+p_d/100)-1]"
+  },
+  "composition_swap": {
+    "wednesday": {
+      "n_dates_2009": 52,
+      "n_dates_2014": 53
+    },
+    "thursday": {
+      "n_dates_2009": 53,
+      "n_dates_2014": 52
+    }
+  },
+  "note": "the literal naive identity (weighted p_d == p_total to 1e-9) fails by -0.001356 pp because 2009 has Wed=52, Thu=53 dates while 2014 has Wed=53, Thu=52; the corrected identity retaining n14/n09 factors passes at machine precision"
+}

@@ -1,0 +1,233 @@
+{
+  "seed": 12345,
+  "B": 2000,
+  "all_arrays_identical": true,
+  "max_abs_diff_raw": 0.0,
+  "keys_compared": [
+    "D",
+    "p_d",
+    "e_d",
+    "p_TTh",
+    "p_MonFri",
+    "p_weekend",
+    "p_weekday",
+    "p_total",
+    "G_2009",
+    "G_2014",
+    "delta",
+    "C_E",
+    "C_W",
+    "interaction",
+    "share_E",
+    "share_W",
+    "recovery"
+  ],
+  "n_comparisons": 34,
+  "comparisons": [
+    {
+      "stratum": "day_level",
+      "key": "D",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_d",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "e_d",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_TTh",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_MonFri",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_weekend",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_weekday",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "p_total",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "G_2009",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "G_2014",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "delta",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "C_E",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "C_W",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "interaction",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "share_E",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "share_W",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "day_level",
+      "key": "recovery",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "D",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_d",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "e_d",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_TTh",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_MonFri",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_weekend",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_weekday",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "p_total",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "G_2009",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "G_2014",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "delta",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "C_E",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "C_W",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "interaction",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "share_E",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "share_W",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    },
+    {
+      "stratum": "seven_day_block",
+      "key": "recovery",
+      "identical": true,
+      "max_abs_diff_raw": 0.0
+    }
+  ],
+  "note": "same-code-path rerun with fresh default_rng(seed); byte/array identical expected"
+}

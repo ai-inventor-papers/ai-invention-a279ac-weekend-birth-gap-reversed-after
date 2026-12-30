@@ -1,0 +1,233 @@
+{
+  "piece_plan_id": "gen_plan_experiment_3_idx3",
+  "piece_title": "Did weekday births fall evenly after 2009?",
+  "raw_file_records": [
+    {
+      "key": "cdc",
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "relative_path": "data/US_births_1994-2003_CDC_NCHS.csv",
+      "label": "CDC_NCHS",
+      "route": "staged_dependency_copy",
+      "url_used": null,
+      "canonical_source_url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "mirror_url": "https://cdn.jsdelivr.net/gh/fivethirtyeight/data@master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "bytes": 64494,
+      "bytes_expected": 64494,
+      "bytes_match": true,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "sha256_expected": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "sha256_match": true,
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    },
+    {
+      "key": "ssa",
+      "filename": "US_births_2000-2014_SSA.csv",
+      "relative_path": "data/US_births_2000-2014_SSA.csv",
+      "label": "SSA",
+      "route": "staged_dependency_copy",
+      "url_used": null,
+      "canonical_source_url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+      "mirror_url": "https://cdn.jsdelivr.net/gh/fivethirtyeight/data@master/births/US_births_2000-2014_SSA.csv",
+      "bytes": 96748,
+      "bytes_expected": 96748,
+      "bytes_match": true,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "sha256_expected": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "sha256_match": true,
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    }
+  ],
+  "raw_route_summary": [
+    "staged_dependency_copy",
+    "download(urllib, timeout=60, raw.githubusercontent then jsDelivr mirror)"
+  ],
+  "canonical_sources": {
+    "cdc": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+    "ssa": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+  },
+  "raw_table_summaries": {
+    "cdc": {
+      "label": "CDC_NCHS",
+      "rows": 3652,
+      "years": [
+        1994,
+        2003
+      ],
+      "year_date_counts": {
+        "1994": 365,
+        "1995": 365,
+        "1996": 366,
+        "1997": 365,
+        "1998": 365,
+        "1999": 365,
+        "2000": 366,
+        "2001": 365,
+        "2002": 365,
+        "2003": 365
+      },
+      "calendar_mismatches": 0,
+      "invalid_dates": 0,
+      "duplicate_dates": 0,
+      "births_total": 39722137
+    },
+    "ssa": {
+      "label": "SSA",
+      "rows": 5479,
+      "years": [
+        2000,
+        2014
+      ],
+      "year_date_counts": {
+        "2000": 366,
+        "2001": 365,
+        "2002": 365,
+        "2003": 365,
+        "2004": 366,
+        "2005": 365,
+        "2006": 365,
+        "2007": 365,
+        "2008": 366,
+        "2009": 365,
+        "2010": 365,
+        "2011": 365,
+        "2012": 366,
+        "2013": 365,
+        "2014": 365
+      },
+      "calendar_mismatches": 0,
+      "invalid_dates": 0,
+      "duplicate_dates": 0,
+      "births_total": 62187024
+    }
+  },
+  "harmonized_series": {
+    "rows": 7670,
+    "unique_dates": 7670,
+    "date_min": "1994-01-01",
+    "date_max": "2014-12-31",
+    "source_counts": {
+      "SSA": 5479,
+      "CDC_NCHS": 2191
+    },
+    "fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+    "fingerprint_definition": "SHA-256 hex of all 7670 harmonised series date ids YYYY-MM-DD (1994-01-01..2014-12-31, CDC_NCHS 1994-1999 + SSA 2000-2014), sorted ascending and joined by newline with no trailing newline",
+    "fingerprint_ids_first": "1994-01-01",
+    "fingerprint_ids_last": "2014-12-31",
+    "source_rule": "CDC_NCHS rows 1994-1999 + SSA rows 2000-2014; 2000-2003 CDC-SSA overlap calibration only"
+  },
+  "overlap_calibration": {
+    "rows": [
+      {
+        "year": 2000,
+        "shared_dates": 366,
+        "cdc_W": 12202.176923076922,
+        "cdc_E": 8360.830188679245,
+        "cdc_G": 31.480831318982684,
+        "ssa_W": 12481.507692307692,
+        "ssa_E": 8532.132075471698,
+        "ssa_G": 31.641815349518875,
+        "signed_diff_cdc_minus_ssa": -0.16098403053619137,
+        "abs_diff": 0.16098403053619137
+      },
+      {
+        "year": 2001,
+        "shared_dates": 365,
+        "cdc_W": 12164.31417624521,
+        "cdc_E": 8183.1442307692305,
+        "cdc_G": 32.72827294489411,
+        "ssa_W": 12429.371647509579,
+        "ssa_E": 8335.548076923076,
+        "ssa_G": 32.936689695064075,
+        "signed_diff_cdc_minus_ssa": -0.20841675016996675,
+        "abs_diff": 0.20841675016996675
+      },
+      {
+        "year": 2002,
+        "shared_dates": 365,
+        "cdc_W": 12201.459770114943,
+        "cdc_E": 8049.471153846154,
+        "cdc_G": 34.02862193946877,
+        "ssa_W": 12447.846743295018,
+        "ssa_E": 8177.163461538462,
+        "ssa_G": 34.308610716603994,
+        "signed_diff_cdc_minus_ssa": -0.2799887771352232,
+        "abs_diff": 0.2799887771352232
+      },
+      {
+        "year": 2003,
+        "shared_dates": 365,
+        "cdc_W": 12449.065134099617,
+        "cdc_E": 8084.076923076923,
+        "cdc_G": 35.06277912440526,
+        "ssa_W": 12682.597701149425,
+        "ssa_E": 8200.98076923077,
+        "ssa_G": 35.33674281501877,
+        "signed_diff_cdc_minus_ssa": -0.2739636906135132,
+        "abs_diff": 0.2739636906135132
+      }
+    ],
+    "shared_by_year": {
+      "2000": 366,
+      "2001": 365,
+      "2002": 365,
+      "2003": 365
+    },
+    "max_abs_diff_raw": 0.2799887771352232,
+    "min_abs_diff_raw": 0.16098403053619137,
+    "note": "CDC-SSA overlap 2000-2003 is calibration only; harmonized series uses SSA 2000-2014."
+  },
+  "sample": {
+    "fingerprint": "615e774ed21fc74a0f3c10f158c2a8737aa2a23e5a559e2e5461b9963ad3aa9e",
+    "fingerprint_definition": "SHA-256 hex of the 730 piece-sample date ids YYYY-MM-DD (all 365 dates of 2009 plus all 365 dates of 2014 from SSA rows), sorted ascending and joined by newline with no trailing newline",
+    "item_count": 730,
+    "ids_count": 730,
+    "ids_first_sorted": "2009-01-01",
+    "ids_last_sorted": "2014-12-31",
+    "years": {
+      "2009": 365,
+      "2014": 365
+    },
+    "source": "SSA only",
+    "n_by_dow_2009": [
+      52,
+      52,
+      52,
+      53,
+      52,
+      52,
+      52
+    ],
+    "n_by_dow_2014": [
+      52,
+      52,
+      53,
+      52,
+      52,
+      52,
+      52
+    ],
+    "weekday_dates": {
+      "2009": 261,
+      "2014": 261
+    },
+    "weekend_dates": {
+      "2009": 104,
+      "2014": 104
+    },
+    "totals": {
+      "2009": 4190991.0,
+      "2014": 4010532.0
+    },
+    "weekday_totals": {
+      "2009": 3370169.0,
+      "2014": 3191016.0
+    },
+    "weekend_totals": {
+      "2009": 820822.0,
+      "2014": 819516.0
+    },
+    "k_folds": 1,
+    "fold_value": 0
+  },
+  "downloads_note": "raw tables are small public FiveThirtyEight CSV tables; staged dependency copies with identical bytes/sha256 were used in this run; canonical URLs and jsDelivr mirrors are recorded as fallback routes for fresh runs"
+}

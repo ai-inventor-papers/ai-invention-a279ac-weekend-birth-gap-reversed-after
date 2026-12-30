@@ -1,0 +1,620 @@
+{
+  "toy_B": 20,
+  "seed": 12345,
+  "toy_cases": {
+    "T01_constant_by_dow_same_both_years": {
+      "point": {
+        "D_raw": 0.0,
+        "p_total_raw": 0.0,
+        "G_2009_raw": 43.16202090592334,
+        "G_2014_raw": 43.16202090592334
+      },
+      "bootstrap_D_max_abs": {
+        "day": 0.0,
+        "block": 0.0
+      },
+      "verdict": "uniform_weekday_fall"
+    },
+    "T02_TTh_lower_2014": {
+      "point": {
+        "D_raw": -11.666666666666659,
+        "p_total_raw": -12.522468544038345,
+        "p_TTh_raw": -19.999999999999996,
+        "p_MonFri_raw": -8.333333333333337,
+        "e_d_raw": {
+          "1": 4.189135210705011,
+          "2": -7.477531455961655,
+          "3": -7.477531455961655,
+          "4": -7.477531455961655,
+          "5": 4.189135210705011,
+          "6": 12.522468544038345,
+          "7": 12.522468544038345
+        }
+      },
+      "bootstrap_D": {
+        "day_min_raw": -11.666666666666659,
+        "day_max_raw": -11.666666666666659,
+        "block_min_raw": -11.666666666666659,
+        "block_max_raw": -11.666666666666659
+      },
+      "verdict": "weekday_specific_fall"
+    },
+    "T03_uniform_weekday_fall": {
+      "point": {
+        "D_raw": 0.0,
+        "p_TTh_raw": -19.999999999999996,
+        "p_MonFri_raw": -19.999999999999996,
+        "p_total_raw": -16.884361893349308
+      },
+      "bootstrap_D_max_abs": {
+        "day": 0.0,
+        "block": 0.0
+      },
+      "verdict": "uniform_weekday_fall"
+    },
+    "T04_composition_swap_distinct_TTh": {
+      "point": {
+        "D_raw": -0.05787037037036091,
+        "p_TTh_raw": -0.05787037037036091,
+        "p_MonFri_raw": 0.0
+      },
+      "trimmed_D_raw": 0.0,
+      "bootstrap_D": {
+        "day_raw": -0.05787037037036091,
+        "block_raw": 0.0
+      },
+      "verdict": "cannot_tell"
+    }
+  },
+  "verdict_branch_cases": [
+    {
+      "name": "case01_both_below_D_le_minus1",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -2.5,
+        "day_hi": -1.5,
+        "block_lo": -3.0,
+        "block_hi": -1.0
+      },
+      "expected_label": "weekday_specific_fall",
+      "applied_label": "weekday_specific_fall",
+      "match": true,
+      "clause_id": "clause_1",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": true,
+        "block_below_zero": true,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": true
+      },
+      "day_level_only_label": "weekday_specific_fall",
+      "block_level_only_label": "weekday_specific_fall"
+    },
+    {
+      "name": "case02_both_contain_zero",
+      "inputs": {
+        "D_point": -3.0,
+        "day_lo": -4.0,
+        "day_hi": 0.5,
+        "block_lo": -2.0,
+        "block_hi": 1.0
+      },
+      "expected_label": "uniform_weekday_fall",
+      "applied_label": "uniform_weekday_fall",
+      "match": true,
+      "clause_id": "clause_2",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": false,
+        "block_below_zero": false,
+        "day_contains_zero": true,
+        "block_contains_zero": true,
+        "day_excludes_zero": false,
+        "block_excludes_zero": false,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "uniform_weekday_fall"
+    },
+    {
+      "name": "case03_D_above_threshold_both_below",
+      "inputs": {
+        "D_point": -0.5,
+        "day_lo": -1.0,
+        "day_hi": -0.2,
+        "block_lo": -0.9,
+        "block_hi": -0.1
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3b",
+      "booleans": {
+        "d_le_minus1": false,
+        "day_below_zero": true,
+        "block_below_zero": true,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": true
+      },
+      "day_level_only_label": "cannot_tell",
+      "block_level_only_label": "cannot_tell"
+    },
+    {
+      "name": "case04_day_below_block_contains",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -2.5,
+        "day_hi": -1.5,
+        "block_lo": -1.0,
+        "block_hi": 0.5
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": true,
+        "block_below_zero": false,
+        "day_contains_zero": false,
+        "block_contains_zero": true,
+        "day_excludes_zero": true,
+        "block_excludes_zero": false,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "weekday_specific_fall",
+      "block_level_only_label": "uniform_weekday_fall"
+    },
+    {
+      "name": "case05_day_contains_block_below",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -3.0,
+        "day_hi": 0.2,
+        "block_lo": -2.5,
+        "block_hi": -1.2
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": false,
+        "block_below_zero": true,
+        "day_contains_zero": true,
+        "block_contains_zero": false,
+        "day_excludes_zero": false,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "weekday_specific_fall"
+    },
+    {
+      "name": "case06_D_exact_minus1_both_below",
+      "inputs": {
+        "D_point": -1.0,
+        "day_lo": -1.5,
+        "day_hi": -0.6,
+        "block_lo": -1.4,
+        "block_hi": -0.7
+      },
+      "expected_label": "weekday_specific_fall",
+      "applied_label": "weekday_specific_fall",
+      "match": true,
+      "clause_id": "clause_1",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": true,
+        "block_below_zero": true,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": true
+      },
+      "day_level_only_label": "weekday_specific_fall",
+      "block_level_only_label": "weekday_specific_fall"
+    },
+    {
+      "name": "case07_day_hi_zero_boundary_block_below",
+      "inputs": {
+        "D_point": -1.0,
+        "day_lo": -1.8,
+        "day_hi": 0.0,
+        "block_lo": -1.4,
+        "block_hi": -0.7
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": false,
+        "block_below_zero": true,
+        "day_contains_zero": true,
+        "block_contains_zero": false,
+        "day_excludes_zero": false,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "weekday_specific_fall"
+    },
+    {
+      "name": "case08_D_positive_but_intervals_below",
+      "inputs": {
+        "D_point": 0.5,
+        "day_lo": -1.0,
+        "day_hi": -0.1,
+        "block_lo": -0.8,
+        "block_hi": -0.2
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3b",
+      "booleans": {
+        "d_le_minus1": false,
+        "day_below_zero": true,
+        "block_below_zero": true,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": true
+      },
+      "day_level_only_label": "cannot_tell",
+      "block_level_only_label": "cannot_tell"
+    },
+    {
+      "name": "case09_D_positive_both_above",
+      "inputs": {
+        "D_point": 0.5,
+        "day_lo": 0.1,
+        "day_hi": 0.8,
+        "block_lo": 0.2,
+        "block_hi": 0.9
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3b",
+      "booleans": {
+        "d_le_minus1": false,
+        "day_below_zero": false,
+        "block_below_zero": false,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": true,
+        "block_above_zero": true,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": true
+      },
+      "day_level_only_label": "cannot_tell",
+      "block_level_only_label": "cannot_tell"
+    },
+    {
+      "name": "case10_one_interval_above_other_below",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -2.5,
+        "day_hi": -1.5,
+        "block_lo": 0.2,
+        "block_hi": 0.9
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": true,
+        "block_below_zero": false,
+        "day_contains_zero": false,
+        "block_contains_zero": false,
+        "day_excludes_zero": true,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": true,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "weekday_specific_fall",
+      "block_level_only_label": "cannot_tell"
+    },
+    {
+      "name": "case11_day_contains_block_above",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -3.0,
+        "day_hi": 0.5,
+        "block_lo": 0.2,
+        "block_hi": 0.9
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": false,
+        "block_below_zero": false,
+        "day_contains_zero": true,
+        "block_contains_zero": false,
+        "day_excludes_zero": false,
+        "block_excludes_zero": true,
+        "day_above_zero": false,
+        "block_above_zero": true,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "cannot_tell"
+    },
+    {
+      "name": "case12_positive_D_both_contain_zero",
+      "inputs": {
+        "D_point": 0.5,
+        "day_lo": -0.5,
+        "day_hi": 0.8,
+        "block_lo": -0.3,
+        "block_hi": 1.0
+      },
+      "expected_label": "uniform_weekday_fall",
+      "applied_label": "uniform_weekday_fall",
+      "match": true,
+      "clause_id": "clause_2",
+      "booleans": {
+        "d_le_minus1": false,
+        "day_below_zero": false,
+        "block_below_zero": false,
+        "day_contains_zero": true,
+        "block_contains_zero": true,
+        "day_excludes_zero": false,
+        "block_excludes_zero": false,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "uniform_weekday_fall"
+    },
+    {
+      "name": "case13_both_contain_zero_D_below_minus1",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -3.0,
+        "day_hi": 0.0,
+        "block_lo": -1.5,
+        "block_hi": 0.5
+      },
+      "expected_label": "uniform_weekday_fall",
+      "applied_label": "uniform_weekday_fall",
+      "match": true,
+      "clause_id": "clause_2",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": false,
+        "block_below_zero": false,
+        "day_contains_zero": true,
+        "block_contains_zero": true,
+        "day_excludes_zero": false,
+        "block_excludes_zero": false,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": false,
+        "strata_agreement": true,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "uniform_weekday_fall",
+      "block_level_only_label": "uniform_weekday_fall"
+    },
+    {
+      "name": "case14_block_hi_exactly_zero_day_below",
+      "inputs": {
+        "D_point": -2.0,
+        "day_lo": -2.6,
+        "day_hi": -1.3,
+        "block_lo": -1.3,
+        "block_hi": 0.0
+      },
+      "expected_label": "cannot_tell",
+      "applied_label": "cannot_tell",
+      "match": true,
+      "clause_id": "clause_3a",
+      "booleans": {
+        "d_le_minus1": true,
+        "day_below_zero": true,
+        "block_below_zero": false,
+        "day_contains_zero": false,
+        "block_contains_zero": true,
+        "day_excludes_zero": true,
+        "block_excludes_zero": false,
+        "day_above_zero": false,
+        "block_above_zero": false,
+        "strata_disagree": true,
+        "strata_agreement": false,
+        "exclusion_same_sign": false
+      },
+      "day_level_only_label": "weekday_specific_fall",
+      "block_level_only_label": "uniform_weekday_fall"
+    }
+  ],
+  "toy_checks": [
+    {
+      "name": "toy01_p_d_zero",
+      "status": "PASS",
+      "value": "max|p_d|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy01_e_d_zero",
+      "status": "PASS",
+      "value": "max|e_d|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy01_D_zero",
+      "status": "PASS",
+      "value": "D=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy01_bootstrap_D_zero_both_strata",
+      "status": "PASS",
+      "value": "day max|D|=0.000e+00; block max|D|=0.000e+00",
+      "limit": "(B,7) draws collapse to zero"
+    },
+    {
+      "name": "toy01_verdict_uniform",
+      "status": "PASS",
+      "value": "uniform_weekday_fall",
+      "limit": "uniform_weekday_fall (interval [0,0] contains zero)"
+    },
+    {
+      "name": "toy02_p_d_expected",
+      "status": "PASS",
+      "value": "max|p_d - hand expected|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy02_e_d_expected",
+      "status": "PASS",
+      "value": "max|e_d - hand expected|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy02_D_expected",
+      "status": "PASS",
+      "value": "D=-11.6666666667 vs hand D=-11.6666666667",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy02_bootstrap_D_constant",
+      "status": "PASS",
+      "value": "day dev=7.105e-15, block dev=7.105e-15",
+      "limit": "<=1e-9 (constant-per-dow)"
+    },
+    {
+      "name": "toy02_verdict_weekday_specific",
+      "status": "PASS",
+      "value": "verdict=weekday_specific_fall D=-11.6667 hi_day=-11.67",
+      "limit": "weekday_specific_fall"
+    },
+    {
+      "name": "toy03_uniform_weekday_change",
+      "status": "PASS",
+      "value": "max|weekday p_d +20|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy03_D_zero",
+      "status": "PASS",
+      "value": "D=0.000e+00; day max|D|=0.000e+00; block max|D|=0.000e+00",
+      "limit": "<=1e-9 both strata"
+    },
+    {
+      "name": "toy03_verdict_uniform",
+      "status": "PASS",
+      "value": "uniform_weekday_fall",
+      "limit": "uniform_weekday_fall (both intervals [0,0])"
+    },
+    {
+      "name": "toy04_p_d_all_zero",
+      "status": "PASS",
+      "value": "max|p_d|=0.000e+00",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy04_composition_D_expected",
+      "status": "PASS",
+      "value": "D=-0.0578703704 vs hand D=-0.0578703704",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy04_day_bootstrap_constant",
+      "status": "PASS",
+      "value": "day dev=1.110e-14",
+      "limit": "<=1e-9"
+    },
+    {
+      "name": "toy04_block_bootstrap_trimmed_zero",
+      "status": "PASS",
+      "value": "block dev=0.000e+00",
+      "limit": "<=1e-9 (trimmed window all 52/dow)"
+    },
+    {
+      "name": "toy04_trimmed_D_diff",
+      "status": "PASS",
+      "value": "trimmed D=0.000e+00; trim-full=5.787e-02",
+      "limit": "trimmed D=0, trim-full=+0.05787"
+    },
+    {
+      "name": "toy04_verdict_cannot_tell_strata_disagree",
+      "status": "PASS",
+      "value": "verdict=cannot_tell clause=clause_3a",
+      "limit": "cannot_tell via strata disagree"
+    },
+    {
+      "name": "toy_verdict_branch_cases",
+      "status": "PASS",
+      "value": "14 cases, failures=0",
+      "limit": "all expected labels match the literal clause precedence"
+    }
+  ],
+  "all_pass": true,
+  "toy_check_recorder_summary": {
+    "PASS": 24,
+    "WARN": 0,
+    "SKIP": 0,
+    "FAIL": 0
+  }
+}

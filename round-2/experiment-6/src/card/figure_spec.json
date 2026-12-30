@@ -1,0 +1,39 @@
+{
+  "type": "forest",
+  "title": "Birth change from 2009 to 2014",
+  "aspect": "4:3",
+  "font_pt": 14,
+  "null_line": 0.0,
+  "xlabel": "Percent change",
+  "annotate": true,
+  "fmt": ".2f",
+  "error_label": "95% range from dates",
+  "categories": [
+    "All dates",
+    "Tuesday through Thursday",
+    "Monday and Friday",
+    "Difference"
+  ],
+  "series": [
+    {
+      "values": [
+        -4.305878967528209,
+        -6.569416745617341,
+        -3.2938013081544093,
+        -3.2756154374629314
+      ],
+      "low": [
+        -5.290270521928002,
+        -8.038901554510321,
+        -5.378558426144224,
+        -5.9434378505178636
+      ],
+      "high": [
+        -3.251664494085714,
+        -5.158461603000131,
+        -1.01428526654031,
+        -0.6775092183549383
+      ]
+    }
+  ]
+}

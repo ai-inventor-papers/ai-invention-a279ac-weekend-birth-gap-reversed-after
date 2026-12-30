@@ -1,0 +1,54 @@
+metric,computed_raw,reference_raw,abs_diff_raw,tolerance,status,note
+p_d_Monday,-3.143036888402891,-3.143,3.688840289139961e-05,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Monday,1.1628420791253182,1.16,0.0028420791253183086,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Tuesday,-6.152560931330282,-6.153,0.0004390686697179902,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Tuesday,-1.8466819638020722,-1.85,0.0033180361979279205,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Wednesday,-7.664412849236866,-7.664,0.0004128492368664638,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Wednesday,-3.3585338817086567,-3.36,0.0014661182913431325,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Thursday,-5.906144567966756,-5.906,0.00014456796675599293,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Thursday,-1.6002656004385463,-1.6,0.0002656004385461763,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Friday,-3.4411133951715804,-3.441,0.0001133951715805992,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Friday,0.864765572356629,0.86,0.004765572356629,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Saturday,-0.49400512538897706,-0.494,5.125388977067491e-06,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Saturday,3.8118738421392324,3.81,0.0018738421392323623,0.006,PASS,expected anchor rounded to 2 decimals
+p_d_Sunday,0.22226159642713264,0.222,0.00026159642713263764,0.0006,PASS,expected anchor rounded to 3 decimals
+e_d_Sunday,4.5281405639553425,4.53,0.0018594360446577696,0.006,PASS,expected anchor rounded to 2 decimals
+p_group_TTh,-6.569416745617341,-6.569,0.00041674561734073023,0.0006,PASS,expected anchor rounded to 3 decimals
+p_group_MonFri,-3.2938013081544093,-3.294,0.00019869184559073716,0.0006,PASS,expected anchor rounded to 3 decimals
+p_group_weekend,-0.15910879581687576,-0.159,0.00010879581687575635,0.0006,PASS,expected anchor rounded to 3 decimals
+p_group_weekday,-5.315846178633777,-5.316,0.00015382136622310583,0.0006,PASS,expected anchor rounded to 3 decimals
+D,-3.2756154374629314,-3.276,0.00038456253706842247,0.0006,PASS,expected D raw -3.276 (display -3.28)
+p_total,-4.305878967528209,-4.3059,2.103247179086054e-05,6e-05,PASS,expected rounded -4.31 (anchor -4.3059)
+k,0.9569412103247179,0.95694,1.2103247178929522e-06,6e-06,PASS,expected k rounded 0.95694
+W_2009,12912.524904214559,12912.5249042146,4.18367562815547e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+E_2009,7892.5192307692305,7892.5192307692,3.092281986027956e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+W_2014,12226.114942528735,12226.1149425287,3.456079866737127e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+E_2014,7879.961538461538,7879.9615384615,3.8198777474462986e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+G_2009,38.87702607107331,38.8770260711,2.6687985155149363e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+G_2014,35.54811503488351,35.5481150349,1.6491696896991925e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+delta,-3.328911036189801,-3.3289110362,1.0198952793416538e-11,1e-08,PASS,"unrounded dependency reference, tolerance 1e-8"
+C_E,0.09725202778577824,0.097,0.00025202778577823604,0.0006,PASS,descriptive decomposition context anchor only
+C_W,-3.4316230781321693,-3.432,0.0003769218678306707,0.0006,PASS,descriptive decomposition context anchor only
+interaction,0.005460014156589921,0.0055,3.998584341007895e-05,6e-05,PASS,descriptive decomposition context anchor only
+share_E,-0.029214366718880773,-0.0292,1.436671888077265e-05,6e-05,PASS,descriptive decomposition context anchor only
+share_W,1.0308545469751964,1.031,0.0001454530248035102,0.0006,PASS,descriptive decomposition context anchor only
+recovery,1.0016401802563157,1.0016,4.0180256315691665e-05,6e-05,PASS,descriptive decomposition context anchor only
+total_2010,4055975.0,4055975.0,0.0,0.0,PASS,integer total exactly 4055975
+W_2010,12496.697318007662,12496.7,0.002681992338693817,0.06,PASS,reference W2010 rounded 1 decimal
+E_2010,7637.8557692307695,7637.9,0.04423076923012559,0.06,PASS,reference E2010 rounded 1 decimal
+G_2010,38.881005317903735,38.8810053179,3.737454790098127e-12,1e-08,PASS,"2010 gap reference; 2009 fixed base is directed, not adjudicated"
+p_d_2010_Monday,0.43827611395179794,0.438,0.0002761139517979405,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Tuesday,-2.372675792834611,-2.373,0.00032420716538927863,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Wednesday,-4.688267832100912,-4.688,0.000267832100912635,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Thursday,-3.853678898038174,-3.854,0.00032110196182610906,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Friday,-0.10387092990409855,-0.104,0.00012907009590144847,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Saturday,3.355087412421218,3.355,8.741242121823589e-05,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_d_2010_Sunday,2.9611347715172047,2.961,0.00013477151720486802,0.0006,PASS,2010-anchor weekday change reference rounded 3 decimals
+p_TTh_2010,-3.637996259648424,-3.638,3.740351576020373e-06,0.0006,PASS,2010-anchor reference rounded 3 decimals; comparison only
+p_MonFri_2010,0.1515888619711525,0.152,0.0004111380288474853,0.0006,PASS,2010-anchor reference rounded 3 decimals; comparison only
+p_weekend_2010,3.1698133160106945,3.17,0.00018668398930543617,0.0006,PASS,2010-anchor reference rounded 3 decimals; comparison only
+p_weekday_2010,-2.1652310894096805,-2.165,0.00023108940968041836,0.0006,PASS,2010-anchor reference rounded 3 decimals; comparison only
+D_2010,-3.7895851216195764,-3.79,0.00041487838042364444,0.0006,PASS,2010-anchor reference rounded 3 decimals; comparison only
+gap_abs_diff_2009_vs_2010,0.003979246830425609,0.0039792468,3.04256090807864e-11,1e-08,PASS,2009 and 2010 gaps differ by only ~0.004 points; fixed base 2009 directed
+G_1994,26.63198279102083,26.632,1.720897916968056e-05,0.0006,PASS,annual harmonised series context anchor
+net_G_change_1994_2014,8.916132243862677,8.92,0.003867756137323042,0.006,PASS,dependency reports 8.92 (2-decimal rounding); raw 8.916132

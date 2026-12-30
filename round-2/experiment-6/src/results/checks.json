@@ -1,0 +1,1763 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-30T17:25:48Z",
+  "record_fields": [
+    "id",
+    "stage",
+    "name",
+    "status",
+    "value",
+    "limit",
+    "note"
+  ],
+  "run_mode": "full",
+  "B": 2000,
+  "seed": 12345,
+  "toy_B": 20,
+  "summary": {
+    "PASS": 185,
+    "WARN": 8,
+    "SKIP": 0,
+    "FAIL": 0
+  },
+  "total": 193,
+  "records": [
+    {
+      "id": "raw_cdc_bytes",
+      "stage": "stage1_provenance",
+      "name": "cdc raw file bytes",
+      "status": "PASS",
+      "value": "64494",
+      "limit": "==64494",
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    },
+    {
+      "id": "raw_cdc_sha256",
+      "stage": "stage1_provenance",
+      "name": "cdc raw file sha256",
+      "status": "PASS",
+      "value": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "limit": "==2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    },
+    {
+      "id": "raw_cdc_route",
+      "stage": "stage1_provenance",
+      "name": "cdc provenance route",
+      "status": "PASS",
+      "value": "staged_dependency_copy",
+      "limit": "staged copy or verified download",
+      "note": "canonical source https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv"
+    },
+    {
+      "id": "raw_ssa_bytes",
+      "stage": "stage1_provenance",
+      "name": "ssa raw file bytes",
+      "status": "PASS",
+      "value": "96748",
+      "limit": "==96748",
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    },
+    {
+      "id": "raw_ssa_sha256",
+      "stage": "stage1_provenance",
+      "name": "ssa raw file sha256",
+      "status": "PASS",
+      "value": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "limit": "==67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "note": "identical staged copies were present in dependency artifacts art_uKqdHV77qYfV and art_QX61q6tPYJST under data/"
+    },
+    {
+      "id": "raw_ssa_route",
+      "stage": "stage1_provenance",
+      "name": "ssa provenance route",
+      "status": "PASS",
+      "value": "staged_dependency_copy",
+      "limit": "staged copy or verified download",
+      "note": "canonical source https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+    },
+    {
+      "id": "raw_cdc_columns",
+      "stage": "stage2_raw_contract",
+      "name": "cdc raw CSV columns exact",
+      "status": "PASS",
+      "value": "['year', 'month', 'date_of_month', 'day_of_week', 'births']",
+      "limit": "['year', 'month', 'date_of_month', 'day_of_week', 'births']",
+      "note": ""
+    },
+    {
+      "id": "raw_cdc_rows",
+      "stage": "stage2_raw_contract",
+      "name": "cdc raw CSV data rows",
+      "status": "PASS",
+      "value": "3652",
+      "limit": "==3652",
+      "note": ""
+    },
+    {
+      "id": "raw_cdc_births_nonnegative_int",
+      "stage": "stage2_raw_contract",
+      "name": "cdc births non-negative integers",
+      "status": "PASS",
+      "value": "int_dtype_ok=True births_nonneg=True months_ok=True dow_range_ok=True",
+      "limit": "integers; births>=0; month 1..12; dow 1..7",
+      "note": ""
+    },
+    {
+      "id": "raw_cdc_invalid_dates",
+      "stage": "stage2_raw_contract",
+      "name": "cdc invalid calendar dates",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "raw_cdc_calendar_mismatches",
+      "stage": "stage2_raw_contract",
+      "name": "cdc day_of_week vs calendar mismatch count",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": "day_of_week 1=Monday verified against datetime.date.weekday()+1"
+    },
+    {
+      "id": "raw_cdc_duplicate_dates",
+      "stage": "stage2_raw_contract",
+      "name": "cdc duplicate date triples",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "raw_cdc_year_coverage",
+      "stage": "stage2_raw_contract",
+      "name": "cdc calendar coverage by year",
+      "status": "PASS",
+      "value": "per_year_dates={1994: 365, 1995: 365, 1996: 366, 1997: 365, 1998: 365, 1999: 365, 2000: 366, 2001: 365, 2002: 365, 2003: 365}, mismatched_dates={1994: 0, 1995: 0, 1996: 0, 1997: 0, 1998: 0, 1999: 0, 2000: 0, 2001: 0, 2002: 0, 2003: 0}, extra=0",
+      "limit": "every calendar date 1994-01-01..2003-12-31 once",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_columns",
+      "stage": "stage2_raw_contract",
+      "name": "ssa raw CSV columns exact",
+      "status": "PASS",
+      "value": "['year', 'month', 'date_of_month', 'day_of_week', 'births']",
+      "limit": "['year', 'month', 'date_of_month', 'day_of_week', 'births']",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_rows",
+      "stage": "stage2_raw_contract",
+      "name": "ssa raw CSV data rows",
+      "status": "PASS",
+      "value": "5479",
+      "limit": "==5479",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_births_nonnegative_int",
+      "stage": "stage2_raw_contract",
+      "name": "ssa births non-negative integers",
+      "status": "PASS",
+      "value": "int_dtype_ok=True births_nonneg=True months_ok=True dow_range_ok=True",
+      "limit": "integers; births>=0; month 1..12; dow 1..7",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_invalid_dates",
+      "stage": "stage2_raw_contract",
+      "name": "ssa invalid calendar dates",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_calendar_mismatches",
+      "stage": "stage2_raw_contract",
+      "name": "ssa day_of_week vs calendar mismatch count",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": "day_of_week 1=Monday verified against datetime.date.weekday()+1"
+    },
+    {
+      "id": "raw_ssa_duplicate_dates",
+      "stage": "stage2_raw_contract",
+      "name": "ssa duplicate date triples",
+      "status": "PASS",
+      "value": "0",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "raw_ssa_year_coverage",
+      "stage": "stage2_raw_contract",
+      "name": "ssa calendar coverage by year",
+      "status": "PASS",
+      "value": "per_year_dates={2000: 366, 2001: 365, 2002: 365, 2003: 365, 2004: 366, 2005: 365, 2006: 365, 2007: 365, 2008: 366, 2009: 365, 2010: 365, 2011: 365, 2012: 366, 2013: 365, 2014: 365}, mismatched_dates={2000: 0, 2001: 0, 2002: 0, 2003: 0, 2004: 0, 2005: 0, 2006: 0, 2007: 0, 2008: 0, 2009: 0, 2010: 0, 2011: 0, 2012: 0, 2013: 0, 2014: 0}, extra=0",
+      "limit": "every calendar date 2000-01-01..2014-12-31 once",
+      "note": ""
+    },
+    {
+      "id": "harmonized_cdc_part_rows",
+      "stage": "stage2_raw_contract",
+      "name": "CDC rows used in harmonized series (1994-1999)",
+      "status": "PASS",
+      "value": "2191",
+      "limit": "==2191",
+      "note": ""
+    },
+    {
+      "id": "harmonized_ssa_part_rows",
+      "stage": "stage2_raw_contract",
+      "name": "SSA rows used in harmonized series (2000-2014)",
+      "status": "PASS",
+      "value": "5479",
+      "limit": "==5479",
+      "note": ""
+    },
+    {
+      "id": "harmonized_rows",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series row count",
+      "status": "PASS",
+      "value": "7670",
+      "limit": "==7670",
+      "note": ""
+    },
+    {
+      "id": "harmonized_unique_dates",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series unique dates",
+      "status": "PASS",
+      "value": "7670",
+      "limit": "==7670",
+      "note": ""
+    },
+    {
+      "id": "harmonized_date_min",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series date minimum",
+      "status": "PASS",
+      "value": "1994-01-01",
+      "limit": "1994-01-01",
+      "note": ""
+    },
+    {
+      "id": "harmonized_date_max",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series date maximum",
+      "status": "PASS",
+      "value": "2014-12-31",
+      "limit": "2014-12-31",
+      "note": ""
+    },
+    {
+      "id": "harmonized_full_calendar_coverage",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series covers every date 1994-01-01..2014-12-31 once",
+      "status": "PASS",
+      "value": "rows=7670, expected_dates=7670, missing=0, extra=0",
+      "limit": "missing=0 extra=0",
+      "note": ""
+    },
+    {
+      "id": "harmonized_source_counts",
+      "stage": "stage2_raw_contract",
+      "name": "harmonized series source composition",
+      "status": "PASS",
+      "value": "CDC_NCHS=2191, SSA=5479",
+      "limit": "CDC_NCHS==2191, SSA==5479",
+      "note": ""
+    },
+    {
+      "id": "overlap_cdc_rows_2000_2003",
+      "stage": "stage2_raw_contract",
+      "name": "CDC overlap rows 2000-2003",
+      "status": "PASS",
+      "value": "1461",
+      "limit": "==1461",
+      "note": ""
+    },
+    {
+      "id": "overlap_ssa_rows_2000_2003",
+      "stage": "stage2_raw_contract",
+      "name": "SSA overlap rows 2000-2003",
+      "status": "PASS",
+      "value": "1461",
+      "limit": "==1461",
+      "note": ""
+    },
+    {
+      "id": "overlap_shared_dates",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-SSA shared dates 2000-2003",
+      "status": "PASS",
+      "value": "1461",
+      "limit": "==1461",
+      "note": ""
+    },
+    {
+      "id": "overlap_shared_by_year",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-SSA shared dates by year",
+      "status": "PASS",
+      "value": "{2000: 366, 2001: 365, 2002: 365, 2003: 365}",
+      "limit": "{2000:366,2001:365,2002:365,2003:365}",
+      "note": ""
+    },
+    {
+      "id": "overlap_gap_diff_2000",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-vs-SSA same-year gap difference 2000",
+      "status": "PASS",
+      "value": "|diff|=0.160984 pp (CDC 31.480831, SSA 31.641815; signed -0.160984)",
+      "limit": "0.16 <= |diff| <= 0.28 pp (protocol); anomaly band 0.10-0.35",
+      "note": "calibration only; overlap rows never enter harmonized series"
+    },
+    {
+      "id": "overlap_gap_diff_2001",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-vs-SSA same-year gap difference 2001",
+      "status": "PASS",
+      "value": "|diff|=0.208417 pp (CDC 32.728273, SSA 32.936690; signed -0.208417)",
+      "limit": "0.16 <= |diff| <= 0.28 pp (protocol); anomaly band 0.10-0.35",
+      "note": "calibration only; overlap rows never enter harmonized series"
+    },
+    {
+      "id": "overlap_gap_diff_2002",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-vs-SSA same-year gap difference 2002",
+      "status": "PASS",
+      "value": "|diff|=0.279989 pp (CDC 34.028622, SSA 34.308611; signed -0.279989)",
+      "limit": "0.16 <= |diff| <= 0.28 pp (protocol); anomaly band 0.10-0.35",
+      "note": "calibration only; overlap rows never enter harmonized series"
+    },
+    {
+      "id": "overlap_gap_diff_2003",
+      "stage": "stage2_raw_contract",
+      "name": "CDC-vs-SSA same-year gap difference 2003",
+      "status": "PASS",
+      "value": "|diff|=0.273964 pp (CDC 35.062779, SSA 35.336743; signed -0.273964)",
+      "limit": "0.16 <= |diff| <= 0.28 pp (protocol); anomaly band 0.10-0.35",
+      "note": "calibration only; overlap rows never enter harmonized series"
+    },
+    {
+      "id": "overlap_gap_diffs_all_within_protocol",
+      "stage": "stage2_raw_contract",
+      "name": "all four CDC-vs-SSA overlap gap differences within protocol band",
+      "status": "PASS",
+      "value": "min=0.160984, max=0.279989 pp",
+      "limit": "0.16..0.28 pp",
+      "note": ""
+    },
+    {
+      "id": "selected_years_source_ssa",
+      "stage": "stage2_raw_contract",
+      "name": "2009 and 2014 rows come from SSA (no CDC->SSA switch)",
+      "status": "PASS",
+      "value": "source_counts={'SSA': 730}",
+      "limit": "SSA only, 730 rows",
+      "note": ""
+    },
+    {
+      "id": "harmonized_fingerprint_sha256",
+      "stage": "stage2_raw_contract",
+      "name": "SHA-256 fingerprint of 7670 harmonised ISO date ids",
+      "status": "PASS",
+      "value": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+      "limit": "64 hexadecimal chars, SHA-256 of sorted newline-joined ids",
+      "note": "harmonised series fingerprint; sample fingerprint recorded below"
+    },
+    {
+      "id": "annual_series_rows",
+      "stage": "stage3_context",
+      "name": "annual gap series rows 1994-2014",
+      "status": "PASS",
+      "value": "21",
+      "limit": "==21",
+      "note": ""
+    },
+    {
+      "id": "sample_rows_730",
+      "stage": "stage2_sample_contract",
+      "name": "sample rows (2009 and 2014 SSA dates)",
+      "status": "PASS",
+      "value": "730",
+      "limit": "==730",
+      "note": ""
+    },
+    {
+      "id": "sample_year_2009_rows",
+      "stage": "stage2_sample_contract",
+      "name": "sample rows for 2009",
+      "status": "PASS",
+      "value": "365",
+      "limit": "==365",
+      "note": ""
+    },
+    {
+      "id": "sample_year_2014_rows",
+      "stage": "stage2_sample_contract",
+      "name": "sample rows for 2014",
+      "status": "PASS",
+      "value": "365",
+      "limit": "==365",
+      "note": ""
+    },
+    {
+      "id": "sample_source_all_ssa",
+      "stage": "stage2_sample_contract",
+      "name": "sample rows source is SSA only",
+      "status": "PASS",
+      "value": "{'SSA': 730}",
+      "limit": "only SSA, 730 rows",
+      "note": ""
+    },
+    {
+      "id": "sample_date_span",
+      "stage": "stage2_sample_contract",
+      "name": "sample date span 2009-01-01..2014-12-31",
+      "status": "PASS",
+      "value": "min=2009-01-01, max=2014-12-31",
+      "limit": "2009-01-01..2014-12-31",
+      "note": ""
+    },
+    {
+      "id": "sample_fingerprint_sha256",
+      "stage": "stage2_sample_contract",
+      "name": "SHA-256 fingerprint of sorted 730 sample ISO date ids",
+      "status": "PASS",
+      "value": "615e774ed21fc74a0f3c10f158c2a8737aa2a23e5a559e2e5461b9963ad3aa9e",
+      "limit": "64 hex chars, SHA-256 of sorted newline-joined ids",
+      "note": "sample_item_count=730; definition recorded as sample_fingerprint_definition"
+    },
+    {
+      "id": "sample_n_by_dow_2009",
+      "stage": "stage2_sample_contract",
+      "name": "2009 date counts by Monday-Sunday",
+      "status": "PASS",
+      "value": "[52, 52, 52, 53, 52, 52, 52]",
+      "limit": "[52,52,52,53,52,52,52]",
+      "note": ""
+    },
+    {
+      "id": "sample_n_by_dow_2014",
+      "stage": "stage2_sample_contract",
+      "name": "2014 date counts by Monday-Sunday",
+      "status": "PASS",
+      "value": "[52, 52, 53, 52, 52, 52, 52]",
+      "limit": "[52,52,53,52,52,52,52]",
+      "note": ""
+    },
+    {
+      "id": "sample_weekday_dates",
+      "stage": "stage2_sample_contract",
+      "name": "weekday date counts 261 each year and weekend 104 each year",
+      "status": "PASS",
+      "value": "2009 weekday=261 weekend=104; 2014 weekday=261 weekend=104",
+      "limit": "weekday=261, weekend=104 each year",
+      "note": ""
+    },
+    {
+      "id": "sample_group_date_counts",
+      "stage": "stage2_sample_contract",
+      "name": "TTh 157 and MonFri 104 dates each year",
+      "status": "PASS",
+      "value": "2009 TTh=157 MonFri=104; 2014 TTh=157 MonFri=104",
+      "limit": "TTh=157, MonFri=104 each year",
+      "note": ""
+    },
+    {
+      "id": "sample_total_births",
+      "stage": "stage2_sample_contract",
+      "name": "annual total births 2009 and 2014",
+      "status": "PASS",
+      "value": "2009=4190991; 2014=4010532",
+      "limit": "4190991; 4010532",
+      "note": ""
+    },
+    {
+      "id": "sample_weekday_weekend_totals",
+      "stage": "stage2_sample_contract",
+      "name": "weekday/weekend birth totals 2009 and 2014",
+      "status": "PASS",
+      "value": "2009 weekday=3370169 weekend=820822; 2014 weekday=3191016 weekend=819516",
+      "limit": "2009 3370169/820822; 2014 3191016/819516",
+      "note": ""
+    },
+    {
+      "id": "sample_fold_value_zero",
+      "stage": "stage2_sample_contract",
+      "name": "sample fold value for k=1",
+      "status": "PASS",
+      "value": "fold(first id 2009-01-01)=0; k_folds=1",
+      "limit": "int(SHA-256('<seed>:<id>'),16) mod 1 = 0",
+      "note": ""
+    },
+    {
+      "id": "sample_processing_order_hash_info",
+      "stage": "stage2_sample_contract",
+      "name": "sample deterministic processing order",
+      "status": "PASS",
+      "value": "first3=['2014-01-01', '2014-02-12', '2009-06-26']; last=2009-11-05",
+      "limit": "ascending SHA-256('<seed>:<item id>') (information; k_folds=1)",
+      "note": "order recorded for protocol audit; bootstrap draws use ascending calendar-date vals per dow"
+    },
+    {
+      "id": "block_drop_date_2009",
+      "stage": "stage2_raw_contract",
+      "name": "Dec 31 dropped from block layout 2009",
+      "status": "PASS",
+      "value": "drop=2009-12-31 dow=4 (Thursday)",
+      "limit": "drop 2009-12-31 dow=4 (Thursday)",
+      "note": ""
+    },
+    {
+      "id": "blocks_dow_once_2009",
+      "stage": "stage2_raw_contract",
+      "name": "52 seven-day blocks each contain dow 1..7 exactly once (2009)",
+      "status": "PASS",
+      "value": "52 blocks checked",
+      "limit": "each block: sorted dows == [1..7]",
+      "note": ""
+    },
+    {
+      "id": "trimmed_counts_2009",
+      "stage": "stage2_raw_contract",
+      "name": "trimmed window (Jan 1-Dec 30 2009) weekday counts",
+      "status": "PASS",
+      "value": "[52, 52, 52, 52, 52, 52, 52, 260, 104]",
+      "limit": "[52]*7; weekday 260, weekend 104, TTh 156, MonFri 104",
+      "note": ""
+    },
+    {
+      "id": "block_drop_date_2014",
+      "stage": "stage2_raw_contract",
+      "name": "Dec 31 dropped from block layout 2014",
+      "status": "PASS",
+      "value": "drop=2014-12-31 dow=3 (Wednesday)",
+      "limit": "drop 2014-12-31 dow=3 (Wednesday)",
+      "note": ""
+    },
+    {
+      "id": "blocks_dow_once_2014",
+      "stage": "stage2_raw_contract",
+      "name": "52 seven-day blocks each contain dow 1..7 exactly once (2014)",
+      "status": "PASS",
+      "value": "52 blocks checked",
+      "limit": "each block: sorted dows == [1..7]",
+      "note": ""
+    },
+    {
+      "id": "trimmed_counts_2014",
+      "stage": "stage2_raw_contract",
+      "name": "trimmed window (Jan 1-Dec 30 2014) weekday counts",
+      "status": "PASS",
+      "value": "[52, 52, 52, 52, 52, 52, 52, 260, 104]",
+      "limit": "[52]*7; weekday 260, weekend 104, TTh 156, MonFri 104",
+      "note": ""
+    },
+    {
+      "id": "reference_2010_year_rows",
+      "stage": "stage3_reference_anchors",
+      "name": "reference 2010 SSA rows present (365 dates)",
+      "status": "PASS",
+      "value": "365",
+      "limit": "==365",
+      "note": ""
+    },
+    {
+      "id": "anchor_p_d_monday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Monday",
+      "status": "PASS",
+      "value": "computed=-3.143036888, reference=-3.143, abs_diff=3.689e-05",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_monday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Monday",
+      "status": "PASS",
+      "value": "computed=1.162842079, reference=1.16, abs_diff=2.842e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_tuesday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Tuesday",
+      "status": "PASS",
+      "value": "computed=-6.152560931, reference=-6.153, abs_diff=4.391e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_tuesday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Tuesday",
+      "status": "PASS",
+      "value": "computed=-1.846681964, reference=-1.85, abs_diff=3.318e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_wednesday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Wednesday",
+      "status": "PASS",
+      "value": "computed=-7.664412849, reference=-7.664, abs_diff=4.128e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_wednesday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Wednesday",
+      "status": "PASS",
+      "value": "computed=-3.358533882, reference=-3.36, abs_diff=1.466e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_thursday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Thursday",
+      "status": "PASS",
+      "value": "computed=-5.906144568, reference=-5.906, abs_diff=1.446e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_thursday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Thursday",
+      "status": "PASS",
+      "value": "computed=-1.6002656, reference=-1.6, abs_diff=2.656e-04",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_friday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Friday",
+      "status": "PASS",
+      "value": "computed=-3.441113395, reference=-3.441, abs_diff=1.134e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_friday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Friday",
+      "status": "PASS",
+      "value": "computed=0.8647655724, reference=0.86, abs_diff=4.766e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_saturday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Saturday",
+      "status": "PASS",
+      "value": "computed=-0.4940051254, reference=-0.494, abs_diff=5.125e-06",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_saturday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Saturday",
+      "status": "PASS",
+      "value": "computed=3.811873842, reference=3.81, abs_diff=1.874e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_d_sunday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_d Sunday",
+      "status": "PASS",
+      "value": "computed=0.2222615964, reference=0.222, abs_diff=2.616e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_e_d_sunday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor e_d Sunday",
+      "status": "PASS",
+      "value": "computed=4.528140564, reference=4.53, abs_diff=1.859e-03",
+      "limit": "<= 6.000e-03",
+      "note": "expected anchor rounded to 2 decimals"
+    },
+    {
+      "id": "anchor_p_group_tth",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_group TTh",
+      "status": "PASS",
+      "value": "computed=-6.569416746, reference=-6.569, abs_diff=4.167e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_p_group_monfri",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_group MonFri",
+      "status": "PASS",
+      "value": "computed=-3.293801308, reference=-3.294, abs_diff=1.987e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_p_group_weekend",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_group weekend",
+      "status": "PASS",
+      "value": "computed=-0.1591087958, reference=-0.159, abs_diff=1.088e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_p_group_weekday",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_group weekday",
+      "status": "PASS",
+      "value": "computed=-5.315846179, reference=-5.316, abs_diff=1.538e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected anchor rounded to 3 decimals"
+    },
+    {
+      "id": "anchor_D",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor contrast D",
+      "status": "PASS",
+      "value": "computed=-3.275615437, reference=-3.276, abs_diff=3.846e-04",
+      "limit": "<= 6.000e-04",
+      "note": "expected D raw -3.276 (display -3.28)"
+    },
+    {
+      "id": "anchor_p_total",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor p_total",
+      "status": "PASS",
+      "value": "computed=-4.305878968, reference=-4.3059, abs_diff=2.103e-05",
+      "limit": "<= 6.000e-05",
+      "note": "expected rounded -4.31 (anchor -4.3059)"
+    },
+    {
+      "id": "anchor_k",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor scaling factor k",
+      "status": "PASS",
+      "value": "computed=0.9569412103, reference=0.95694, abs_diff=1.210e-06",
+      "limit": "<= 6.000e-06",
+      "note": "expected k rounded 0.95694"
+    },
+    {
+      "id": "anchor_w_2009",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor W_2009",
+      "status": "PASS",
+      "value": "computed=12912.5249, reference=12912.5249, abs_diff=4.184e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_e_2009",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor E_2009",
+      "status": "PASS",
+      "value": "computed=7892.519231, reference=7892.519231, abs_diff=3.092e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_w_2014",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor W_2014",
+      "status": "PASS",
+      "value": "computed=12226.11494, reference=12226.11494, abs_diff=3.456e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_e_2014",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor E_2014",
+      "status": "PASS",
+      "value": "computed=7879.961538, reference=7879.961538, abs_diff=3.820e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_g_2009",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor G_2009",
+      "status": "PASS",
+      "value": "computed=38.87702607, reference=38.87702607, abs_diff=2.669e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_g_2014",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor G_2014",
+      "status": "PASS",
+      "value": "computed=35.54811503, reference=35.54811503, abs_diff=1.649e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_delta",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor delta",
+      "status": "PASS",
+      "value": "computed=-3.328911036, reference=-3.328911036, abs_diff=1.020e-11",
+      "limit": "<= 1.000e-08",
+      "note": "unrounded dependency reference, tolerance 1e-8"
+    },
+    {
+      "id": "anchor_c_e",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition C_E",
+      "status": "PASS",
+      "value": "computed=0.09725202779, reference=0.097, abs_diff=2.520e-04",
+      "limit": "<= 6.000e-04",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_c_w",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition C_W",
+      "status": "PASS",
+      "value": "computed=-3.431623078, reference=-3.432, abs_diff=3.769e-04",
+      "limit": "<= 6.000e-04",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_interaction",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition interaction",
+      "status": "PASS",
+      "value": "computed=0.005460014157, reference=0.0055, abs_diff=3.999e-05",
+      "limit": "<= 6.000e-05",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_share_e",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition share_E",
+      "status": "PASS",
+      "value": "computed=-0.02921436672, reference=-0.0292, abs_diff=1.437e-05",
+      "limit": "<= 6.000e-05",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_share_w",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition share_W",
+      "status": "PASS",
+      "value": "computed=1.030854547, reference=1.031, abs_diff=1.455e-04",
+      "limit": "<= 6.000e-04",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_recovery",
+      "stage": "stage3_reference_anchors",
+      "name": "anchor decomposition recovery",
+      "status": "PASS",
+      "value": "computed=1.00164018, reference=1.0016, abs_diff=4.018e-05",
+      "limit": "<= 6.000e-05",
+      "note": "descriptive decomposition context anchor only"
+    },
+    {
+      "id": "anchor_2010_total",
+      "stage": "stage3_reference_anchors",
+      "name": "2010 total births",
+      "status": "PASS",
+      "value": "computed=4055975, reference=4055975, abs_diff=0.000e+00",
+      "limit": "<= 0.000e+00",
+      "note": "integer total exactly 4055975"
+    },
+    {
+      "id": "anchor_2010_W",
+      "stage": "stage3_reference_anchors",
+      "name": "2010 weekday mean W",
+      "status": "PASS",
+      "value": "computed=12496.69732, reference=12496.7, abs_diff=2.682e-03",
+      "limit": "<= 6.000e-02",
+      "note": "reference W2010 rounded 1 decimal"
+    },
+    {
+      "id": "anchor_2010_E",
+      "stage": "stage3_reference_anchors",
+      "name": "2010 weekend mean E",
+      "status": "PASS",
+      "value": "computed=7637.855769, reference=7637.9, abs_diff=4.423e-02",
+      "limit": "<= 6.000e-02",
+      "note": "reference E2010 rounded 1 decimal"
+    },
+    {
+      "id": "anchor_2010_G",
+      "stage": "stage3_reference_anchors",
+      "name": "2010 gap G",
+      "status": "PASS",
+      "value": "computed=38.88100532, reference=38.88100532, abs_diff=3.737e-12",
+      "limit": "<= 1.000e-08",
+      "note": "2010 gap reference; 2009 fixed base is directed, not adjudicated"
+    },
+    {
+      "id": "anchor_2010_p_d_monday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Monday",
+      "status": "PASS",
+      "value": "computed=0.438276114, reference=0.438, abs_diff=2.761e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_tuesday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Tuesday",
+      "status": "PASS",
+      "value": "computed=-2.372675793, reference=-2.373, abs_diff=3.242e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_wednesday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Wednesday",
+      "status": "PASS",
+      "value": "computed=-4.688267832, reference=-4.688, abs_diff=2.678e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_thursday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Thursday",
+      "status": "PASS",
+      "value": "computed=-3.853678898, reference=-3.854, abs_diff=3.211e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_friday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Friday",
+      "status": "PASS",
+      "value": "computed=-0.1038709299, reference=-0.104, abs_diff=1.291e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_saturday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Saturday",
+      "status": "PASS",
+      "value": "computed=3.355087412, reference=3.355, abs_diff=8.741e-05",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_2010_p_d_sunday",
+      "stage": "stage3_reference_anchors",
+      "name": "2010->2014 p_d Sunday",
+      "status": "PASS",
+      "value": "computed=2.961134772, reference=2.961, abs_diff=1.348e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor weekday change reference rounded 3 decimals"
+    },
+    {
+      "id": "anchor_p_tth_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2010-anchor p_TTh_2010",
+      "status": "PASS",
+      "value": "computed=-3.63799626, reference=-3.638, abs_diff=3.740e-06",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor reference rounded 3 decimals; comparison only"
+    },
+    {
+      "id": "anchor_p_monfri_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2010-anchor p_MonFri_2010",
+      "status": "PASS",
+      "value": "computed=0.151588862, reference=0.152, abs_diff=4.111e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor reference rounded 3 decimals; comparison only"
+    },
+    {
+      "id": "anchor_p_weekend_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2010-anchor p_weekend_2010",
+      "status": "PASS",
+      "value": "computed=3.169813316, reference=3.17, abs_diff=1.867e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor reference rounded 3 decimals; comparison only"
+    },
+    {
+      "id": "anchor_p_weekday_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2010-anchor p_weekday_2010",
+      "status": "PASS",
+      "value": "computed=-2.165231089, reference=-2.165, abs_diff=2.311e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor reference rounded 3 decimals; comparison only"
+    },
+    {
+      "id": "anchor_d_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2010-anchor D_2010",
+      "status": "PASS",
+      "value": "computed=-3.789585122, reference=-3.79, abs_diff=4.149e-04",
+      "limit": "<= 6.000e-04",
+      "note": "2010-anchor reference rounded 3 decimals; comparison only"
+    },
+    {
+      "id": "anchor_gap_tie_2009_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "2009-2010 gap tie difference",
+      "status": "PASS",
+      "value": "computed=0.00397924683, reference=0.0039792468, abs_diff=3.043e-11",
+      "limit": "<= 1.000e-08",
+      "note": "2009 and 2010 gaps differ by only ~0.004 points; fixed base 2009 directed"
+    },
+    {
+      "id": "anchor_G1994",
+      "stage": "stage3_reference_anchors",
+      "name": "1994 gap G",
+      "status": "PASS",
+      "value": "computed=26.63198279, reference=26.632, abs_diff=1.721e-05",
+      "limit": "<= 6.000e-04",
+      "note": "annual harmonised series context anchor"
+    },
+    {
+      "id": "anchor_net_1994_2014",
+      "stage": "stage3_reference_anchors",
+      "name": "1994-2014 net gap change",
+      "status": "PASS",
+      "value": "computed=8.916132244, reference=8.92, abs_diff=3.868e-03",
+      "limit": "<= 6.000e-03",
+      "note": "dependency reports 8.92 (2-decimal rounding); raw 8.916132"
+    },
+    {
+      "id": "annual_gap_matches_piece_2009",
+      "stage": "stage3_reference_anchors",
+      "name": "annual gap series G matches 2009 point gap",
+      "status": "PASS",
+      "value": "abs_diff=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "annual G and point G computed by same formula"
+    },
+    {
+      "id": "annual_gap_matches_piece_2014",
+      "stage": "stage3_reference_anchors",
+      "name": "annual gap series G matches 2014 point gap",
+      "status": "PASS",
+      "value": "abs_diff=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "annual G and point G computed by same formula"
+    },
+    {
+      "id": "annual_gap_matches_piece_2010",
+      "stage": "stage3_reference_anchors",
+      "name": "annual gap series G matches 2010 point gap",
+      "status": "PASS",
+      "value": "abs_diff=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "annual G and point G computed by same formula"
+    },
+    {
+      "id": "identity_naive_birth_weighted_2009_shares",
+      "stage": "stage3_point_estimates",
+      "name": "naive birth-weighted p_d identity using 2009 birth shares",
+      "status": "WARN",
+      "value": "residual=-0.001355801 pp (weighted_p_d=-4.307234768, p_total=-4.305878968)",
+      "limit": "<=1e-9 pp for the strict naive identity",
+      "note": "strict naive identity does not hold by 0.001356 pp because Wed 52->53 and Thu 53->52 date-count swap changes weights; anticipated deviation"
+    },
+    {
+      "id": "identity_naive_birth_weighted_2014_shares",
+      "stage": "stage3_point_estimates",
+      "name": "naive birth-weighted p_d identity using 2014 birth shares",
+      "status": "WARN",
+      "value": "residual=0.061837720 pp (weighted_p_d=-4.244041247, p_total=-4.305878968)",
+      "limit": "<=1e-9 pp for the strict naive identity",
+      "note": "2014-weighting is not the total-change identity; reported as diagnostic only"
+    },
+    {
+      "id": "identity_corrected_calendar_count_factors",
+      "stage": "stage3_point_estimates",
+      "name": "corrected weighted p_d identity retaining n14/n09 factors",
+      "status": "PASS",
+      "value": "residual=5.329e-15 pp (corrected=-4.305878967528, p_total=-4.305878967528)",
+      "limit": "<=1e-9 pp",
+      "note": "exact algebra: p_total=100*sum_d (b09_d/total09)*[(n14_d/n09_d)*(1+p_d/100)-1]"
+    },
+    {
+      "id": "uniform_baseline_p_d_equals_p_total",
+      "stage": "stage3_uniform_baseline",
+      "name": "uniform baseline predicted p_d equals p_total for every weekday",
+      "status": "PASS",
+      "value": "max_abs_diff=5.329e-15",
+      "limit": "<=1e-9 pp",
+      "note": "scaling every date by k=total2014/total2009 leaves p_d=p_total"
+    },
+    {
+      "id": "uniform_baseline_e_d_zero",
+      "stage": "stage3_uniform_baseline",
+      "name": "uniform baseline predicted e_d zero for every weekday",
+      "status": "PASS",
+      "value": "max_abs=5.329e-15",
+      "limit": "<=1e-9 points",
+      "note": "e_d*=p_d-p_total=0 under uniform scaling"
+    },
+    {
+      "id": "uniform_baseline_predicted_D_zero",
+      "stage": "stage3_uniform_baseline",
+      "name": "uniform baseline predicted D zero",
+      "status": "PASS",
+      "value": "predicted_D=0.000e+00",
+      "limit": "|D*|<=1e-9 points",
+      "note": "TTh and MonFri both scale by k -> equal percent change -> D*=0"
+    },
+    {
+      "id": "uniform_baseline_predicted_delta_zero",
+      "stage": "stage3_uniform_baseline",
+      "name": "uniform baseline predicted gap change delta zero",
+      "status": "PASS",
+      "value": "predicted_delta=0.000e+00",
+      "limit": "|delta*|<=1e-9 points",
+      "note": "uniform scaling leaves G unchanged -> delta*=0"
+    },
+    {
+      "id": "uniform_baseline_predicted_G2014_equals_G2009",
+      "stage": "stage3_uniform_baseline",
+      "name": "uniform baseline predicted G2014 equals G2009",
+      "status": "PASS",
+      "value": "abs_diff=0.000e+00",
+      "limit": "<=1e-9 pp",
+      "note": "ratio G invariant under scaling W and E by k"
+    },
+    {
+      "id": "uniform_baseline_observed_residuals",
+      "stage": "stage3_uniform_baseline",
+      "name": "observed vs uniform baseline residuals recorded",
+      "status": "PASS",
+      "value": "observed D=-3.28 vs predicted 0.00 (residual -3.28); observed delta=-3.33 vs predicted 0.00 (residual -3.33); observed G2014=35.55 vs predicted 38.88 (residual -3.33)",
+      "limit": "descriptive comparison; uniform baseline does not reproduce observed contrast or gap fall",
+      "note": "baseline method computed for comparison, never used as verdict"
+    },
+    {
+      "id": "trimmed_window_D_shift",
+      "stage": "stage3_trimmed_diagnostics",
+      "name": "trimmed-window D shift from Dec 31 drop",
+      "status": "WARN",
+      "value": "max_abs_D_diff=0.052663 pp",
+      "limit": "<=0.05 pp diagnostic tolerance",
+      "note": "soft diagnostic; block strata deliberately drop Dec 31 per shared protocol"
+    },
+    {
+      "id": "trimmed_window_e_d_shift",
+      "stage": "stage3_trimmed_diagnostics",
+      "name": "trimmed-window e_d shift from Dec 31 drop",
+      "status": "WARN",
+      "value": "max_abs_e_d_diff=0.158691 pp",
+      "limit": "<=0.1 pp diagnostic tolerance",
+      "note": "soft diagnostic only"
+    },
+    {
+      "id": "trimmed_window_group_shift",
+      "stage": "stage3_trimmed_diagnostics",
+      "name": "trimmed-window group p shift from Dec 31 drop",
+      "status": "WARN",
+      "value": "max_abs_group_diff=0.052663 pp",
+      "limit": "<=0.05 pp diagnostic tolerance",
+      "note": "soft diagnostic only"
+    },
+    {
+      "id": "toy_check_00",
+      "stage": "stage6_toy_tests",
+      "name": "toy01_p_d_zero",
+      "status": "PASS",
+      "value": "max|p_d|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_01",
+      "stage": "stage6_toy_tests",
+      "name": "toy01_e_d_zero",
+      "status": "PASS",
+      "value": "max|e_d|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_02",
+      "stage": "stage6_toy_tests",
+      "name": "toy01_D_zero",
+      "status": "PASS",
+      "value": "D=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_03",
+      "stage": "stage6_toy_tests",
+      "name": "toy01_bootstrap_D_zero_both_strata",
+      "status": "PASS",
+      "value": "day max|D|=0.000e+00; block max|D|=0.000e+00",
+      "limit": "(B,7) draws collapse to zero",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_04",
+      "stage": "stage6_toy_tests",
+      "name": "toy01_verdict_uniform",
+      "status": "PASS",
+      "value": "uniform_weekday_fall",
+      "limit": "uniform_weekday_fall (interval [0,0] contains zero)",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_05",
+      "stage": "stage6_toy_tests",
+      "name": "toy02_p_d_expected",
+      "status": "PASS",
+      "value": "max|p_d - hand expected|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_06",
+      "stage": "stage6_toy_tests",
+      "name": "toy02_e_d_expected",
+      "status": "PASS",
+      "value": "max|e_d - hand expected|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_07",
+      "stage": "stage6_toy_tests",
+      "name": "toy02_D_expected",
+      "status": "PASS",
+      "value": "D=-11.6666666667 vs hand D=-11.6666666667",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_08",
+      "stage": "stage6_toy_tests",
+      "name": "toy02_bootstrap_D_constant",
+      "status": "PASS",
+      "value": "day dev=7.105e-15, block dev=7.105e-15",
+      "limit": "<=1e-9 (constant-per-dow)",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_09",
+      "stage": "stage6_toy_tests",
+      "name": "toy02_verdict_weekday_specific",
+      "status": "PASS",
+      "value": "verdict=weekday_specific_fall D=-11.6667 hi_day=-11.67",
+      "limit": "weekday_specific_fall",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_10",
+      "stage": "stage6_toy_tests",
+      "name": "toy03_uniform_weekday_change",
+      "status": "PASS",
+      "value": "max|weekday p_d +20|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_11",
+      "stage": "stage6_toy_tests",
+      "name": "toy03_D_zero",
+      "status": "PASS",
+      "value": "D=0.000e+00; day max|D|=0.000e+00; block max|D|=0.000e+00",
+      "limit": "<=1e-9 both strata",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_12",
+      "stage": "stage6_toy_tests",
+      "name": "toy03_verdict_uniform",
+      "status": "PASS",
+      "value": "uniform_weekday_fall",
+      "limit": "uniform_weekday_fall (both intervals [0,0])",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_13",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_p_d_all_zero",
+      "status": "PASS",
+      "value": "max|p_d|=0.000e+00",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_14",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_composition_D_expected",
+      "status": "PASS",
+      "value": "D=-0.0578703704 vs hand D=-0.0578703704",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_15",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_day_bootstrap_constant",
+      "status": "PASS",
+      "value": "day dev=1.110e-14",
+      "limit": "<=1e-9",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_16",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_block_bootstrap_trimmed_zero",
+      "status": "PASS",
+      "value": "block dev=0.000e+00",
+      "limit": "<=1e-9 (trimmed window all 52/dow)",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_17",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_trimmed_D_diff",
+      "status": "PASS",
+      "value": "trimmed D=0.000e+00; trim-full=5.787e-02",
+      "limit": "trimmed D=0, trim-full=+0.05787",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_18",
+      "stage": "stage6_toy_tests",
+      "name": "toy04_verdict_cannot_tell_strata_disagree",
+      "status": "PASS",
+      "value": "verdict=cannot_tell clause=clause_3a",
+      "limit": "cannot_tell via strata disagree",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_check_19",
+      "stage": "stage6_toy_tests",
+      "name": "toy_verdict_branch_cases",
+      "status": "PASS",
+      "value": "14 cases, failures=0",
+      "limit": "all expected labels match the literal clause precedence",
+      "note": "toy unit/formula/bootstrap/verdict-branch check; details in results/toy_unit_tests.json"
+    },
+    {
+      "id": "toy_unit_tests_all_pass",
+      "stage": "stage6_toy_tests",
+      "name": "all toy checks PASS",
+      "status": "PASS",
+      "value": "checks=20, all_pass=True",
+      "limit": "every toy check PASS",
+      "note": "toy formulas, bootstrap shapes and verdict branch precedence"
+    },
+    {
+      "id": "bootstrap_B_run_mode_contract",
+      "stage": "stage5_bootstrap",
+      "name": "bootstrap B for run mode",
+      "status": "PASS",
+      "value": "2000",
+      "limit": "==2000 (full)",
+      "note": "full protocol B=2000"
+    },
+    {
+      "id": "bootstrap_seed_protocol",
+      "stage": "stage5_bootstrap",
+      "name": "bootstrap RNG seed",
+      "status": "PASS",
+      "value": "12345",
+      "limit": "==12345",
+      "note": "fresh numpy.random.default_rng(seed) per stratum"
+    },
+    {
+      "id": "bootstrap_day_draw_shape",
+      "stage": "stage5_bootstrap",
+      "name": "day-level resampled dow means shape (B,7) per year",
+      "status": "PASS",
+      "value": "2009=(2000, 7), 2014=(2000, 7)",
+      "limit": "(B,7) with B=2000",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_block_draw_shape",
+      "stage": "stage5_bootstrap",
+      "name": "seven-day-block resampled dow means shape (B,7) per year",
+      "status": "PASS",
+      "value": "2009=(2000, 7), 2014=(2000, 7)",
+      "limit": "(B,7) with B=2000",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_draw_count_day_D",
+      "stage": "stage5_bootstrap",
+      "name": "day-level D summary n_draws equals B",
+      "status": "PASS",
+      "value": "2000",
+      "limit": "==2000",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_draw_count_block_D",
+      "stage": "stage5_bootstrap",
+      "name": "seven-day-block D summary n_draws equals B",
+      "status": "PASS",
+      "value": "2000",
+      "limit": "==2000",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_summaries_finite_ordered",
+      "stage": "stage5_bootstrap",
+      "name": "all day/block summaries finite with ordered quantiles",
+      "status": "PASS",
+      "value": "nan_day=0, nan_block=0, bad=[]",
+      "limit": "nan/inf counts 0; lo<=median<=hi for every summary",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_day_nan_inf_zero",
+      "stage": "stage5_bootstrap",
+      "name": "day-level summaries contain zero NaN/Inf draws",
+      "status": "PASS",
+      "value": "0 (summed over 29 summaries)",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_block_nan_inf_zero",
+      "stage": "stage5_bootstrap",
+      "name": "seven-day-block summaries contain zero NaN/Inf draws",
+      "status": "PASS",
+      "value": "0 (summed over 29 summaries)",
+      "limit": "==0",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_se_ddof1_day_D",
+      "stage": "stage5_bootstrap",
+      "name": "day-level D SE uses sample SD ddof=1",
+      "status": "PASS",
+      "value": "SE=1.346866 vs np.std(ddof=1)=1.346866",
+      "limit": "<=1e-12 (SE definition np.std(draws, ddof=1))",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_se_ddof1_block_D",
+      "stage": "stage5_bootstrap",
+      "name": "seven-day-block D SE uses sample SD ddof=1",
+      "status": "PASS",
+      "value": "SE=1.006513 vs np.std(ddof=1)=1.006513",
+      "limit": "<=1e-12 (SE definition np.std(draws, ddof=1))",
+      "note": ""
+    },
+    {
+      "id": "bootstrap_D_point_in_day_interval",
+      "stage": "stage5_bootstrap",
+      "name": "point D within day-level percentile interval (diagnostic)",
+      "status": "PASS",
+      "value": "D_point=-3.2756, day CI=[-5.94, -0.68], median=-3.31",
+      "limit": "point_in_interval True (diagnostic; point estimate reported separately from median)",
+      "note": "soft diagnostic; percentile interval need not contain the point estimate"
+    },
+    {
+      "id": "bootstrap_D_point_in_block_interval",
+      "stage": "stage5_bootstrap",
+      "name": "point D within seven-day-block percentile interval (diagnostic)",
+      "status": "PASS",
+      "value": "D_point=-3.2756, block CI=[-5.37, -1.48], median=-3.32",
+      "limit": "point_in_interval True (diagnostic; point estimate reported separately from median)",
+      "note": "soft diagnostic; percentile interval need not contain the point estimate"
+    },
+    {
+      "id": "bootstrap_percentile_se_protocol_info",
+      "stage": "stage5_bootstrap",
+      "name": "bootstrap percentile/SE method recorded",
+      "status": "PASS",
+      "value": "95% intervals 2.5th/97.5th percentiles (numpy.percentile linear interpolation); SE ddof=1; point estimates separate from medians; B=2000; seed=12345",
+      "limit": "protocol",
+      "note": "day level has 261 weekday/104 weekend dates; block level has 260/104 (52 per dow) after Dec 31 drop"
+    },
+    {
+      "id": "year_means_row_count",
+      "stage": "stage4_tables",
+      "name": "year means table rows (2009, 2014)",
+      "status": "PASS",
+      "value": "2",
+      "limit": "==2",
+      "note": ""
+    },
+    {
+      "id": "weekday_changes_row_count",
+      "stage": "stage4_tables",
+      "name": "weekday changes table rows Monday-Sunday",
+      "status": "PASS",
+      "value": "7",
+      "limit": "==7",
+      "note": ""
+    },
+    {
+      "id": "group_changes_row_count",
+      "stage": "stage4_tables",
+      "name": "group changes table rows (TTh, MonFri, weekend, weekday)",
+      "status": "PASS",
+      "value": "4",
+      "limit": "==4",
+      "note": ""
+    },
+    {
+      "id": "observed_verdict_expected_weekday_specific_fall",
+      "stage": "stage6_verdict",
+      "name": "observed effective verdict matches the expected plan direction",
+      "status": "PASS",
+      "value": "weekday_specific_fall",
+      "limit": "expected weekday_specific_fall",
+      "note": "D=-3.28 points; day-level 95% CI [-5.94, -0.68]; seven-day-block 95% CI [-5.37, -1.48]; threshold -1.0 point; effective verdict = weekday_specific_fall (clause_1)"
+    },
+    {
+      "id": "observed_verdict_clause_1",
+      "stage": "stage6_verdict",
+      "name": "observed verdict applied clause_1 literal rule",
+      "status": "PASS",
+      "value": "clause_1: clause_1: D <= -1.0 point and both strata 95% interval upper endpoints < 0 -> weekday_specific_fall",
+      "limit": "clause_1: D<=-1.0 point and both strata 95% upper endpoints <0",
+      "note": "literal pre-registered rule, no seed hunting; e_d/decomposition never override"
+    },
+    {
+      "id": "verdict_D_at_most_minus1",
+      "stage": "stage6_verdict",
+      "name": "D at most the -1.0 point threshold",
+      "status": "PASS",
+      "value": "D=-3.2756 points",
+      "limit": "<= -1.0 point",
+      "note": ""
+    },
+    {
+      "id": "verdict_both_strata_below_zero",
+      "stage": "stage6_verdict",
+      "name": "both strata D 95% intervals below zero",
+      "status": "PASS",
+      "value": "day_hi=-0.68, block_hi=-1.48",
+      "limit": "day_hi<0 and block_hi<0",
+      "note": ""
+    },
+    {
+      "id": "e_d_sign_pattern_expected_auxiliary",
+      "stage": "stage3_auxiliary",
+      "name": "auxiliary weekday excess signs match Tue/Wed/Thu negative and Mon/Fri/Sat/Sun positive",
+      "status": "PASS",
+      "value": "signs=Mon=positive, Tue=negative, Wed=negative, Thu=negative, Fri=positive, Sat=positive, Sun=positive",
+      "limit": "Tue/Wed/Thu negative; Mon/Fri/Sat/Sun positive",
+      "note": "e_d and its intervals are auxiliary and never verdict-driving; uniform_weekday_fall is never classified from e_d alone"
+    },
+    {
+      "id": "reproducibility_same_seed_rerun_identical",
+      "stage": "stage5_reproducibility",
+      "name": "same-seed same-B rerun reproduces every derived array exactly",
+      "status": "PASS",
+      "value": "max_abs_diff=0.000e+00; comparisons=34",
+      "limit": "all arrays identical; max_abs_diff == 0",
+      "note": "same-code-path rerun with fresh default_rng(seed); byte/array identical expected"
+    },
+    {
+      "id": "alt_seed_sensitivity_verdict_unchanged",
+      "stage": "stage5_sensitivity",
+      "name": "optional alt-seed 12346 sensitivity verdict unchanged",
+      "status": "PASS",
+      "value": "seed=12346, verdict=weekday_specific_fall, day CI=[-5.91, -0.79], block CI=[-5.43, -1.29]",
+      "limit": "same verdict as main (weekday_specific_fall)",
+      "note": "optional sensitivity only; endpoints reported; no tuning back toward preferred verdict"
+    },
+    {
+      "id": "placebo_seed_101_preservation",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 101 preserves totals, weekday-label counts and daily multiset",
+      "status": "PASS",
+      "value": "totals_preserved=2009:True,2014:True; weekday_counts_preserved=2009:True,2014:True; daily_multiset_preserved=2009:True,2014:True; p_total_p=-4.31 vs observed -4.31 (within_1e-9=True)",
+      "limit": "annual totals, weekday-label date counts, daily multiset preserved; p_total unchanged within 1e-9",
+      "note": "within-year permutation keeps 2009/2014 totals and dow label counts; p_total therefore preserved"
+    },
+    {
+      "id": "placebo_seed_101_near_zero",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 101: both strata D intervals contain zero, not weekday_specific_fall",
+      "status": "PASS",
+      "value": "D_p=-2.38 points; day 95% CI [-8.91, +4.34] (median -2.21, SE 3.43); block 95% CI [-9.03, +4.43] (median -2.12, SE 3.48); verdict=uniform_weekday_fall",
+      "limit": "both strata D 95% intervals contain zero; near_zero=True; no weekday_specific_fall",
+      "note": "near_zero = both strata contain zero AND verdict != weekday_specific_fall; anomalies recorded honestly"
+    },
+    {
+      "id": "placebo_seed_202_preservation",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 202 preserves totals, weekday-label counts and daily multiset",
+      "status": "PASS",
+      "value": "totals_preserved=2009:True,2014:True; weekday_counts_preserved=2009:True,2014:True; daily_multiset_preserved=2009:True,2014:True; p_total_p=-4.31 vs observed -4.31 (within_1e-9=True)",
+      "limit": "annual totals, weekday-label date counts, daily multiset preserved; p_total unchanged within 1e-9",
+      "note": "within-year permutation keeps 2009/2014 totals and dow label counts; p_total therefore preserved"
+    },
+    {
+      "id": "placebo_seed_202_near_zero",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 202: both strata D intervals contain zero, not weekday_specific_fall",
+      "status": "WARN",
+      "value": "D_p=+6.56 points; day 95% CI [-0.25, +13.04] (median +6.72, SE 3.41); block 95% CI [+0.04, +13.35] (median +6.71, SE 3.43); verdict=cannot_tell",
+      "limit": "both strata D 95% intervals contain zero; near_zero=True; no weekday_specific_fall",
+      "note": "near_zero = both strata contain zero AND verdict != weekday_specific_fall; anomalies recorded honestly"
+    },
+    {
+      "id": "placebo_seed_303_preservation",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 303 preserves totals, weekday-label counts and daily multiset",
+      "status": "PASS",
+      "value": "totals_preserved=2009:True,2014:True; weekday_counts_preserved=2009:True,2014:True; daily_multiset_preserved=2009:True,2014:True; p_total_p=-4.31 vs observed -4.31 (within_1e-9=True)",
+      "limit": "annual totals, weekday-label date counts, daily multiset preserved; p_total unchanged within 1e-9",
+      "note": "within-year permutation keeps 2009/2014 totals and dow label counts; p_total therefore preserved"
+    },
+    {
+      "id": "placebo_seed_303_near_zero",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 303: both strata D intervals contain zero, not weekday_specific_fall",
+      "status": "PASS",
+      "value": "D_p=-1.65 points; day 95% CI [-8.73, +5.06] (median -1.52, SE 3.51); block 95% CI [-8.69, +4.51] (median -2.02, SE 3.36); verdict=uniform_weekday_fall",
+      "limit": "both strata D 95% intervals contain zero; near_zero=True; no weekday_specific_fall",
+      "note": "near_zero = both strata contain zero AND verdict != weekday_specific_fall; anomalies recorded honestly"
+    },
+    {
+      "id": "placebo_seed_404_preservation",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 404 preserves totals, weekday-label counts and daily multiset",
+      "status": "PASS",
+      "value": "totals_preserved=2009:True,2014:True; weekday_counts_preserved=2009:True,2014:True; daily_multiset_preserved=2009:True,2014:True; p_total_p=-4.31 vs observed -4.31 (within_1e-9=True)",
+      "limit": "annual totals, weekday-label date counts, daily multiset preserved; p_total unchanged within 1e-9",
+      "note": "within-year permutation keeps 2009/2014 totals and dow label counts; p_total therefore preserved"
+    },
+    {
+      "id": "placebo_seed_404_near_zero",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 404: both strata D intervals contain zero, not weekday_specific_fall",
+      "status": "PASS",
+      "value": "D_p=-0.59 points; day 95% CI [-7.81, +6.15] (median -0.45, SE 3.55); block 95% CI [-8.43, +7.26] (median -0.60, SE 3.94); verdict=uniform_weekday_fall",
+      "limit": "both strata D 95% intervals contain zero; near_zero=True; no weekday_specific_fall",
+      "note": "near_zero = both strata contain zero AND verdict != weekday_specific_fall; anomalies recorded honestly"
+    },
+    {
+      "id": "placebo_seed_505_preservation",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 505 preserves totals, weekday-label counts and daily multiset",
+      "status": "PASS",
+      "value": "totals_preserved=2009:True,2014:True; weekday_counts_preserved=2009:True,2014:True; daily_multiset_preserved=2009:True,2014:True; p_total_p=-4.31 vs observed -4.31 (within_1e-9=True)",
+      "limit": "annual totals, weekday-label date counts, daily multiset preserved; p_total unchanged within 1e-9",
+      "note": "within-year permutation keeps 2009/2014 totals and dow label counts; p_total therefore preserved"
+    },
+    {
+      "id": "placebo_seed_505_near_zero",
+      "stage": "stage7_placebo",
+      "name": "shuffled-birth placebo seed 505: both strata D intervals contain zero, not weekday_specific_fall",
+      "status": "PASS",
+      "value": "D_p=+4.52 points; day 95% CI [-2.55, +11.13] (median +4.27, SE 3.48); block 95% CI [-2.80, +10.96] (median +4.24, SE 3.44); verdict=uniform_weekday_fall",
+      "limit": "both strata D 95% intervals contain zero; near_zero=True; no weekday_specific_fall",
+      "note": "near_zero = both strata contain zero AND verdict != weekday_specific_fall; anomalies recorded honestly"
+    },
+    {
+      "id": "placebo_seeds_protocol",
+      "stage": "stage7_placebo",
+      "name": "placebo trial seed set exactly 101,202,303,404,505",
+      "status": "PASS",
+      "value": "[101, 202, 303, 404, 505]",
+      "limit": "[101, 202, 303, 404, 505]",
+      "note": ""
+    },
+    {
+      "id": "placebo_all_trials_both_strata_contain_zero",
+      "stage": "stage7_placebo",
+      "name": "all five placebo trials have both strata D intervals containing zero",
+      "status": "WARN",
+      "value": "median|D_p|=2.38; max|D_p|=6.56; observed|D|=3.28; any_weekday_specific_fall=False; any_interval_excludes_zero=True",
+      "limit": "all five trials both strata contain zero; near_zero all five",
+      "note": "All five placebo trials must have both strata 95% intervals containing zero so none is labelled weekday_specific_fall; no per-trial |D_p|<1.0 hard cut is imposed."
+    },
+    {
+      "id": "placebo_no_trial_weekday_specific_fall",
+      "stage": "stage7_placebo",
+      "name": "no placebo trial classified weekday_specific_fall",
+      "status": "PASS",
+      "value": "any_trial_weekday_specific_fall=False",
+      "limit": "False (expected under null)",
+      "note": "anomaly would be recorded explicitly rather than hidden"
+    },
+    {
+      "id": "placebo_summary_not_inconclusive",
+      "stage": "stage7_placebo",
+      "name": "placebo summary inconclusive flag false",
+      "status": "WARN",
+      "value": "all_five_both_zero=False; all_near_zero=False; any_weekday_specific=False; all_positive_large=False",
+      "limit": "inconclusive=False expected (both-strata zero holds, no anomalies)",
+      "note": "inconclusive is computed from anomaly flags; recorded honestly"
+    },
+    {
+      "id": "placebo_median_max_abs_D_p_reported",
+      "stage": "stage7_placebo",
+      "name": "placebo median and max |D_p| reported",
+      "status": "PASS",
+      "value": "median|D_p|=2.38 points, max|D_p|=6.56 points, observed|D|=3.28 points; D_p by seed: 101=-2.38, 202=+6.56, 303=-1.65, 404=-0.59, 505=+4.52",
+      "limit": "report only; no per-trial |D_p|<1.0 hard cut imposed",
+      "note": "near-zero criterion is both strata intervals containing zero"
+    },
+    {
+      "id": "figure_points_inside_stratum_intervals",
+      "stage": "stage3_figure",
+      "name": "all point estimates lie inside both strata percentile intervals (forest low<=value<=high)",
+      "status": "PASS",
+      "value": "day_points_inside=True, block_points_inside=True, rows=16",
+      "limit": "all 16 plotted rows satisfy low<=value<=high",
+      "note": "if false, forest bars were widened to include the point; raw intervals recorded in figure_interval_diagnostics.json"
+    },
+    {
+      "id": "figure_rendering_optional",
+      "stage": "stage3_figure",
+      "name": "optional aii-fig-gen forest panel rendered",
+      "status": "PASS",
+      "value": "png_bytes=167583, pdf_bytes=24314",
+      "limit": "both files exist and are non-empty",
+      "note": "{\"ok\": true, \"written\": [\"results/weekday_excess_and_D.pdf\", \"results/weekday_excess_and_D.png\"]} | rendered from figure_spec.json via chart_gen"
+    },
+    {
+      "id": "independent_recheck_agrees",
+      "stage": "stage8_independent_recheck",
+      "name": "separate-code-path independent recheck agrees with parent outputs",
+      "status": "PASS",
+      "value": "all_pass=True, n_checks=173, max_abs_diff=4.440892098500626e-16",
+      "limit": "every comparison within declared tolerance",
+      "note": "stdlib csv + manual percentile/median/SE; raw CSV recomputation and npz draw summaries compared against parent JSON"
+    },
+    {
+      "id": "required_output_files_present",
+      "stage": "stage9_outputs",
+      "name": "all required result files present",
+      "status": "PASS",
+      "value": "missing=[]",
+      "limit": "all 29 required files exist",
+      "note": "checks.json/csv and full_method_out.json are written immediately after this check"
+    }
+  ]
+}
