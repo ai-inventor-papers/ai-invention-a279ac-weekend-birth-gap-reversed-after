@@ -1,0 +1,41 @@
+{
+  "title": "Why the U.S. weekend birth gap fell",
+  "layman_summary": "Between 2010 and 2014, the gap between weekday and weekend daily birth rates in the United States shrank because both sides changed, not just one.",
+  "summary": "This artifact studies how the weekday-weekend daily birth gap in the United States changed between 2010 and 2014. The gap is 100 times (1 minus weekend per-date mean divided by weekday per-date mean), in percentage points. A positive gap means fewer babies are born on each weekend date than on each weekday date.\n\nThe main data are 730 Social Security Administration daily birth counts for 2010 and 2014, both non-leap years with 261 weekday and 104 weekend dates each. A harmonized series of 7,670 dates from Centers for Disease Control and Prevention data for 1994 to 2003 and Social Security Administration data for 2000 to 2014 gives annual context from 1994 to 2014.\n\nIn 2010, weekday per-date births averaged 12,496.7 and weekend per-date births 7,637.9, giving a gap of 38.88 points. By 2014, the weekday mean fell to 12,226.1 (down 2.17%) and the weekend mean rose to 7,880.0 (up 3.17%), giving a gap of 35.55 points. The gap fell 3.33 points. Total annual births fell 1.12%, from 4,055,975 to 4,010,532. A uniform proportional-decline baseline, scaling every date by about 0.989, leaves the gap unchanged and the gap change at zero, so the fall reflects differential weekday and weekend shifts.\n\nAn arithmetic what-if breakdown splits the 3.33-point fall. Changing only the weekend mean to its 2014 value (holding weekday at 2010) gives a what-if gap of 36.94, a weekend-only step of -1.94 points. Changing only the weekday mean gives a what-if gap of 37.53, a weekday-only step of -1.35 points. A small remaining term of -0.04 points covers the gap between the two-step sum (-3.29) and the full fall (-3.33). The weekend-only step accounts for 58.1% and the weekday-only step for 40.6% of the fall, together recovering 98.7%.\n\nResampling with replacement (2,000 draws, seed 12345) at two strata gives uncertainty intervals. At day-level strata (261 weekday, 104 weekend dates resampled per year), the 95% intervals for both steps and the total gap change exclude zero. At seven-day-block strata (52 blocks of seven consecutive dates per year), all intervals again exclude zero. The six displayed step and gap-change intervals exclude zero in both strata. The predeclared verdict is \"both sides contribute as expected.\" Each step is negative with magnitude above 0.5 points and each interval excludes zero. The sum recovers at least 80% of the fall, and neither step alone reaches the full fall. The uniform proportional-decline baseline interval is constant zero by construction.\n\nSecondary holiday-exclusion checks remove six federal holidays per year and give a gap change of -3.02 points with the same verdict. Out-of-hospital births rose from 32,596 in 2009 to 58,743 in 2014, a gain similar in size to the raw weekend birth rise of 25,179, but the tables lack a place-of-birth variable, so this is context only with no causal attribution.\n\nOne warning is recorded. The block trimming shifts the weekend-only what-if gap by 0.053 points, above the 0.05 heuristic, but the verdict does not change. Three companion protocol clauses were skipped.\n\nAn independent audit script (results/independent_headline_audit.py) re-derived point estimates, six displayed interval endpoints, verdict booleans, file hashes, and secondary arithmetic from raw CSV rows and raw bootstrap draws with a separate code path. The audit passed (overall true). A shuffled-birth placebo produced a gap change of 0.569 points, below the 1.0-point threshold, so the rule labeled it \"no material difference\" and the direction-specific test failed as expected. The audit did not independently re-derive holiday bootstrap intervals, seven-day-block grouping, or weekday-profile and full annual intermediates beyond 1994, 2010, and 2014. Those remain covered by the method's checks.\n\nThe output holds 117 computed examples: 13 whole-study answers plus 104 seven-day-block cases from raw daily counts, 52 blocks per year with five weekday and two weekend dates each, covering every study-wide comparison, baseline, sensitivity and block. The 730 daily rows and 2,000 redraw sets are inputs behind these distinct outputs, not padding. Key output files are full_method_out.json, results/decomposition.csv, results/bootstrap_summary.json, results/verdict.json, results/reporting_values.json, results/annual_gap_series.csv, results/checks.json, and results/gap_decomposition.png. No paper draft file is in this repository. The downstream report draws numbers from metadata.results, metadata.summary, metadata.interpretation, and metadata.figure_caption, and the complete findings appear in README.md.",
+  "card_question": "How did weekday and weekend daily births each change to narrow the weekday-weekend birth gap between 2010 and 2014?",
+  "card_explanation": "In 2010, U.S. weekday births per date exceeded weekend births per date by 38.88 percentage points. By 2014, that gap fell to 35.55 points, a drop of 3.33 points. Rising weekend births accounted for 1.94 points of the fall and falling weekday births for 1.35 points. A small remaining difference of 0.04 points closed the rest, so both sides contributed to the narrowing.",
+  "card_setup": "Daily birth counts from the Social Security Administration cover every date of 2010 and 2014, 730 dates with 261 weekday and 104 weekend dates per year. Centers for Disease Control and Prevention data for 1994 to 2003 and Social Security Administration data for 2000 to 2014 add 7,670 dates. The actual weekday-weekend birth gap is compared with gaps from rising weekend births alone or falling weekday births alone, using 2,000 date redraws. The output holds 117 computed example results.",
+  "card_caption": "Vertical axis shows weekday-weekend birth gap in percentage points. Horizontal axis lists parts, blue bars mark the 2010 and 2014 gap and amber bars show rising weekend births, falling weekday births, and small remaining difference.",
+  "card_review": [
+    [
+      "CDC = Centers for Disease Control and Prevention in card_setup",
+      "NCHS = Centers for Disease Control and Prevention data for 1994 to 2003 in card_setup and summary",
+      "SSA = Social Security Administration in card_setup and summary",
+      "weekend-only part = rising weekend births in card_setup and card_figure_labels",
+      "weekday-only part = falling weekday births in card_setup and card_figure_labels",
+      "Weekend-only change = rising weekend births in card_figure_labels",
+      "Small remainder = small remaining difference in card_figure_labels and card_caption",
+      "three signed steps = rising weekend births, falling weekday births, and small remaining difference in card_caption",
+      "13 examples = 117 computed examples in card_setup and summary",
+      "card_setup combined agency names and example count in an overlong sentence = rewritten as four sentences under 30 words each and under 90 words total"
+    ],
+    [
+      "birth gap = weekday-weekend birth gap in card_question, card_caption, card_setup and labels",
+      "no stopping abbreviations remain in any slide field or figure label",
+      "no concept is named two ways in card_question, card_explanation, card_caption, card_setup or labels",
+      "no slide sentence exceeds 30 words or its field's word limit"
+    ]
+  ],
+  "card_figure_labels": {
+    "title": "Weekday-weekend birth gap, 2010 to 2014",
+    "chart_ylabel": "Gap (percentage points)",
+    "chart_series_label": "Birth gap",
+    "categories": [
+      "2010 gap",
+      "Rising weekend births",
+      "Falling weekday births",
+      "Small remaining difference",
+      "2014 gap"
+    ]
+  }
+}

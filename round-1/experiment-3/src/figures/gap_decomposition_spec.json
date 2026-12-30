@@ -1,0 +1,27 @@
+{
+  "type": "waterfall",
+  "title": "Decomposition of the 2010-2014 weekday-weekend birth gap fall",
+  "ylabel": "Birth gap (% of weekday mean)",
+  "orient": "v",
+  "fmt": ".2f",
+  "totals": [0, 4],
+  "categories": [
+    "2010 weekday-weekend gap",
+    "Weekend-only contribution",
+    "Weekday-only contribution",
+    "Interaction",
+    "2014 weekday-weekend gap"
+  ],
+  "series": [
+    {
+      "label": "Weekday-weekend birth gap",
+      "values": [
+        38.881005317903735,
+        -1.937358032044962,
+        -1.3526555938418952,
+        -0.04287665713336963,
+        35.54811503488351
+      ]
+    }
+  ]
+}

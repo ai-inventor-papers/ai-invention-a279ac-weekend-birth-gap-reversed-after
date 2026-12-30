@@ -1,0 +1,31 @@
+[project]
+name = "birthgap-weekday-weekend-gap-study"
+version = "0.1.0"
+description = "Decomposition and bootstrap uncertainty of the 2010-2014 U.S. weekday-weekend daily birth gap fall"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "attrs==26.1.0",
+  "certifi==2026.11.20",
+  "charset-normalizer==3.5.3",
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fonttools==4.69.1",
+  "idna==3.22",
+  "jsonschema==4.26.0",
+  "jsonschema-specifications==2025.9.1",
+  "kiwisolver==1.5.1",
+  "loguru==0.8.0",
+  "matplotlib==3.11.2",
+  "numpy==2.6.0",
+  "packaging==26.4",
+  "pandas==3.1.2",
+  "pillow==13.0.0",
+  "pyparsing==3.3.4",
+  "python-dateutil==4.0.0",
+  "referencing==0.37.0",
+  "requests==2.34.2",
+  "rpds-py==2026.12.2",
+  "typing-extensions==4.16.0",
+  "tzdata==2026.6",
+  "urllib3==2.8.1",
+]

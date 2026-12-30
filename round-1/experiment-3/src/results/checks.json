@@ -1,0 +1,3022 @@
+{
+  "schema_version": 1,
+  "run_mode": "full",
+  "bootstrap_seed": 12345,
+  "bootstrap_draws": 2000,
+  "generated_at_utc": "2026-12-30T11:18:44Z",
+  "record_fields": {
+    "stage": "stage name",
+    "check": "checkpoint name",
+    "value": "observed value",
+    "limit": "reference value / tolerance / rule limit",
+    "status": "PASS | WARN | SKIP | FAIL",
+    "pass": "true only when status == PASS",
+    "note": "explanation; deviations and skipped checks are named here"
+  },
+  "summary": {
+    "total": 229,
+    "passed": 225,
+    "warnings": 1,
+    "skipped": 3,
+    "failed": 0,
+    "any_hard_failure": false
+  },
+  "records": [
+    {
+      "stage": "stage1_environment_download",
+      "check": "python_version_at_least_3_12",
+      "value": "3.12.14",
+      "limit": ">=3.12",
+      "status": "PASS",
+      "pass": true,
+      "note": "python_implementation=cpython"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "numpy_pandas_requests_loguru_importable",
+      "value": true,
+      "limit": "all four packages import",
+      "status": "PASS",
+      "pass": true,
+      "note": "versions: numpy 2.6.0, pandas 3.1.2, requests 2.34.2, loguru 0.8.0"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "file_written_cdc",
+      "value": true,
+      "limit": "exists",
+      "status": "PASS",
+      "pass": true,
+      "note": "64494 bytes via route requests"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "csv_header_cdc",
+      "value": true,
+      "limit": "year,month,date_of_month,day_of_week,births",
+      "status": "PASS",
+      "pass": true,
+      "note": "first line equals the five-column header"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "file_bytes_cdc",
+      "value": 64494,
+      "limit": 64494,
+      "status": "PASS",
+      "pass": true,
+      "note": "byte size as recorded in the shared protocol"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "sha256_cdc",
+      "value": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "limit": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "status": "PASS",
+      "pass": true,
+      "note": "SHA-256 of the downloaded bytes"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "file_written_ssa",
+      "value": true,
+      "limit": "exists",
+      "status": "PASS",
+      "pass": true,
+      "note": "96748 bytes via route requests"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "csv_header_ssa",
+      "value": true,
+      "limit": "year,month,date_of_month,day_of_week,births",
+      "status": "PASS",
+      "pass": true,
+      "note": "first line equals the five-column header"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "file_bytes_ssa",
+      "value": 96748,
+      "limit": 96748,
+      "status": "PASS",
+      "pass": true,
+      "note": "byte size as recorded in the shared protocol"
+    },
+    {
+      "stage": "stage1_environment_download",
+      "check": "sha256_ssa",
+      "value": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "limit": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "status": "PASS",
+      "pass": true,
+      "note": "SHA-256 of the downloaded bytes"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_columns_cdc",
+      "value": true,
+      "limit": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "header/column contract"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_row_count_cdc",
+      "value": true,
+      "limit": {
+        "protocol_rows": 3652
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "parsed rows=3652"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_year_range_cdc",
+      "value": true,
+      "limit": [
+        1994,
+        2003
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "years 1994..2003"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_full_calendar_coverage_cdc",
+      "value": true,
+      "limit": {
+        "missing_dates": 0,
+        "extra_dates": 0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "3652 expected calendar dates; missing=0, extra=0"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_duplicates_cdc",
+      "value": true,
+      "limit": 0,
+      "status": "PASS",
+      "pass": true,
+      "note": "no repeated year/month/day row"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_births_non_negative_cdc",
+      "value": true,
+      "limit": true,
+      "status": "PASS",
+      "pass": true,
+      "note": "every births count is >= 0"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_calendar_mismatches_cdc",
+      "value": 0,
+      "limit": 0,
+      "status": "PASS",
+      "pass": true,
+      "note": "day_of_week 1=Monday verified against calendar for every row; mode=day_of_week_column_verified_against_calendar"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_births_total_cdc",
+      "value": 39722137,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "sum of births over 3652 rows"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_columns_ssa",
+      "value": true,
+      "limit": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "header/column contract"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_row_count_ssa",
+      "value": true,
+      "limit": {
+        "protocol_rows": 5479
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "parsed rows=5479"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_year_range_ssa",
+      "value": true,
+      "limit": [
+        2000,
+        2014
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "years 2000..2014"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_full_calendar_coverage_ssa",
+      "value": true,
+      "limit": {
+        "missing_dates": 0,
+        "extra_dates": 0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "5479 expected calendar dates; missing=0, extra=0"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_duplicates_ssa",
+      "value": true,
+      "limit": 0,
+      "status": "PASS",
+      "pass": true,
+      "note": "no repeated year/month/day row"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_births_non_negative_ssa",
+      "value": true,
+      "limit": true,
+      "status": "PASS",
+      "pass": true,
+      "note": "every births count is >= 0"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_calendar_mismatches_ssa",
+      "value": 0,
+      "limit": 0,
+      "status": "PASS",
+      "pass": true,
+      "note": "day_of_week 1=Monday verified against calendar for every row; mode=day_of_week_column_verified_against_calendar"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "raw_births_total_ssa",
+      "value": 62187024,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "sum of births over 5479 rows"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_row_count",
+      "value": true,
+      "limit": {
+        "protocol_rows": 7670
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 7670"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_cdc_rows_1994_1999",
+      "value": true,
+      "limit": {
+        "protocol_rows": 2191
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 2191"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_ssa_rows_2000_2014",
+      "value": true,
+      "limit": {
+        "protocol_rows": 5479
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 5479"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_unique_dates",
+      "value": true,
+      "limit": {
+        "n_unique_dates": 7670,
+        "duplicate_dates": 0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "unique=7670, duplicates=0"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_date_range",
+      "value": true,
+      "limit": {
+        "min": "1994-01-01",
+        "max": "2014-12-31",
+        "missing_dates_vs_full_range": 0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "dates 1994-01-01..2014-12-31"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_years_1994_2014",
+      "value": true,
+      "limit": "years 1994..2014",
+      "status": "PASS",
+      "pass": true,
+      "note": "21 years: 1994..2014"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "harmonized_source_split_by_year",
+      "value": true,
+      "limit": "CDC_NCHS 1994-1999 + SSA 2000-2014",
+      "status": "PASS",
+      "pass": true,
+      "note": "harmonisation rule: CDC only through 1999, SSA from 2000 (overlap excluded)"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "overlap_shared_dates_2000_2003",
+      "value": true,
+      "limit": {
+        "protocol_n_dates": 1461
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "by year {2000: 366, 2001: 365, 2002: 365, 2003: 365}"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "overlap_gap_diffs_abs_pp",
+      "value": [
+        0.16098403053619137,
+        0.20841675016995964,
+        0.2799887771352303,
+        0.2739636906135132
+      ],
+      "limit": {
+        "protocol_range_pp": [
+          0.16,
+          0.28
+        ],
+        "plausible_range_pp": [
+          0.1,
+          0.35
+        ]
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "per-year CDC-vs-SSA same-year absolute gap differences; calibration-only, overlap excluded from harmonised series"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "overlap_gap_diffs_signed_pp",
+      "value": [
+        -0.16098403053619137,
+        -0.20841675016995964,
+        -0.2799887771352303,
+        -0.2739636906135132
+      ],
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "signed difference CDC minus SSA; negative means CDC gap lower"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "overlap_used_only_for_calibration",
+      "value": true,
+      "limit": "overlap dates not part of harmonised analysis series (CDC rows >=2000 absent; all harm years >=2000 are SSA)",
+      "status": "PASS",
+      "pass": true,
+      "note": "harmonised series contains only CDC 1994-1999 and SSA 2000-2014; overlap dates 2000-2003 contribute SSA rows only"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "piece_structure_2010",
+      "value": true,
+      "limit": {
+        "n_dates": 365,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104,
+        "source": "SSA"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "n_dates=365, weekday_dates=261, weekend_dates=104, source=['SSA']"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "piece_jan1_dow_2010",
+      "value": true,
+      "limit": {
+        "2010": 5,
+        "2014": 3
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "2010-01-01 day_of_week=5"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "piece_structure_2014",
+      "value": true,
+      "limit": {
+        "n_dates": 365,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104,
+        "source": "SSA"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "n_dates=365, weekday_dates=261, weekend_dates=104, source=['SSA']"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "piece_jan1_dow_2014",
+      "value": true,
+      "limit": {
+        "2010": 5,
+        "2014": 3
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "2014-01-01 day_of_week=3"
+    },
+    {
+      "stage": "stage2_data_contract",
+      "check": "piece_n_dates_total",
+      "value": true,
+      "limit": {
+        "protocol_n_dates": 730
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 730"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "year_2010_totals",
+      "value": true,
+      "limit": {
+        "total": 4055975,
+        "weekday_total": 3261638,
+        "weekend_total": 794337,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got total=4055975, weekday=3261638, weekend=794337"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "year_2014_totals",
+      "value": true,
+      "limit": {
+        "total": 4010532,
+        "weekday_total": 3191016,
+        "weekend_total": 819516,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got total=4010532, weekday=3191016, weekend=819516"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "year_stats_calendar_shape_and_jan1",
+      "value": true,
+      "limit": "2010 and 2014 non-leap, Jan 1 Friday(5)/Wednesday(3) in 1=Monday code",
+      "status": "PASS",
+      "pass": true,
+      "note": "jan1 2010=5, 2014=3"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "W_2010",
+      "value": 12496.697318007662,
+      "limit": {
+        "protocol_value": 12496.7,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "per-date mean births; protocol prints one decimal"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "E_2010",
+      "value": 7637.8557692307695,
+      "limit": {
+        "protocol_value": 7637.9,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "per-date mean births; protocol prints one decimal"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "W_2014",
+      "value": 12226.114942528735,
+      "limit": {
+        "protocol_value": 12226.1,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "per-date mean births; protocol prints one decimal"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "E_2014",
+      "value": 7879.961538461538,
+      "limit": {
+        "protocol_value": 7880.0,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "per-date mean births; protocol prints one decimal"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "sd_weekday_2010",
+      "value": 968.104525340701,
+      "limit": {
+        "protocol_value": 968.1,
+        "tolerance": 0.15
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "protocol checkpoint 2010 stratum population SD (ddof=0); sample SD ddof1 kept separately: weekday ddof1=969.964, weekend ddof1=588.884"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "sd_weekend_2010",
+      "value": 586.0457191778778,
+      "limit": {
+        "protocol_value": 586.0,
+        "tolerance": 0.15
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "protocol checkpoint 2010 stratum population SD (ddof=0); sample SD ddof1 kept separately: weekday ddof1=969.964, weekend ddof1=588.884"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_weekday_2010",
+      "value": 59.92416574129192,
+      "limit": {
+        "protocol_value": 59.9,
+        "tolerance": 0.15
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "SE = 2010 stratum population SD / sqrt(stratum date count); difference SE = quadrature sum of SE_W and SE_E"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_weekend_2010",
+      "value": 57.46651072972147,
+      "limit": {
+        "protocol_value": 57.5,
+        "tolerance": 0.15
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "SE = 2010 stratum population SD / sqrt(stratum date count); difference SE = quadrature sum of SE_W and SE_E"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_mean_difference_2010",
+      "value": 83.02593266708311,
+      "limit": {
+        "protocol_value": 83.0,
+        "tolerance": 0.15
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "SE = 2010 stratum population SD / sqrt(stratum date count); difference SE = quadrature sum of SE_W and SE_E"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "sd_weekday_2014",
+      "value": 926.7962295758605,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 population SD ddof0=926.796; ddof1=928.577; no protocol reference value for 2014 SD"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "sd_weekend_2014",
+      "value": 575.3681417324999,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 population SD ddof0=575.368; ddof1=578.154; no protocol reference value for 2014 SD"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_weekday_2014",
+      "value": 57.36724642410201,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 SE ddof0=57.367; no protocol reference value for 2014 SE"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_weekend_2014",
+      "value": 56.419488119108394,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 SE ddof0=56.419; no protocol reference value for 2014 SE"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "se_mean_difference_2014",
+      "value": 80.4621625480316,
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 difference SE ddof0=80.462; no protocol reference value for 2014 difference SE"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "G_2010_pct",
+      "value": 38.881005317903735,
+      "limit": {
+        "protocol_value": 38.88,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "G_2014_pct",
+      "value": 35.54811503488351,
+      "limit": {
+        "protocol_value": 35.55,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "delta_pp",
+      "value": -3.3328902830202267,
+      "limit": {
+        "protocol_value": -3.33,
+        "tolerance": 0.03
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "G_E_weekend_only_what_if_gap_pct",
+      "value": 36.94364728585877,
+      "limit": {
+        "protocol_value": 36.94,
+        "tolerance": 0.03
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "G_W_weekday_only_what_if_gap_pct",
+      "value": 37.52834972406184,
+      "limit": {
+        "protocol_value": 37.53,
+        "tolerance": 0.03
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "C_E_weekend_only_contribution_pp",
+      "value": -1.937358032044962,
+      "limit": {
+        "protocol_value": -1.94,
+        "tolerance": 0.05
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "C_W_weekday_only_contribution_pp",
+      "value": -1.3526555938418952,
+      "limit": {
+        "protocol_value": -1.35,
+        "tolerance": 0.05
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "sum_C_pp",
+      "value": -3.290013625886857,
+      "limit": {
+        "protocol_value": -3.29,
+        "tolerance": 0.05
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "interaction_pp",
+      "value": -0.04287665713336963,
+      "limit": {
+        "protocol_value": -0.04,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "share_E_of_fall",
+      "value": 0.5812846711201517,
+      "limit": {
+        "protocol_value": 0.58,
+        "tolerance": 0.005
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "share_W_of_fall",
+      "value": 0.40585062182609094,
+      "limit": {
+        "protocol_value": 0.41,
+        "tolerance": 0.005
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "recovery_sum_C_over_delta",
+      "value": 0.9871352929462427,
+      "limit": {
+        "protocol_value": 0.988,
+        "tolerance": 0.002
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "raw sum_C/delta=0.987135 (98.71%); recomputation from protocol-rounded one-decimal means gives 0.987135 (98.71%); the protocol printed 98.8% corresponds to its rounded component ratio 3.29/3.33=0.98799 (rounds .988); raw passes the protocol recovery checkpoint (target 0.988, tolerance 0.002)"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "identity_C_E_equals_G_E_minus_G_2010",
+      "value": -1.937358032044962,
+      "limit": {
+        "reference": -1.937358032044962,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "identity_C_W_equals_G_W_minus_G_2010",
+      "value": -1.3526555938418952,
+      "limit": {
+        "reference": -1.3526555938418952,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "identity_delta_equals_C_E_plus_C_W_plus_interaction",
+      "value": -3.3328902830202267,
+      "limit": {
+        "reference": -3.3328902830202267,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "identity_interaction_equals_algebra_form",
+      "value": -0.04287665713336963,
+      "limit": {
+        "reference": -0.04287665713336412,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "identity_share_E_plus_share_W_equals_recovery",
+      "value": 0.9871352929462427,
+      "limit": {
+        "reference": 0.9871352929462427,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "baseline_G_prop_equals_G_2010",
+      "value": 38.881005317903735,
+      "limit": {
+        "reference": 38.881005317903735,
+        "tolerance": 1e-12
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "baseline_delta_prop_equals_zero",
+      "value": 0.0,
+      "limit": {
+        "reference": 0.0,
+        "tolerance": 1e-12
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "baseline_scaled_float_G_equals_G_2010",
+      "value": 38.881005317903735,
+      "limit": {
+        "reference": 38.881005317903735,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "float-level check of scaling both means by K=total2014/total2010"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "baseline_scaled_float_delta_equals_zero",
+      "value": 0.0,
+      "limit": {
+        "reference": 0.0,
+        "tolerance": 1e-09
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekday_mean_relative_pct",
+      "value": -2.1652310894096805,
+      "limit": {
+        "protocol_value": -2.17,
+        "tolerance": 0.015
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekend_mean_relative_pct",
+      "value": 3.1698133160106945,
+      "limit": {
+        "protocol_value": 3.17,
+        "tolerance": 0.015
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekday_total_change",
+      "value": -70622.0,
+      "limit": {
+        "protocol_value": -70627.0,
+        "tolerance": 10.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "raw totals difference 3191016-3261638=-70622; protocol's rounded 270.6 births/date x 261 gives -70627, within the 10-birth tolerance; raw totals difference reported"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekend_total_change",
+      "value": 25179.0,
+      "limit": {
+        "protocol_value": 25180.0,
+        "tolerance": 5.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "raw totals difference 819516-794337=+25179; protocol headline ≈25,180; rounded mean product 242.1 x 104 gives 25178.4; raw value reported and within tolerance"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "total_change_pct",
+      "value": -1.1203964521477539,
+      "limit": {
+        "protocol_value": -1.12,
+        "tolerance": 0.005
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "fall_births_per_weekday_date_equivalent_abs",
+      "value": 416.50121061032667,
+      "limit": {
+        "protocol_value": 416.0,
+        "tolerance": 1.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "abs(delta)*W10/100 = 416.50 births/date unrounded; protocol says ≈416 (hypothesis round 417), permitted 1-birth rounding allowance; equivalent arithmetic only"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekend_birth_share_2010_pct",
+      "value": 19.584366274446957,
+      "limit": {
+        "protocol_value": 19.59,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "weekend_birth_share_2014_pct",
+      "value": 20.43409702253965,
+      "limit": {
+        "protocol_value": 20.43,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "net_change_decomposition_identity",
+      "value": true,
+      "limit": "weekday total change + weekend total change == total births 2014 - total births 2010",
+      "status": "PASS",
+      "pass": true,
+      "note": "-70622 + 25179 = -45443"
+    },
+    {
+      "stage": "stage3_point_decomposition",
+      "check": "uniform_reference_arithmetic_sanity",
+      "value": true,
+      "limit": {
+        "G_pct": 0.0,
+        "weekday_share": 0.7142857142857143,
+        "weekend_share": 0.2857142857142857
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "uniform per-date births give equal weekday/weekend means"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_gap_basic",
+      "value": {
+        "W": 10.0,
+        "E": 5.0,
+        "G": 50.0
+      },
+      "limit": {
+        "W": 10.0,
+        "E": 5.0,
+        "G": 50.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_decomposition",
+      "value": {
+        "G2010": 50.0,
+        "G2014": 25.0,
+        "delta": -25.0,
+        "G_E": 40.0,
+        "G_W": 37.5,
+        "C_E": -10.0,
+        "C_W": -12.5,
+        "sum_C": -22.5,
+        "interaction": -2.5,
+        "interaction_algebra": -2.4999999999999996,
+        "share_E": 0.4,
+        "share_W": 0.5,
+        "recovery": 0.9,
+        "G_prop": 50.0,
+        "delta_prop": 0.0,
+        "uniform_K": 0.8666666666666667,
+        "uniform_W_prop": 8.666666666666668,
+        "uniform_E_prop": 4.333333333333334,
+        "uniform_G_scaled": 50.0,
+        "uniform_delta_scaled": 0.0
+      },
+      "limit": {
+        "G2010": 50.0,
+        "G2014": 25.0,
+        "delta": -25.0,
+        "G_E": 40.0,
+        "G_W": 37.5,
+        "C_E": -10.0,
+        "C_W": -12.5,
+        "sum_C": -22.5,
+        "interaction": -2.5,
+        "interaction_algebra": -2.5,
+        "share_E": 0.4,
+        "share_W": 0.5,
+        "recovery": 0.9,
+        "G_prop": 50.0,
+        "delta_prop": 0.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "all 14 toy stats match within 1e-8"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_identities",
+      "value": {
+        "C_E=G_E-G2010": true,
+        "C_W=G_W-G2010": true,
+        "delta=C_E+C_W+interaction": true,
+        "interaction_algebra_identity": true,
+        "G_prop=G2010": true,
+        "delta_prop=0": true
+      },
+      "limit": "all true",
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "gap_pct_rejects_zero_W",
+      "value": true,
+      "limit": true,
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_bootstrap_constant",
+      "value": {
+        "G2010_all_50": true,
+        "nan_ratio_guard": true,
+        "same_seed_identical": true
+      },
+      "limit": "all true",
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_bootstrap_variable",
+      "value": {
+        "B": 2000,
+        "finite": true,
+        "quantile_ordered": true
+      },
+      "limit": "finite and ordered",
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "toy_block_bootstrap",
+      "value": true,
+      "limit": true,
+      "status": "PASS",
+      "pass": true,
+      "note": "52 blocks of 5 weekday/2 weekend constant dates give G=50 on every draw"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_both_sides_expected",
+      "value": {
+        "verdict": "both sides contribute as expected",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "both sides contribute as expected",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_interval_crosses_zero_cannot_tell",
+      "value": {
+        "verdict": "cannot tell (one contribution interval includes 0)",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "cannot tell (one contribution interval includes 0)",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_one_side_alone_whole_fall",
+      "value": {
+        "verdict": "the other way (one side alone accounts for the whole fall)",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "the other way (one side alone accounts for the whole fall)",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_delta_under_1_0_no_material",
+      "value": {
+        "verdict": "no material difference",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "no material difference",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_delta_exactly_1_0_not_under_1_0",
+      "value": {
+        "verdict": "both sides contribute as expected",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "both sides contribute as expected",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_magnitude_below_0_5",
+      "value": {
+        "verdict": "cannot tell (criteria not met; no one-sided full account)",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "cannot tell (criteria not met; no one-sided full account)",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage4_unit_tests",
+      "check": "verdict_case_recovery_below_0_80",
+      "value": {
+        "verdict": "cannot tell (criteria not met; no one-sided full account)",
+        "flag_mismatches": {}
+      },
+      "limit": {
+        "verdict": "cannot tell (criteria not met; no one-sided full account)",
+        "flag_mismatches": {}
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "ok"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "main_strata_date_counts",
+      "value": true,
+      "limit": {
+        "weekday_dates": 261,
+        "weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 261/104/261/104"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_n_blocks",
+      "value": true,
+      "limit": {
+        "blocks_per_year": 52
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got 52/52"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_dates_per_block",
+      "value": true,
+      "limit": 7,
+      "status": "PASS",
+      "pass": true,
+      "note": "blocks span seven consecutive calendar dates"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_five_weekday_two_weekend_per_block",
+      "value": true,
+      "limit": {
+        "weekday_dates_per_block": 5,
+        "weekend_dates_per_block": 2
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "verified in both 2010 and 2014 blocks by reshaping day-of-week rows"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_window_first_364_dates",
+      "value": true,
+      "limit": {
+        "start": "Jan 1",
+        "end": "Dec 30",
+        "dates_used": 364
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "2010 used 2010-01-01..2010-12-30; 2014 used 2014-01-01..2014-12-30"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_dropped_dec31_info",
+      "value": true,
+      "limit": {
+        "dropped_date": "Dec 31",
+        "2010_dow": 5,
+        "2014_dow": 3,
+        "weekday": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "dropped 2010-12-31 dow=5 births=9751; 2014-12-31 dow=3 births=11990"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "seven_day_block_per_draw_denominators",
+      "value": true,
+      "limit": {
+        "weekday_dates_per_draw": 260,
+        "weekend_dates_per_draw": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "52 blocks x 5 weekday dates / 52 blocks x 2 weekend dates per resampled draw"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_strata_and_B",
+      "value": true,
+      "limit": {
+        "B": 2000,
+        "seed": 12345,
+        "strata": {
+          "2010_weekday_dates": 261,
+          "2010_weekend_dates": 104,
+          "2014_weekday_dates": 261,
+          "2014_weekend_dates": 104
+        }
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "day draws=2000 seed=12345"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "block_level_B_and_seed",
+      "value": true,
+      "limit": {
+        "B": 2000,
+        "seed": 12345,
+        "block_mode": "primary_52_consecutive_seven_day_blocks_first_364_dates_dec31_dropped"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "block draws=2000 seed=12345"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "all_draw_statistics_finite_and_expected_length",
+      "value": true,
+      "limit": {
+        "finite_draws_per_statistic": 2000,
+        "statistics": [
+          "G2010",
+          "G2014",
+          "delta",
+          "G_E",
+          "G_W",
+          "C_E",
+          "C_W",
+          "sum_C",
+          "interaction",
+          "share_E",
+          "share_W",
+          "recovery",
+          "G_prop",
+          "delta_prop"
+        ]
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "no non-finite draw values in either sensitivity; recovery/share denominators nonzero on every draw"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "quantiles_ordered_and_95_interval_shape",
+      "value": true,
+      "limit": "lo_95 <= median <= hi_95 and lo_95 <= hi_95 for every statistic, both sensitivities; constant delta_prop baseline may give the degenerate interval [0,0]",
+      "status": "PASS",
+      "pass": true,
+      "note": "checked across all 14 statistics at both sensitivities"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "nan_counts_zero_all_statistics",
+      "value": true,
+      "limit": {
+        "nan_counts": {
+          "G2010": 0,
+          "G2014": 0,
+          "delta": 0,
+          "G_E": 0,
+          "G_W": 0,
+          "C_E": 0,
+          "C_W": 0,
+          "sum_C": 0,
+          "interaction": 0,
+          "share_E": 0,
+          "share_W": 0,
+          "recovery": 0,
+          "G_prop": 0,
+          "delta_prop": 0
+        }
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "day nan_counts={'G2010': 0, 'G2014': 0, 'delta': 0, 'G_E': 0, 'G_W': 0, 'C_E': 0, 'C_W': 0, 'sum_C': 0, 'interaction': 0, 'share_E': 0, 'share_W': 0, 'recovery': 0, 'G_prop': 0, 'delta_prop': 0}; block nan_counts={'G2010': 0, 'G2014': 0, 'delta': 0, 'G_E': 0, 'G_W': 0, 'C_E': 0, 'C_W': 0, 'sum_C': 0, 'interaction': 0, 'share_E': 0, 'share_W': 0, 'recovery': 0, 'G_prop': 0, 'delta_prop': 0}"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_E_lo95_interval_reference",
+      "value": -3.1632995953292897,
+      "limit": {
+        "protocol_value": -3.24,
+        "tolerance": 0.5
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "protocol direction-piece approximate 95% interval for C_E; actual quantile [-3.1633, -0.6711]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_E_hi95_interval_reference",
+      "value": -0.6711483798774779,
+      "limit": {
+        "protocol_value": -0.74,
+        "tolerance": 0.5
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "upper 97.5th percentile against protocol approximate interval upper edge within 0.5 pp"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_W_lo95_interval_reference",
+      "value": -2.1720451602648887,
+      "limit": {
+        "protocol_value": -2.17,
+        "tolerance": 0.5
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "protocol direction-piece approximate 95% interval for C_W; actual quantile [-2.1720, -0.5512]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_W_hi95_interval_reference",
+      "value": -0.5511848429628878,
+      "limit": {
+        "protocol_value": -0.53,
+        "tolerance": 0.5
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "upper 97.5th percentile against protocol approximate interval upper edge within 0.5 pp"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_E_ci_excludes_zero",
+      "value": true,
+      "limit": {
+        "lo_95": "< 0 if negative contribution",
+        "hi_95": "< 0"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "CI [-3.1633, -0.6711]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_C_W_ci_excludes_zero",
+      "value": true,
+      "limit": {
+        "lo_95": "< 0 if negative contribution",
+        "hi_95": "< 0"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "CI [-2.1720, -0.5512]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_level_delta_ci_excludes_zero",
+      "value": true,
+      "limit": {
+        "interval": "95% bootstrap percentile interval excludes 0"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "CI [-4.8420, -1.8569]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "block_level_C_E_C_W_intervals_exclude_zero",
+      "value": true,
+      "limit": [
+        "both intervals exclude 0"
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "block C_E [-2.9394, -0.9664], C_W [-2.2981, -0.5278]"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "day_and_block_zero_exclusion_agreement",
+      "value": true,
+      "limit": {
+        "C_E": true,
+        "C_W": true,
+        "delta": true,
+        "sum_C": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "same exclusion-of-zero status for both contributions, delta and sum_C across sensitivities"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "same_seed_day_level_bootstrap_reproduces_exactly",
+      "value": true,
+      "limit": {
+        "seed": 12345,
+        "B": 2000
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "rerun with identical seed reproduces every draw statistic and resampled mean array bit-for-bit"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "same_seed_block_level_bootstrap_reproduces_exactly",
+      "value": true,
+      "limit": {
+        "seed": 12345,
+        "B": 2000
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "rerun with identical seed reproduces every draw statistic and resampled mean array bit-for-bit"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "alt_seed_verdict_robustness",
+      "value": "both sides contribute as expected",
+      "limit": {
+        "seed": 12346,
+        "expected": "both sides contribute as expected",
+        "C_E_ci": [
+          -3.1416656700994934,
+          -0.769609063425007
+        ],
+        "C_W_ci": [
+          -2.132900797999347,
+          -0.4995328719527932
+        ]
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "optional robustness rerun at seed+1; primary seed remains 12345"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "trimmed_window_point_structure",
+      "value": true,
+      "limit": {
+        "dates": 364,
+        "weekday_dates": 260,
+        "weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "trimmed kept: {'2010': 260, '2014': 260} weekday, {'2010': 104, '2014': 104} weekend"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "trimmed_window_core_pp_quantity_changes",
+      "value": {
+        "delta": -0.04681817657902343,
+        "C_E": 0.0016357883138695684,
+        "C_W": -0.04696525401716656,
+        "sum_C": -0.04532946570329699,
+        "interaction": -0.00148871087572644
+      },
+      "limit": {
+        "heuristic": "< 0.05 pp for core decomposition quantities delta/C_E/C_W/sum_C/interaction"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "max core pp change=0.046965 pp (largest C_W-Delta impact); dropping Dec 31 moves the core decomposition quantities less than 0.05 pp"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "trimmed_window_all_pp_quantity_changes",
+      "value": {
+        "G2010": 0.0516051940851483,
+        "G2014": 0.004787017506124869,
+        "delta": -0.04681817657902343,
+        "G_E": 0.05324098239901787,
+        "G_W": 0.00463994006798174,
+        "C_E": 0.0016357883138695684,
+        "C_W": -0.04696525401716656,
+        "sum_C": -0.04532946570329699,
+        "interaction": -0.00148871087572644,
+        "G_prop": 0.0516051940851483,
+        "delta_prop": 0.0
+      },
+      "limit": {
+        "heuristic": "< 0.05 pp for all percent/pp quantities"
+      },
+      "status": "WARN",
+      "pass": false,
+      "note": "max pp shift=0.053241 pp in G_E; G_E (and G2010) shift about 0.053 pp, slightly above the 0.05 pp heuristic; named deviation"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "trimmed_window_fraction_quantity_changes",
+      "value": {
+        "share_E": -0.008536380292539558,
+        "share_W": 0.008274106560990757,
+        "recovery": -0.0002622737315488566
+      },
+      "limit": {
+        "heuristic": "< 0.01 for share/recovery fractions"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "max fraction shift=0.008536; within 0.01"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "trimmed_window_point_identity_checks",
+      "value": true,
+      "limit": {
+        "identities": "C_E=G_E-G10, C_W=G_W-G10, delta=C_E+C_W+interaction"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "trimmed point recomputation preserves decomposition identities"
+    },
+    {
+      "stage": "stage5_bootstrap",
+      "check": "bootstrap_draws_file_written",
+      "value": 464073,
+      "limit": {
+        "file": "results/bootstrap_draws.npz",
+        "required_min_bytes": 1
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "38 flat float arrays; block_mode=primary_52_consecutive_seven_day_blocks_first_364_dates_dec31_dropped"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_primary_day_level_label",
+      "value": "both sides contribute as expected",
+      "limit": {
+        "rule": "Decompose the observed 2010->2014 weekday-weekend gap fall delta = G2014-G2010 into weekend-only contribution C_E = G_E-G2010 with G_E=100*(1-E2014/W2010), and weekday-only contribution C_W = G_W-G2010 with G_W=100*(1-E2010/W2014); C_E+C_W+interaction=delta. Verdict precedence: 'no material difference' if |delta|<1.0 pp; else 'both sides contribute as expected' if C_E<0 and C_W<0, each magnitude >=0.5 pp, each 95% bootstrap interval excludes 0, and sum_C reproduces >=80% of delta; else 'the other way (one side alone accounts for the whole fall)' if |C_E|>=|delta| or |C_W|>=|delta|; else 'cannot tell (one contribution interval includes 0)' if either contribution interval includes 0 (literal other-way clause; flag recorded); else 'cannot tell (criteria not met; no one-sided full account)'.",
+        "expected_protocol": "both sides contribute as expected"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "inputs delta=-3.332890 pp, C_E=-1.937358 pp, C_W=-1.352656 pp, recovery=0.987135, day C_E CI=[-3.1633,-0.6711], C_W CI=[-2.1720,-0.5512]"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_block_sensitivity_label",
+      "value": "both sides contribute as expected",
+      "limit": {
+        "expected_protocol": "both sides contribute as expected"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "seven-day-block sensitivity intervals C_E=[-2.9394,-0.9664], C_W=[-2.2981,-0.5278]"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_effective_label",
+      "value": "both sides contribute as expected",
+      "limit": {
+        "expected_protocol": "both sides contribute as expected",
+        "precedence": "primary day-level; disagreement -> cannot tell"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "effective source: primary day-level rule label; seven-day-block sensitivity gives the same label"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_booleans",
+      "value": {
+        "day_level": {
+          "no_material_difference": false,
+          "delta_under_1_0_pp": false,
+          "both_contributions_negative": true,
+          "both_magnitudes_at_least_0_5_pp": true,
+          "both_intervals_exclude_zero": true,
+          "recovery_at_least_0_80": true,
+          "both_sides_contribute_as_expected": true,
+          "one_interval_includes_zero": false,
+          "one_side_alone_accounts_for_whole_fall": false,
+          "ci_ce_excludes_zero": true,
+          "ci_cw_excludes_zero": true,
+          "ci_ce_includes_zero": false,
+          "ci_cw_includes_zero": false
+        },
+        "block_level": {
+          "no_material_difference": false,
+          "delta_under_1_0_pp": false,
+          "both_contributions_negative": true,
+          "both_magnitudes_at_least_0_5_pp": true,
+          "both_intervals_exclude_zero": true,
+          "recovery_at_least_0_80": true,
+          "both_sides_contribute_as_expected": true,
+          "one_interval_includes_zero": false,
+          "one_side_alone_accounts_for_whole_fall": false,
+          "ci_ce_excludes_zero": true,
+          "ci_cw_excludes_zero": true,
+          "ci_ce_includes_zero": false,
+          "ci_cw_includes_zero": false
+        }
+      },
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "all clause flags of both sensitivities recorded; literal other-way flags mirrored in clause_flags"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_clause_flags_literal_other_way",
+      "value": {
+        "day_level": {
+          "both_sides_expected_clause": true,
+          "other_way_clause_interval_includes_zero": false,
+          "other_way_clause_one_side_alone": false,
+          "no_material_difference_clause": false,
+          "cannot_tell_clause_intervals_include_zero": false,
+          "literal_other_way_flag": false,
+          "literal_other_way_flag_when_label_is_cannot_tell": false
+        },
+        "block_level": {
+          "both_sides_expected_clause": true,
+          "other_way_clause_interval_includes_zero": false,
+          "other_way_clause_one_side_alone": false,
+          "no_material_difference_clause": false,
+          "cannot_tell_clause_intervals_include_zero": false,
+          "literal_other_way_flag": false,
+          "literal_other_way_flag_when_label_is_cannot_tell": false
+        }
+      },
+      "limit": {
+        "literal_other_way_flag": "one contribution interval includes 0 or one side alone accounts for whole fall"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "literal clause flags recorded separately from precedence-based label"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "protocol_expected_verdict_main_result",
+      "value": true,
+      "limit": {
+        "expected": "both sides contribute as expected",
+        "label": "both sides contribute as expected"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "primary day-level verdict and seven-day-block sensitivity both equal 'both sides contribute as expected'"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "verdict_threshold_clause_booleans",
+      "value": true,
+      "limit": {
+        "no_material": false,
+        "both_negative": true,
+        "magnitudes>=0.5": true,
+        "intervals_exclude_0": true,
+        "recovery>=0.80": true,
+        "one_side_alone": false
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "clause booleans of primary verdict; full precision point delta/C_E/C_W/recovery paired with day-level CI"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "shared_protocol_other_clause_not_evaluated",
+      "value": null,
+      "limit": {
+        "owner": "companion pieces of the shared protocol"
+      },
+      "status": "SKIP",
+      "pass": false,
+      "note": "peak around 2009-2010: owned by the companion peak piece; this direction piece starts from the 2010 estimate and does not adjudicate the peak clause"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "shared_protocol_other_clause_not_evaluated",
+      "value": null,
+      "limit": {
+        "owner": "companion pieces of the shared protocol"
+      },
+      "status": "SKIP",
+      "pass": false,
+      "note": "weekday-specific pattern (Tuesday-Thursday vs Monday/Friday): owned by the companion weekday-pattern piece; the weekday profile included here is auxiliary descriptive context only and carries no verdict"
+    },
+    {
+      "stage": "stage6_verdict",
+      "check": "shared_protocol_other_clause_not_evaluated",
+      "value": null,
+      "limit": {
+        "owner": "companion pieces of the shared protocol"
+      },
+      "status": "SKIP",
+      "pass": false,
+      "note": "post-2010 slope: owned by the companion slope piece; this piece decomposes the 2010->2014 fall only and does not test or adjudicate the slope clause"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_all_dates_structure_2010",
+      "value": true,
+      "limit": {
+        "removed_total": 6,
+        "removed_weekday": 4,
+        "removed_weekend": 2,
+        "keeping_weekday_dates": 257,
+        "keeping_weekend_dates": 102,
+        "keeping_total_dates": 359
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "holiday_records weekday/weekend counts=4/2; got {'removed_total': 6, 'removed_weekday': 4, 'removed_weekend': 2, 'keeping_weekday_dates': 257, 'keeping_weekend_dates': 102, 'keeping_total_dates': 359}"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_all_dates_structure_2014",
+      "value": true,
+      "limit": {
+        "removed_total": 6,
+        "removed_weekday": 6,
+        "removed_weekend": 0,
+        "keeping_weekday_dates": 255,
+        "keeping_weekend_dates": 104,
+        "keeping_total_dates": 359
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "holiday_records weekday/weekend counts=6/0; got {'removed_total': 6, 'removed_weekday': 6, 'removed_weekend': 0, 'keeping_weekday_dates': 255, 'keeping_weekend_dates': 104, 'keeping_total_dates': 359}"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_identity_C_E",
+      "value": true,
+      "limit": {
+        "C_E": "G_E-G2010"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-1.78225197 vs -1.78225197"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_identity_C_W",
+      "value": true,
+      "limit": {
+        "C_W": "G_W-G2010"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-1.20634390 vs -1.20634390"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_identity_delta",
+      "value": true,
+      "limit": {
+        "delta": "C_E+C_W+interaction"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-3.02390581 vs -3.02390581"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_identity_interaction_algebra",
+      "value": true,
+      "limit": {
+        "interaction": "100*(E14-E10)*(1/W10-1/W14)"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-0.03530994 vs -0.03530994"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_recovery_under_0_8_negative",
+      "value": true,
+      "limit": {
+        "recovery_at_least_0_80": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "recovery=0.988323"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_G2010",
+      "value": 39.1103777209789,
+      "limit": {
+        "secondary_reference_value": 39.1104,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_G2014",
+      "value": 36.086471910618215,
+      "limit": {
+        "secondary_reference_value": 36.0865,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_delta",
+      "value": -3.023905810360688,
+      "limit": {
+        "secondary_reference_value": -3.0239,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_G_E",
+      "value": 37.32812575209601,
+      "limit": {
+        "secondary_reference_value": 37.3281,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_G_W",
+      "value": 37.9040338176544,
+      "limit": {
+        "secondary_reference_value": 37.904,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_C_E",
+      "value": -1.7822519688828962,
+      "limit": {
+        "secondary_reference_value": -1.7823,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_C_W",
+      "value": -1.2063439033245018,
+      "limit": {
+        "secondary_reference_value": -1.2063,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_sum_C",
+      "value": -2.988595872207398,
+      "limit": {
+        "secondary_reference_value": -2.9886,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_interaction",
+      "value": -0.03530993815328998,
+      "limit": {
+        "secondary_reference_value": -0.0353,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_share_E",
+      "value": 0.5893873951947965,
+      "limit": {
+        "secondary_reference_value": 0.5894,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_share_W",
+      "value": 0.3989356742499233,
+      "limit": {
+        "secondary_reference_value": 0.3989,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_recovery",
+      "value": 0.9883230694447198,
+      "limit": {
+        "secondary_reference_value": 0.9883,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_all_still_expected_direction",
+      "value": true,
+      "limit": {
+        "delta<0": true,
+        "C_E<0": true,
+        "C_W<0": true,
+        "magnitudes>=0.5": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "point delta=-3.023906 pp (main -3.3329 pp; exclusion shifts magnitude to about 3.02 pp), C_E=-1.782252, C_W=-1.206344, recovery=0.988323"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_day_bootstrap_strata",
+      "value": true,
+      "limit": {
+        "strata": {
+          "2010_weekday_dates": 257,
+          "2010_weekend_dates": 102,
+          "2014_weekday_dates": 255,
+          "2014_weekend_dates": 104
+        },
+        "B": 2000,
+        "seed": 12345
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "same seed 12345, same B=2000, new strata after excluding all federal holiday dates"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_day_bootstrap_finite_and_shape",
+      "value": true,
+      "limit": {
+        "finite_draws": 2000,
+        "nan_counts": {
+          "G2010": 0,
+          "G2014": 0,
+          "delta": 0,
+          "G_E": 0,
+          "G_W": 0,
+          "C_E": 0,
+          "C_W": 0,
+          "sum_C": 0,
+          "interaction": 0,
+          "share_E": 0,
+          "share_W": 0,
+          "recovery": 0,
+          "G_prop": 0,
+          "delta_prop": 0
+        },
+        "quantile_order": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary holiday bootstrap: finite draws, no NaN denominators, quantiles ordered"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_exclusion_day_bootstrap_verdict",
+      "value": "both sides contribute as expected",
+      "limit": {
+        "reference": "both sides contribute as expected",
+        "day_C_E_ci": [
+          -2.9108016205247056,
+          -0.48671605471151486
+        ],
+        "day_C_W_ci": [
+          -1.789055632549496,
+          -0.5681064660666879
+        ],
+        "booleans": {
+          "no_material_difference": false,
+          "delta_under_1_0_pp": false,
+          "both_contributions_negative": true,
+          "both_magnitudes_at_least_0_5_pp": true,
+          "both_intervals_exclude_zero": true,
+          "recovery_at_least_0_80": true,
+          "both_sides_contribute_as_expected": true,
+          "one_interval_includes_zero": false,
+          "one_side_alone_accounts_for_whole_fall": false,
+          "ci_ce_excludes_zero": true,
+          "ci_cw_excludes_zero": true,
+          "ci_ce_includes_zero": false,
+          "ci_cw_includes_zero": false
+        },
+        "clause_flags": {
+          "both_sides_expected_clause": true,
+          "other_way_clause_interval_includes_zero": false,
+          "other_way_clause_one_side_alone": false,
+          "no_material_difference_clause": false,
+          "cannot_tell_clause_intervals_include_zero": false,
+          "literal_other_way_flag": false,
+          "literal_other_way_flag_when_label_is_cannot_tell": false
+        }
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary robustness only: holiday exclusion recomputes the direction verdict on new strata; the main 3.33 pp / 3.22 pp decomposition is not replaced by the holiday-excluded figures"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_structure_2010",
+      "value": true,
+      "limit": {
+        "removed_total": 4,
+        "removed_weekday": 4,
+        "removed_weekend": 0,
+        "keeping_weekday_dates": 257,
+        "keeping_weekend_dates": 104,
+        "keeping_total_dates": 361
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got {'removed_total': 4, 'removed_weekday': 4, 'removed_weekend': 0, 'keeping_weekday_dates': 257, 'keeping_weekend_dates': 104, 'keeping_total_dates': 361}"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_structure_2014",
+      "value": true,
+      "limit": {
+        "removed_total": 6,
+        "removed_weekday": 6,
+        "removed_weekend": 0,
+        "keeping_weekday_dates": 255,
+        "keeping_weekend_dates": 104,
+        "keeping_total_dates": 359
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "got {'removed_total': 6, 'removed_weekday': 6, 'removed_weekend': 0, 'keeping_weekday_dates': 255, 'keeping_weekend_dates': 104, 'keeping_total_dates': 359}"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_identity_C_E",
+      "value": true,
+      "limit": {
+        "C_E": "G_E-G2010"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-1.92554523 vs -1.92554523"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_identity_C_W",
+      "value": true,
+      "limit": {
+        "C_W": "G_W-G2010"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-1.20350498 vs -1.20350498"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_identity_delta",
+      "value": true,
+      "limit": {
+        "delta": "C_E+C_W+interaction"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-3.16719907 vs -3.16719907"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_identity_interaction_algebra",
+      "value": true,
+      "limit": {
+        "interaction": "100*(E14-E10)*(1/W10-1/W14)"
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "-0.03814886 vs -0.03814886"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_recovery_under_0_8_negative",
+      "value": true,
+      "limit": {
+        "recovery_at_least_0_80": true
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "recovery=0.987955"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_G2010",
+      "value": 39.25367097841005,
+      "limit": {
+        "secondary_reference_value": 39.2537,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_G2014",
+      "value": 36.086471910618215,
+      "limit": {
+        "secondary_reference_value": 36.0865,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_delta",
+      "value": -3.1671990677918345,
+      "limit": {
+        "secondary_reference_value": -3.1672,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_G_E",
+      "value": 37.32812575209601,
+      "limit": {
+        "secondary_reference_value": 37.3281,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_G_W",
+      "value": 38.05016599805828,
+      "limit": {
+        "secondary_reference_value": 38.0502,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_C_E",
+      "value": -1.9255452263140427,
+      "limit": {
+        "secondary_reference_value": -1.9255,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_C_W",
+      "value": -1.2035049803517666,
+      "limit": {
+        "secondary_reference_value": -1.2035,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_sum_C",
+      "value": -3.1290502066658092,
+      "limit": {
+        "secondary_reference_value": -3.1291,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_interaction",
+      "value": -0.038148861126025224,
+      "limit": {
+        "secondary_reference_value": -0.0381,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_share_E",
+      "value": 0.6079646984919485,
+      "limit": {
+        "secondary_reference_value": 0.608,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_share_W",
+      "value": 0.379990317814424,
+      "limit": {
+        "secondary_reference_value": 0.38,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "holiday_weekday_only_recovery",
+      "value": 0.9879550163063724,
+      "limit": {
+        "secondary_reference_value": 0.988,
+        "tolerance": 0.01
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "secondary-only reference from the independence recomputation; never substituted for the main figure"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_out_of_hospital_gain",
+      "value": 26147.0,
+      "limit": {
+        "protocol_value": 26147.0,
+        "tolerance": 0.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "58743-32596 from the published aggregates"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_gain_relative_pct",
+      "value": 80.21536384832496,
+      "limit": {
+        "protocol_value": 80.21,
+        "tolerance": 0.12
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "protocol headline +80.2%; exact 80.21% from published integer counts"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_gain_over_weekend_rise_pct",
+      "value": 103.84447356924422,
+      "limit": {
+        "protocol_value": 103.84,
+        "tolerance": 0.2
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "gain 26,147 is 103.84% of weekend rise 25,179; protocol approximate 104%"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_uniform_two_of_seven_count",
+      "value": 7470.571428571428,
+      "limit": {
+        "protocol_value": 7470.57,
+        "tolerance": 1.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "gain*2/7=7470.6; protocol approximate 7,470"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_uniform_share_of_weekend_rise_pct",
+      "value": 29.669849591212632,
+      "limit": {
+        "protocol_value": 29.67,
+        "tolerance": 0.35
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "7470.6/25179=29.67%, protocol approximate 30%; uniform share of gain is 28.57%"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_at_weekend_share_count",
+      "value": 5342.903348483442,
+      "limit": {
+        "protocol_value": 5350.0,
+        "tolerance": 12.0
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "gain*2014 weekend birth share 20.4341% gives 5342.90 births; protocol approximate 5,350"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_at_weekend_share_of_rise_pct",
+      "value": 21.219680481684904,
+      "limit": {
+        "protocol_value": 21.0,
+        "tolerance": 0.35
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "5342.90/25179=21.22%; protocol approximate 21%"
+    },
+    {
+      "stage": "secondary_checks",
+      "check": "contextual_no_place_variable_and_no_attribution",
+      "value": false,
+      "limit": {
+        "daily_tables_columns": [
+          "year",
+          "month",
+          "date_of_month",
+          "day_of_week",
+          "births"
+        ]
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "contextual arithmetic cannot attribute a place or mechanism and is not used in the verdict"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_series_length_and_years",
+      "value": true,
+      "limit": {
+        "years": 21,
+        "range": [
+          1994,
+          2014
+        ]
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "n=21, first=1994, last=2014"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_1994_W",
+      "value": 11728.011538461538,
+      "limit": {
+        "protocol_value": 11728.0,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "1994 weekday dates=260, weekend dates=105"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_1994_E",
+      "value": 8604.609523809524,
+      "limit": {
+        "protocol_value": 8604.6,
+        "tolerance": 0.06
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "1994 weekend mean per date"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_1994_G",
+      "value": 26.631982791020835,
+      "limit": {
+        "protocol_value": 26.63,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "1994 observed gap"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_2010_G",
+      "value": 38.881005317903735,
+      "limit": {
+        "protocol_value": 38.88,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "matches piece year 2010"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_2014_G",
+      "value": 35.54811503488351,
+      "limit": {
+        "protocol_value": 35.55,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "matches piece year 2014"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_change_1994_to_2010_pp",
+      "value": 12.2490225268829,
+      "limit": {
+        "protocol_value": 12.25,
+        "tolerance": 0.02
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "2010 gap minus 1994 gap"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_change_2010_to_2014_pp",
+      "value": -3.3328902830202267,
+      "limit": {
+        "protocol_value": -3.33,
+        "tolerance": 0.03
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "same fall as piece delta; annual series uses the harmonised CDC+SSA series"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_change_1994_to_2014_pp",
+      "value": 8.916132243862673,
+      "limit": {
+        "protocol_value": 8.92,
+        "tolerance": 0.03
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "2014 gap minus 1994 gap"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_identity_1994_to_2014",
+      "value": true,
+      "limit": [
+        "chg_1994_2010 + chg_2010_2014 == chg_1994_2014"
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "12.249023 + -3.332890 = 8.916132"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "annual_gap_series_1994_2014_years_and_gaps_1994_2014",
+      "value": {
+        "gaps_1994": 26.632,
+        "gaps_2010": 38.881,
+        "gaps_2014": 35.5481
+      },
+      "limit": null,
+      "status": "PASS",
+      "pass": true,
+      "note": "harmonised annual series 1994-2014; 1994-2010 rise 12.25 pp, 2010-2014 fall 3.33 pp, 1994-2014 rise 8.92 pp; user framing"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_rows",
+      "value": true,
+      "limit": {
+        "rows": 14,
+        "days": "Monday..Sunday",
+        "changes_rows": 7
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "profile rows=14"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_aggregates_match_year_stats_2010",
+      "value": true,
+      "limit": {
+        "weekday_total": 3261638,
+        "weekend_total": 794337,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "profile sums weekday=3261638 weekend=794337 dates=261/104; year stats weekday=3261638 weekend=794337 dates=261/104"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_weekday_mean_matches_W_2010",
+      "value": 12496.697318007662,
+      "limit": {
+        "reference": 12496.697318007662,
+        "tolerance": 1e-08
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_weekend_mean_matches_E_2010",
+      "value": 7637.8557692307695,
+      "limit": {
+        "reference": 7637.8557692307695,
+        "tolerance": 1e-08
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_aggregates_match_year_stats_2014",
+      "value": true,
+      "limit": {
+        "weekday_total": 3191016,
+        "weekend_total": 819516,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "profile sums weekday=3191016 weekend=819516 dates=261/104; year stats weekday=3191016 weekend=819516 dates=261/104"
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_weekday_mean_matches_W_2014",
+      "value": 12226.114942528735,
+      "limit": {
+        "reference": 12226.114942528735,
+        "tolerance": 1e-08
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_weekend_mean_matches_E_2014",
+      "value": 7879.961538461538,
+      "limit": {
+        "reference": 7879.961538461538,
+        "tolerance": 1e-08
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "stage": "auxiliary_context",
+      "check": "weekday_profile_auxiliary_only",
+      "value": {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "change_births_per_date": {
+          "Monday": 51.81,
+          "Tuesday": -309.25,
+          "Wednesday": -601.99,
+          "Thursday": -488.25,
+          "Friday": -12.6,
+          "Saturday": 271.48,
+          "Sunday": 212.73
+        },
+        "change_pct": {
+          "Monday": 0.44,
+          "Tuesday": -2.37,
+          "Wednesday": -4.69,
+          "Thursday": -3.85,
+          "Friday": -0.1,
+          "Saturday": 3.36,
+          "Sunday": 2.96
+        }
+      },
+      "limit": [
+        "companion piece owns weekday-specific verdict clause"
+      ],
+      "status": "PASS",
+      "pass": true,
+      "note": "descriptive Monday-Sunday means for 2010 and 2014 only; no verdict drawn here; companion owns Tue-Thu vs Mon/Fri clause"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_data_provenance",
+      "value": true,
+      "limit": {
+        "path": "results/data_provenance.json",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=6084, sha256=60b5d90f97894972b4b29fa5e567d461cc0a02f5ee5bf26d81decdc49e5c6aac"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_year_means",
+      "value": true,
+      "limit": {
+        "path": "results/year_means.csv",
+        "bytes_min": 1,
+        "rows": 2
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=566, sha256=894e71fd745eca865ae984e70d324abc2472601def38edd5edbd58ce05ff9450"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_decomposition",
+      "value": true,
+      "limit": {
+        "path": "results/decomposition.csv",
+        "bytes_min": 1,
+        "rows": 14
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=2711, sha256=2e3240e61ffba83eee54f74889c862b3c5800864028a1493833f5d7b512d53a2"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_bootstrap_summary",
+      "value": true,
+      "limit": {
+        "path": "results/bootstrap_summary.json",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=17345, sha256=c650817cc099c8b1c4a00bb12a32dbd9e60b79f668570a3c57c2596a264dddb6"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_bootstrap_draws",
+      "value": true,
+      "limit": {
+        "path": "results/bootstrap_draws.npz",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=464073, sha256=3da60d309b3f9e5b09d44789cb5ef204dadf6d41d2cdc45598bdf4c3d8106d26"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_verdict",
+      "value": true,
+      "limit": {
+        "path": "results/verdict.json",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=5758, sha256=5fe1fba691715a07180c8e461774eeb407d82adb6b591dcb325d53521e572eae"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_secondary_checks",
+      "value": true,
+      "limit": {
+        "path": "results/secondary_checks.json",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=27793, sha256=b6fe600c1b070605434b10d877976725b38fd62369801c4fa61c78935fe20a65"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_reporting_values",
+      "value": true,
+      "limit": {
+        "path": "results/reporting_values.json",
+        "bytes_min": 1,
+        "rows": null
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=11808, sha256=1baebfbecaa8271cad6e49bbdc70a70744c554a37cac944a7a963e69afeb0141"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_annual_gap_series",
+      "value": true,
+      "limit": {
+        "path": "results/annual_gap_series.csv",
+        "bytes_min": 1,
+        "rows": 21
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=1826, sha256=29b492d0ce5826e9a350c0f21f2c4c4b1d6a201f8b2760a66c920e9d805251e4"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_weekday_profile",
+      "value": true,
+      "limit": {
+        "path": "results/weekday_profile.csv",
+        "bytes_min": 1,
+        "rows": 14
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=1004, sha256=3d2db733f41a2ee91b625ec27521cf3fcf6d9dd858d0f1bfa9bcc98084b692aa"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "artifact_written_weekday_profile_changes",
+      "value": true,
+      "limit": {
+        "path": "results/weekday_profile_changes.csv",
+        "bytes_min": 1,
+        "rows": 7
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "bytes=594, sha256=7a56446b596f875761c48608b2ea93734c1d95e3d71328ba75aa5fbba4b4eaa2"
+    },
+    {
+      "stage": "stage6_prose",
+      "check": "prose_keys_complete_and_label_counts",
+      "value": {
+        "present_keys": [
+          "chart_series_label",
+          "chart_xlabel",
+          "chart_ylabel",
+          "figure_caption",
+          "figure_title",
+          "forest_categories",
+          "forest_error_label",
+          "forest_sides",
+          "forest_title",
+          "interpretation",
+          "summary",
+          "waterfall_categories",
+          "waterfall_title"
+        ],
+        "missing_keys": [],
+        "label_count_errors": []
+      },
+      "limit": {
+        "required_keys": [
+          "summary",
+          "interpretation",
+          "figure_caption",
+          "figure_title",
+          "waterfall_title",
+          "forest_title",
+          "chart_ylabel",
+          "chart_xlabel",
+          "chart_series_label",
+          "waterfall_categories",
+          "forest_categories",
+          "forest_error_label",
+          "forest_sides"
+        ],
+        "waterfall_categories_len": 5,
+        "forest_categories_len": 6,
+        "forest_sides_len": 2
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "present=13/13; prose text is embedded verbatim from prose.json, lengths/types only checked here"
+    },
+    {
+      "stage": "stage6_prose",
+      "check": "prose_embedded_verbatim",
+      "value": true,
+      "limit": "writer text copied verbatim",
+      "status": "PASS",
+      "pass": true,
+      "note": "file=prose.json"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "exp_gen_sol_out_shape_local_validation",
+      "value": "valid",
+      "limit": {
+        "schema": "exp_gen_sol_out",
+        "errors": []
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "local validator equivalent: top-level datasets/metadata only; one dataset entry with input/output and only predict_*/metadata_* optional string fields"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "json_strict_serializable_no_nan",
+      "value": true,
+      "limit": {
+        "allow_nan": false,
+        "ensure_ascii": false
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "json.dumps succeeded with no NaN/Infinity tokens"
+    },
+    {
+      "stage": "stage7_outputs",
+      "check": "checks_file_written",
+      "value": true,
+      "limit": {
+        "path": "results/checks.json",
+        "bytes_min": 1
+      },
+      "status": "PASS",
+      "pass": true,
+      "note": "complete checks log saved under results"
+    }
+  ]
+}

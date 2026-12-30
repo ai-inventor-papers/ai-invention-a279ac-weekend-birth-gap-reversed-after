@@ -1,0 +1,193 @@
+{
+  "downloads": {
+    "cdc": {
+      "key": "cdc",
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "local_path": "data/US_births_1994-2003_CDC_NCHS.csv",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "route": "requests",
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "downloaded_at_utc": "2026-12-30T11:18:41Z",
+      "attempts": [
+        {
+          "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+          "route": "requests",
+          "ok": true,
+          "bytes": 64494,
+          "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+          "duration_s": 0.23
+        }
+      ]
+    },
+    "ssa": {
+      "key": "ssa",
+      "filename": "US_births_2000-2014_SSA.csv",
+      "local_path": "data/US_births_2000-2014_SSA.csv",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+      "route": "requests",
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "downloaded_at_utc": "2026-12-30T11:18:42Z",
+      "attempts": [
+        {
+          "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+          "route": "requests",
+          "ok": true,
+          "bytes": 96748,
+          "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+          "duration_s": 0.23
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "python_implementation": "cpython",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "requests": "2.34.2",
+    "loguru": "0.8.0"
+  },
+  "raw_files": {
+    "cdc": {
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "route": "requests",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv"
+    },
+    "ssa": {
+      "filename": "US_births_2000-2014_SSA.csv",
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "route": "requests",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+    }
+  },
+  "urls_contract": {
+    "cdc": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+    "ssa": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+    "note": "fixed raw URLs of the FiveThirtyEight births tables; download helper also records jsDelivr/GitHub fallbacks attempted only if the raw route failed"
+  },
+  "raw_table_contract_summary": {
+    "cdc": {
+      "n_rows": 3652,
+      "expected_rows": 3652,
+      "calendar_mismatch_count": 0,
+      "duplicate_date_rows": 0,
+      "missing_dates": 0,
+      "extra_dates": 0,
+      "calendar_assumption_mode": "day_of_week_column_verified_against_calendar"
+    },
+    "ssa": {
+      "n_rows": 5479,
+      "expected_rows": 5479,
+      "calendar_mismatch_count": 0,
+      "duplicate_date_rows": 0,
+      "missing_dates": 0,
+      "extra_dates": 0,
+      "calendar_assumption_mode": "day_of_week_column_verified_against_calendar"
+    }
+  },
+  "harmonized_series_summary": {
+    "n_rows": 7670,
+    "date_min": "1994-01-01",
+    "date_max": "2014-12-31",
+    "cdc_rows_1994_1999": 2191,
+    "ssa_rows_2000_2014": 5479,
+    "n_unique_dates": 7670,
+    "duplicate_dates": 0,
+    "years": [
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "total_births_sum": 85712738,
+    "source_split": "CDC_NCHS 1994-1999 + SSA 2000-2014"
+  },
+  "overlap_calibration": {
+    "n_shared_dates": 1461,
+    "expected_shared_dates": 1461,
+    "shared_dates_by_year": {
+      "2000": 366,
+      "2001": 365,
+      "2002": 365,
+      "2003": 365
+    },
+    "per_year": [
+      {
+        "year": 2000,
+        "n_cdc_dates": 366,
+        "n_ssa_dates": 366,
+        "n_shared_dates": 366,
+        "cdc_gap_pct": 31.480831318982684,
+        "ssa_gap_pct": 31.641815349518875,
+        "diff_cdc_minus_ssa_pp": -0.16098403053619137,
+        "abs_diff_pp": 0.16098403053619137,
+        "within_protocol_0_16_to_0_28": true,
+        "within_plausible_0_10_to_0_35": true
+      },
+      {
+        "year": 2001,
+        "n_cdc_dates": 365,
+        "n_ssa_dates": 365,
+        "n_shared_dates": 365,
+        "cdc_gap_pct": 32.72827294489411,
+        "ssa_gap_pct": 32.93668969506407,
+        "diff_cdc_minus_ssa_pp": -0.20841675016995964,
+        "abs_diff_pp": 0.20841675016995964,
+        "within_protocol_0_16_to_0_28": true,
+        "within_plausible_0_10_to_0_35": true
+      },
+      {
+        "year": 2002,
+        "n_cdc_dates": 365,
+        "n_ssa_dates": 365,
+        "n_shared_dates": 365,
+        "cdc_gap_pct": 34.02862193946876,
+        "ssa_gap_pct": 34.308610716603994,
+        "diff_cdc_minus_ssa_pp": -0.2799887771352303,
+        "abs_diff_pp": 0.2799887771352303,
+        "within_protocol_0_16_to_0_28": true,
+        "within_plausible_0_10_to_0_35": true
+      },
+      {
+        "year": 2003,
+        "n_cdc_dates": 365,
+        "n_ssa_dates": 365,
+        "n_shared_dates": 365,
+        "cdc_gap_pct": 35.06277912440526,
+        "ssa_gap_pct": 35.33674281501877,
+        "diff_cdc_minus_ssa_pp": -0.2739636906135132,
+        "abs_diff_pp": 0.2739636906135132,
+        "within_protocol_0_16_to_0_28": true,
+        "within_plausible_0_10_to_0_35": true
+      }
+    ],
+    "abs_diff_range": [
+      0.16098403053619137,
+      0.2799887771352303
+    ],
+    "all_within_protocol_0_16_to_0_28": true,
+    "used_only_for_calibration": true
+  }
+}

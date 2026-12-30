@@ -1,0 +1,425 @@
+{
+  "rounding_rules": "Raw fields keep full double precision. Presentation: per-date means/SDs/SEs 1 decimal; totals integer counts exact; G and percentage-point contributions/interactions 2 decimals; percent changes 2 decimals; bootstrap medians and 95% bounds 2 decimals for every statistic (plan convention); point share/recovery fractions carry 3 decimals in tables while direction prose prints shares .58/.41 and recovery 98.8%; contextual percentages 2 decimals and derived contextual counts 2 decimals. Round each value directly from its unrounded computation; sums/differences of rounded printed components can differ in the last digit (see direction_checkpoint_rounded and protocol_rounded_inputs_reconstruction: raw recovery rounds .987 at 3 decimals (98.71%); recomputation from rounded one-decimal means also gives .987/98.71%, while the protocol printed headline 98.8% comes from its rounded component ratio -3.29/-3.33=0.98799; raw weekday total fall 70,622 vs rounded-input headline 70,627; raw weekend rise 25,179 vs rounded-input headline about 25,180).",
+  "direction_checkpoint_rounded": {
+    "reference_scale": "rounded values exactly as the direction/protocol reports them",
+    "year_means_one_decimal": {
+      "W2010": 12496.7,
+      "E2010": 7637.9,
+      "W2014": 12226.1,
+      "E2014": 7880.0
+    },
+    "totals_exact": {
+      "total2010": 4055975,
+      "total2014": 4010532
+    },
+    "sd_2010_one_decimal_ddof0": {
+      "sd_W": 968.1,
+      "sd_E": 586.0
+    },
+    "se_2010_one_decimal": {
+      "se_W": 59.9,
+      "se_E": 57.5,
+      "se_diff": 83.0
+    },
+    "gaps_and_contributions_two_decimals": {
+      "G2010_pct": 38.88,
+      "G2014_pct": 35.55,
+      "delta_pp": -3.33,
+      "G_E_pct": 36.94,
+      "G_W_pct": 37.53,
+      "C_E_pp": -1.94,
+      "C_W_pp": -1.35,
+      "sum_C_pp": -3.29,
+      "interaction_pp": -0.04
+    },
+    "shares_two_decimals": {
+      "share_E": 0.58,
+      "share_W": 0.41
+    },
+    "recovery": {
+      "raw_rounded_3dp": 0.987,
+      "protocol_rounded_input_reconstruction_3dp": 0.987,
+      "protocol_headline_fraction": 0.988,
+      "protocol_headline_pct": 98.8,
+      "note": "protocol printed headline ≈0.988 (98.8%) comes from its rounded component ratio 3.29/3.33=0.98799 (rounds .988); raw sum_C/delta and recomputation from rounded one-decimal means give 0.987135 (98.71%, rounds .987)"
+    },
+    "mean_changes": {
+      "weekend_mean_rise_pct": 3.17,
+      "weekday_mean_fall_pct": -2.17,
+      "weekend_mean_change_births_per_date_rounded_1dp": 242.1,
+      "weekday_mean_change_births_per_date_rounded_1dp": -270.6
+    },
+    "protocol_headline_totals_rounded": {
+      "weekday_total_change_headline_rounded": -70627,
+      "weekend_total_change_headline_rounded": 25180,
+      "net_change_headline_rounded": -45447,
+      "exact_total_change": -45443,
+      "exact_weekday_total_change": -70622,
+      "exact_weekend_total_change": 25179,
+      "note": "headlines 70,627 / 25,180 / -45,447 come from rounded per-date changes times date counts; exact integer totals give -70,622 / +25,179 / -45,443 (weekday+weekend change equals total births difference exactly)"
+    },
+    "total_change_pct": -1.12,
+    "abs_fall_per_weekday_date_equivalent": {
+      "raw_value": 416.5012,
+      "raw_rounded_integer": 417,
+      "protocol_says": "about 416; hypothesis rounds to 417"
+    },
+    "weekend_birth_share_2014_pct": 20.43,
+    "weekend_birth_share_2014_pct_protocol_headline": 20.4
+  },
+  "year_stats": {
+    "2010": {
+      "n_dates": 365,
+      "n_weekday_dates": 261,
+      "n_weekend_dates": 104,
+      "weekday_total": 3261638,
+      "weekend_total": 794337,
+      "total_births": 4055975,
+      "W": 12496.7,
+      "E": 7637.9,
+      "weekday_sd": 968.1,
+      "weekend_sd": 586.0,
+      "weekday_se": 59.9,
+      "weekend_se": 57.5,
+      "se_mean_difference": 83.0,
+      "G_pct": 38.88
+    },
+    "2014": {
+      "n_dates": 365,
+      "n_weekday_dates": 261,
+      "n_weekend_dates": 104,
+      "weekday_total": 3191016,
+      "weekend_total": 819516,
+      "total_births": 4010532,
+      "W": 12226.1,
+      "E": 7880.0,
+      "weekday_sd": 926.8,
+      "weekend_sd": 575.4,
+      "weekday_se": 57.4,
+      "weekend_se": 56.4,
+      "se_mean_difference": 80.5,
+      "G_pct": 35.55
+    }
+  },
+  "point_raw_rounded": {
+    "G2010": 38.88,
+    "G2014": 35.55,
+    "delta": -3.33,
+    "G_E": 36.94,
+    "G_W": 37.53,
+    "C_E": -1.94,
+    "C_W": -1.35,
+    "sum_C": -3.29,
+    "interaction": -0.04,
+    "share_E": 0.581,
+    "share_W": 0.406,
+    "recovery": 0.987,
+    "G_prop": 38.88,
+    "delta_prop": 0.0
+  },
+  "protocol_rounded_inputs_reconstruction": {
+    "inputs": {
+      "W10": 12496.7,
+      "E10": 7637.9,
+      "W14": 12226.1,
+      "E14": 7880.0
+    },
+    "G2010_pct": 38.88,
+    "G2014_pct": 35.55,
+    "delta_pp": -3.33,
+    "G_E_pct": 36.94,
+    "G_W_pct": 37.53,
+    "C_E_pp": -1.94,
+    "C_W_pp": -1.35,
+    "sum_C_pp": -3.29,
+    "interaction_pp": -0.04,
+    "share_E": 0.58,
+    "share_W": 0.41,
+    "recovery_fraction": 0.987,
+    "recovery_pct": 98.71,
+    "weekday_total_change_rounded_inputs": -70626.6,
+    "weekend_total_change_rounded_inputs": 25178.4,
+    "equivalent_fall_per_weekday_date": 416.5
+  },
+  "baselines": {
+    "uniform_date_reference": {
+      "weekday_date_share_pct": 71.43,
+      "weekend_date_share_pct": 28.57,
+      "G_pct": 0.0
+    },
+    "uniform_proportional_decline": {
+      "K": 0.988796,
+      "G_prop_pct": 38.88,
+      "delta_prop_pp": 0.0,
+      "total_change_pct": -1.12
+    }
+  },
+  "changes": {
+    "weekday_mean_change_births_per_date": -270.58,
+    "weekday_mean_relative_pct": -2.17,
+    "weekend_mean_change_births_per_date": 242.11,
+    "weekend_mean_relative_pct": 3.17,
+    "weekday_total_change": -70622,
+    "weekday_total_change_pct": -2.17,
+    "weekend_total_change": 25179,
+    "weekend_total_change_pct": 3.17,
+    "total_change": -45443,
+    "total_change_pct": -1.12,
+    "fall_births_per_weekday_date_equivalent_abs": 416.5,
+    "weekend_birth_share_2010_pct": 19.58,
+    "weekend_birth_share_2014_pct": 20.43,
+    "weekend_birth_share_change_pp": 0.85
+  },
+  "bootstrap_day_level": {
+    "G2010": {
+      "median": 38.91,
+      "lo_95": 37.8,
+      "hi_95": 39.94,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G2014": {
+      "median": 35.56,
+      "lo_95": 34.44,
+      "hi_95": 36.62,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "delta": {
+      "median": -3.35,
+      "lo_95": -4.84,
+      "hi_95": -1.86,
+      "ci_excludes_zero": true,
+      "fraction_negative": 1.0
+    },
+    "G_E": {
+      "median": 36.95,
+      "lo_95": 35.83,
+      "hi_95": 38.03,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G_W": {
+      "median": 37.54,
+      "lo_95": 36.46,
+      "hi_95": 38.61,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "C_E": {
+      "median": -1.94,
+      "lo_95": -3.16,
+      "hi_95": -0.67,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.9985
+    },
+    "C_W": {
+      "median": -1.35,
+      "lo_95": -2.17,
+      "hi_95": -0.55,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.9985
+    },
+    "sum_C": {
+      "median": -3.31,
+      "lo_95": -4.75,
+      "hi_95": -1.85,
+      "ci_excludes_zero": true,
+      "fraction_negative": 1.0
+    },
+    "interaction": {
+      "median": -0.04,
+      "lo_95": -0.09,
+      "hi_95": -0.01,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.997
+    },
+    "share_E": {
+      "median": 0.58,
+      "lo_95": 0.3,
+      "hi_95": 0.79,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0015
+    },
+    "share_W": {
+      "median": 0.41,
+      "lo_95": 0.2,
+      "hi_95": 0.69,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0015
+    },
+    "recovery": {
+      "median": 0.99,
+      "lo_95": 0.98,
+      "hi_95": 0.99,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G_prop": {
+      "median": 38.91,
+      "lo_95": 37.8,
+      "hi_95": 39.94,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "delta_prop": {
+      "median": 0.0,
+      "lo_95": 0.0,
+      "hi_95": 0.0,
+      "ci_excludes_zero": false,
+      "fraction_negative": 0.0
+    }
+  },
+  "bootstrap_seven_day_block": {
+    "G2010": {
+      "median": 38.93,
+      "lo_95": 38.42,
+      "hi_95": 39.42,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G2014": {
+      "median": 35.57,
+      "lo_95": 34.85,
+      "hi_95": 36.16,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "delta": {
+      "median": -3.38,
+      "lo_95": -4.26,
+      "hi_95": -2.61,
+      "ci_excludes_zero": true,
+      "fraction_negative": 1.0
+    },
+    "G_E": {
+      "median": 36.98,
+      "lo_95": 36.14,
+      "hi_95": 37.79,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G_W": {
+      "median": 37.53,
+      "lo_95": 36.5,
+      "hi_95": 38.59,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "C_E": {
+      "median": -1.94,
+      "lo_95": -2.94,
+      "hi_95": -0.97,
+      "ci_excludes_zero": true,
+      "fraction_negative": 1.0
+    },
+    "C_W": {
+      "median": -1.37,
+      "lo_95": -2.3,
+      "hi_95": -0.53,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.998
+    },
+    "sum_C": {
+      "median": -3.34,
+      "lo_95": -4.19,
+      "hi_95": -2.58,
+      "ci_excludes_zero": true,
+      "fraction_negative": 1.0
+    },
+    "interaction": {
+      "median": -0.04,
+      "lo_95": -0.07,
+      "hi_95": -0.02,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.998
+    },
+    "share_E": {
+      "median": 0.58,
+      "lo_95": 0.32,
+      "hi_95": 0.83,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "share_W": {
+      "median": 0.41,
+      "lo_95": 0.16,
+      "hi_95": 0.67,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.002
+    },
+    "recovery": {
+      "median": 0.99,
+      "lo_95": 0.98,
+      "hi_95": 0.99,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "G_prop": {
+      "median": 38.93,
+      "lo_95": 38.42,
+      "hi_95": 39.42,
+      "ci_excludes_zero": true,
+      "fraction_negative": 0.0
+    },
+    "delta_prop": {
+      "median": 0.0,
+      "lo_95": 0.0,
+      "hi_95": 0.0,
+      "ci_excludes_zero": false,
+      "fraction_negative": 0.0
+    }
+  },
+  "secondary_holiday_exclusion_all_point": {
+    "G2010": 39.11,
+    "G2014": 36.09,
+    "delta": -3.02,
+    "G_E": 37.33,
+    "G_W": 37.9,
+    "C_E": -1.78,
+    "C_W": -1.21,
+    "sum_C": -2.99,
+    "interaction": -0.04,
+    "share_E": 0.589,
+    "share_W": 0.399,
+    "recovery": 0.988,
+    "G_prop": 39.11,
+    "delta_prop": 0.0
+  },
+  "secondary_weekday_holiday_only_point": {
+    "G2010": 39.25,
+    "G2014": 36.09,
+    "delta": -3.17,
+    "G_E": 37.33,
+    "G_W": 38.05,
+    "C_E": -1.93,
+    "C_W": -1.2,
+    "sum_C": -3.13,
+    "interaction": -0.04,
+    "share_E": 0.608,
+    "share_W": 0.38,
+    "recovery": 0.988,
+    "G_prop": 39.25,
+    "delta_prop": 0.0
+  },
+  "contextual": {
+    "out_of_hospital_gain": 26147,
+    "out_of_hospital_gain_relative_pct": 80.22,
+    "gain_as_pct_of_weekend_rise": 103.84,
+    "uniform_two_of_seven_count": 7470.57,
+    "uniform_share_of_weekend_rise_pct": 29.67,
+    "uniform_share_of_gain_pct": 28.57,
+    "at_2014_weekend_birth_share_count": 5342.9,
+    "at_2014_weekend_birth_share_of_weekend_rise_pct": 21.22
+  },
+  "annual_reference_points": {
+    "1994_W": 11728.0,
+    "1994_E": 8604.6,
+    "1994_G_pct": 26.63,
+    "2010_G_pct": 38.88,
+    "2014_G_pct": 35.55,
+    "gap_change_1994_to_2010_pp": 12.25,
+    "gap_change_2010_to_2014_pp": -3.33,
+    "gap_change_1994_to_2014_pp": 8.92
+  }
+}

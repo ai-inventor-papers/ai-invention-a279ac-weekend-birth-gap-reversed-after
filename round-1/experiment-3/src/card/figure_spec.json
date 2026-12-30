@@ -1,0 +1,16 @@
+{
+  "type": "waterfall",
+  "title": "Weekday-weekend birth gap, 2010 to 2014",
+  "show_title": true,
+  "ylabel": "Gap (percentage points)",
+  "orient": "v",
+  "fmt": ".2f",
+  "totals": [0, 4],
+  "categories": ["2010 gap", "Rising weekend births", "Falling weekday births", "Small remaining difference", "2014 gap"],
+  "series": [
+    {
+      "label": "Birth gap",
+      "values": [38.881005317903735, -1.937358032044962, -1.3526555938418952, -0.04287665713336963, 35.54811503488351]
+    }
+  ]
+}

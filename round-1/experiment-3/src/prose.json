@@ -1,0 +1,31 @@
+{
+  "summary": "Births in the United States cluster on weekdays. This artifact measures how that concentration changed from 2010 to 2014 using 730 Social Security Administration (SSA) dates, and a harmonized 7,670-date CDC/NCHS and SSA series provides 1994-2014 context. The weekday-weekend gap fell from 38.88 to 35.55 percentage points, a drop of 3.33 points. Arithmetic decomposition splits this fall into a weekend-only contribution of -1.94 points and a weekday-only contribution of -1.35 points, with interaction -0.04. Weekend per-date births rose 3.17% while weekday per-date births fell 2.17%, and proportional scaling of the 1.12% total-birth decline leaves the gap unchanged. Bootstrap intervals from 2,000 resamples at day-level and seven-day-block strata exclude zero for both contributions and the gap change, giving the verdict \"both sides contribute as expected\". From 1994 to 2014 the gap rose 8.92 points overall, with the 3.33-point fall after 2010. The decomposition is descriptive arithmetic, not causal. Limits include schema-driven results nesting, ddof=0 SD chosen for protocol checkpoints, rounding differences, a block-trim warning, secondary holiday variants, approximate out-of-hospital context, and skipped companion clauses.",
+  "interpretation": "Both sides of the birth gap contributed to its 2010-2014 fall. Weekend births per date rose while weekday births per date fell, narrowing the gap between them. The weekend-only counterfactual is larger in magnitude than the weekday-only side, but neither alone accounts for the whole fall. The decomposition is arithmetic, not causal. A proportional total-birth decline leaves the gap unchanged, and the gap remains wider than in 1994.",
+  "figure_title": "How the 2010-2014 birth gap fall splits between weekend and weekday contributions",
+  "figure_caption": "Arithmetic counterfactual decomposition of the gap, in percentage points of the weekday per-date mean. The first bar is the 2010 gap of 38.88 points. The weekend-only step of -1.94 holds the weekday mean at 2010 and replaces the weekend mean with 2014, giving what-if gap 36.94. The weekday-only step of -1.35 holds the weekend mean at 2010 and replaces the weekday mean with 2014, giving 37.53. Interaction is -0.04, and signed steps sum to the 2014 gap of 35.55 points. Values are arithmetic counterfactuals, not causal effects. Bootstrap intervals appear in results files.",
+  "waterfall_title": "Decomposition of the 2010-2014 weekday-weekend birth gap fall",
+  "waterfall_categories": [
+    "2010 weekday-weekend gap",
+    "Weekend-only contribution",
+    "Weekday-only contribution",
+    "Interaction",
+    "2014 weekday-weekend gap"
+  ],
+  "chart_ylabel": "Birth gap (% of weekday mean)",
+  "chart_series_label": "Weekday-weekend birth gap",
+  "forest_title": "Bootstrap intervals for gap contributions and change",
+  "forest_categories": [
+    "Weekend-only contribution, day-level",
+    "Weekend-only contribution, seven-day block",
+    "Weekday-only contribution, day-level",
+    "Weekday-only contribution, seven-day block",
+    "Gap change, day-level",
+    "Gap change, seven-day block"
+  ],
+  "forest_sides": [
+    "Gap falls",
+    "Gap rises"
+  ],
+  "forest_error_label": "95% bootstrap interval (asymmetric percentile bounds)",
+  "chart_xlabel": "Change in gap (percentage points)"
+}
