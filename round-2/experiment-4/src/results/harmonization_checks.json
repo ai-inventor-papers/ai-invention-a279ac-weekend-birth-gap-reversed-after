@@ -1,0 +1,347 @@
+{
+  "raw_tables": {
+    "cdc": {
+      "source": "CDC_NCHS",
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "relative_path": "data/US_births_1994-2003_CDC_NCHS.csv",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "rows": 3652,
+      "year_min": 1994,
+      "year_max": 2003,
+      "header": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "header_and_row_validation": "passed: integer nonnegative births, each calendar date once, day_of_week == datetime.date(...).weekday()+1 everywhere",
+      "calendar_weekday_mismatch_count": 0,
+      "negative_births_count": 0
+    },
+    "ssa": {
+      "source": "SSA",
+      "filename": "US_births_2000-2014_SSA.csv",
+      "relative_path": "data/US_births_2000-2014_SSA.csv",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv",
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "rows": 5479,
+      "year_min": 2000,
+      "year_max": 2014,
+      "header": [
+        "year",
+        "month",
+        "date_of_month",
+        "day_of_week",
+        "births"
+      ],
+      "header_and_row_validation": "passed: integer nonnegative births, each calendar date once, day_of_week == datetime.date(...).weekday()+1 everywhere",
+      "calendar_weekday_mismatch_count": 0,
+      "negative_births_count": 0
+    }
+  },
+  "harmonized": {
+    "contract": "CDC rows year<=1999 (2,191) + SSA rows year>=2000 (5,479) -> one row per calendar date 1994-01-01..2014-12-31",
+    "n_dates": 7670,
+    "n_cdc_rows_used": 2191,
+    "n_ssa_rows_used": 5479,
+    "first_iso": "1994-01-01",
+    "last_iso": "2014-12-31",
+    "fingerprint_sha256_dates_newline_joined": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+    "fingerprint_definition": "SHA-256 over sorted ISO date IDs 1994-01-01..2014-12-31 joined by newline, no trailing newline",
+    "annual_rows_count": 21,
+    "annual_dates_by_year": {
+      "1994": 365,
+      "1995": 365,
+      "1996": 366,
+      "1997": 365,
+      "1998": 365,
+      "1999": 365,
+      "2000": 366,
+      "2001": 365,
+      "2002": 365,
+      "2003": 365,
+      "2004": 366,
+      "2005": 365,
+      "2006": 365,
+      "2007": 365,
+      "2008": 366,
+      "2009": 365,
+      "2010": 365,
+      "2011": 365,
+      "2012": 366,
+      "2013": 365,
+      "2014": 365
+    },
+    "years": [
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ]
+  },
+  "overlap_calibration": {
+    "years": [
+      2000,
+      2001,
+      2002,
+      2003
+    ],
+    "n_shared_dates": 1461,
+    "first_iso": "2000-01-01",
+    "last_iso": "2003-12-31",
+    "dow_mismatch_count": 0,
+    "mean_abs_daily_birth_diff_all": 223.48459958932239,
+    "max_abs_daily_birth_diff_all": 438.0,
+    "gap_diff_min_pp": 0.16098403053619137,
+    "gap_diff_max_pp": 0.2799887771352232,
+    "gap_diff_window_pp": [
+      0.16,
+      0.28
+    ],
+    "gap_diff_tolerance_pp": 0.01,
+    "gap_diff_within_window_with_tolerance": true,
+    "rows": [
+      {
+        "year": 2000,
+        "n_shared_dates": 366,
+        "n_weekday_dates": 260,
+        "n_weekend_dates": 106,
+        "cdc_weekday_mean": 12202.176923076922,
+        "cdc_weekend_mean": 8360.830188679245,
+        "cdc_gap_pct": 31.480831318982684,
+        "ssa_weekday_mean": 12481.507692307692,
+        "ssa_weekend_mean": 8532.132075471698,
+        "ssa_gap_pct": 31.641815349518875,
+        "gap_diff_ssa_minus_cdc_pp": 0.16098403053619137,
+        "mean_abs_daily_birth_diff": 248.04371584699453,
+        "max_abs_daily_birth_diff": 438.0
+      },
+      {
+        "year": 2001,
+        "n_shared_dates": 365,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104,
+        "cdc_weekday_mean": 12164.31417624521,
+        "cdc_weekend_mean": 8183.1442307692305,
+        "cdc_gap_pct": 32.72827294489411,
+        "ssa_weekday_mean": 12429.371647509579,
+        "ssa_weekend_mean": 8335.548076923076,
+        "ssa_gap_pct": 32.936689695064075,
+        "gap_diff_ssa_minus_cdc_pp": 0.20841675016996675,
+        "mean_abs_daily_birth_diff": 232.95890410958904,
+        "max_abs_daily_birth_diff": 391.0
+      },
+      {
+        "year": 2002,
+        "n_shared_dates": 365,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104,
+        "cdc_weekday_mean": 12201.459770114943,
+        "cdc_weekend_mean": 8049.471153846154,
+        "cdc_gap_pct": 34.02862193946877,
+        "ssa_weekday_mean": 12447.846743295018,
+        "ssa_weekend_mean": 8177.163461538462,
+        "ssa_gap_pct": 34.308610716603994,
+        "gap_diff_ssa_minus_cdc_pp": 0.2799887771352232,
+        "mean_abs_daily_birth_diff": 212.56712328767122,
+        "max_abs_daily_birth_diff": 366.0
+      },
+      {
+        "year": 2003,
+        "n_shared_dates": 365,
+        "n_weekday_dates": 261,
+        "n_weekend_dates": 104,
+        "cdc_weekday_mean": 12449.065134099617,
+        "cdc_weekend_mean": 8084.076923076923,
+        "cdc_gap_pct": 35.06277912440526,
+        "ssa_weekday_mean": 12682.597701149425,
+        "ssa_weekend_mean": 8200.98076923077,
+        "ssa_gap_pct": 35.33674281501877,
+        "gap_diff_ssa_minus_cdc_pp": 0.2739636906135132,
+        "mean_abs_daily_birth_diff": 200.3013698630137,
+        "max_abs_daily_birth_diff": 348.0
+      }
+    ],
+    "note": "calibration only; harmonized series uses CDC<=1999 and SSA>=2000, never CDC overlap rows"
+  },
+  "anchor_contract": {
+    "anchors": {
+      "2009": {
+        "source": "SSA",
+        "n_dates": 365,
+        "n_weekdays": 261,
+        "n_weekends": 104,
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 53,
+          "5": 52,
+          "6": 52,
+          "7": 52
+        },
+        "weekday_counts": {
+          "Monday": 52,
+          "Tuesday": 52,
+          "Wednesday": 52,
+          "Thursday": 53,
+          "Friday": 52,
+          "Saturday": 52,
+          "Sunday": 52
+        },
+        "totals_by_dow": {
+          "1": 637409,
+          "2": 705056,
+          "3": 689215,
+          "4": 686142,
+          "5": 652347,
+          "6": 437040,
+          "7": 383782
+        },
+        "means_by_dow": {
+          "1": 12257.865384615385,
+          "2": 13558.76923076923,
+          "3": 13254.134615384615,
+          "4": 12946.075471698114,
+          "5": 12545.134615384615,
+          "6": 8404.615384615385,
+          "7": 7380.423076923077
+        },
+        "weekday_total": 3370169,
+        "weekend_total": 820822,
+        "total_births": 4190991,
+        "W": 12912.524904214559,
+        "E": 7892.5192307692305,
+        "G_pct": 38.87702607107331
+      },
+      "2010": {
+        "source": "SSA",
+        "n_dates": 365,
+        "n_weekdays": 261,
+        "n_weekends": 104,
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 52,
+          "4": 52,
+          "5": 53,
+          "6": 52,
+          "7": 52
+        },
+        "weekday_counts": {
+          "Monday": 52,
+          "Tuesday": 52,
+          "Wednesday": 52,
+          "Thursday": 52,
+          "Friday": 53,
+          "Saturday": 52,
+          "Sunday": 52
+        },
+        "totals_by_dow": {
+          "1": 614681,
+          "2": 677758,
+          "3": 667694,
+          "4": 658825,
+          "5": 642680,
+          "6": 420764,
+          "7": 373573
+        },
+        "means_by_dow": {
+          "1": 11820.788461538461,
+          "2": 13033.807692307691,
+          "3": 12840.26923076923,
+          "4": 12669.711538461539,
+          "5": 12126.037735849057,
+          "6": 8091.615384615385,
+          "7": 7184.096153846154
+        },
+        "weekday_total": 3261638,
+        "weekend_total": 794337,
+        "total_births": 4055975,
+        "W": 12496.697318007662,
+        "E": 7637.8557692307695,
+        "G_pct": 38.881005317903735
+      },
+      "2014": {
+        "source": "SSA",
+        "n_dates": 365,
+        "n_weekdays": 261,
+        "n_weekends": 104,
+        "counts_by_dow": {
+          "1": 52,
+          "2": 52,
+          "3": 53,
+          "4": 52,
+          "5": 52,
+          "6": 52,
+          "7": 52
+        },
+        "weekday_counts": {
+          "Monday": 52,
+          "Tuesday": 52,
+          "Wednesday": 53,
+          "Thursday": 52,
+          "Friday": 52,
+          "Saturday": 52,
+          "Sunday": 52
+        },
+        "totals_by_dow": {
+          "1": 617375,
+          "2": 661677,
+          "3": 648629,
+          "4": 633436,
+          "5": 629899,
+          "6": 434881,
+          "7": 384635
+        },
+        "means_by_dow": {
+          "1": 11872.596153846154,
+          "2": 12724.557692307691,
+          "3": 12238.283018867925,
+          "4": 12181.461538461539,
+          "5": 12113.442307692309,
+          "6": 8363.096153846154,
+          "7": 7396.826923076923
+        },
+        "weekday_total": 3191016,
+        "weekend_total": 819516,
+        "total_births": 4010532,
+        "W": 12226.114942528735,
+        "E": 7879.961538461538,
+        "G_pct": 35.54811503488351
+      }
+    },
+    "gap_2009_2010_tie_abs_pp": 0.003979246830425609,
+    "gap_tie_within_0_005_pp": true,
+    "source_of_2009_2010_2014": "SSA for all three (no CDC-SSA switch in tested or baseline windows)",
+    "generated_from_raw_rows": true
+  },
+  "piece_fingerprints": {
+    "2009+2014_730_dates": "615e774ed21fc74a0f3c10f158c2a8737aa2a23e5a559e2e5461b9963ad3aa9e",
+    "2010+2014_730_dates": "ca84ee5cd3e91ab74a052d8f711fc341993615d8853273427312b58f0a22b675",
+    "2009+2010_730_dates": "5d045735875b1ad72a5b5427ddf0ccfc384fe8a212d6e82f9078ba90ff458f37",
+    "2009+2010+2014_1095_dates": "89a9e443d95fc1d7a61051d497942ca446727ff4371cf7a542a9442143d0f171",
+    "definition": "SHA-256 over sorted ISO date IDs of the selected year slices joined by newline, no trailing newline"
+  }
+}

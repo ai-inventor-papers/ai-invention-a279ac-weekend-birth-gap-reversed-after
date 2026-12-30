@@ -1,0 +1,1043 @@
+{
+  "rules": "New Year's Day Jan 1; Martin Luther King Jr. Day 3rd Monday of January; Washington's Birthday 3rd Monday of February; Memorial Day last Monday of May; Independence Day Jul 4 plus Monday substitute if Jul 4 is Sunday; Labor Day 1st Monday of September; Columbus Day 2nd Monday of October; Veterans Day Nov 11 plus Monday substitute if Nov 11 is Sunday; Thanksgiving 4th Thursday of November; Christmas Day Dec 25. Only Sunday-to-Monday observed substitutes are included.",
+  "rules_note": "Sunday-to-Monday observed substitutes only for Jul 4 / Nov 11; Saturday holidays stay at actual date; 2010 has 11 removed dates (Jul4 Sun + Jul5 Mon substitute; Dec25 Sat), 2009 10 (Jul4 Sat no substitute), 2014 10 weekday dates",
+  "profiles": {
+    "2009": {
+      "year": 2009,
+      "holidays_removed": 10,
+      "removed_weekday_count": 9,
+      "removed_weekend_count": 1,
+      "removed_total_count": 10,
+      "holiday_dates": [
+        {
+          "name": "New Year's Day",
+          "iso": "2009-01-01",
+          "year": 2009,
+          "month": 1,
+          "day": 1,
+          "dow": 4,
+          "weekday": "Thursday"
+        },
+        {
+          "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+          "iso": "2009-01-19",
+          "year": 2009,
+          "month": 1,
+          "day": 19,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Washington's Birthday (3rd Mon Feb)",
+          "iso": "2009-02-16",
+          "year": 2009,
+          "month": 2,
+          "day": 16,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Memorial Day (last Mon May)",
+          "iso": "2009-05-25",
+          "year": 2009,
+          "month": 5,
+          "day": 25,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Independence Day",
+          "iso": "2009-07-04",
+          "year": 2009,
+          "month": 7,
+          "day": 4,
+          "dow": 6,
+          "weekday": "Saturday"
+        },
+        {
+          "name": "Labor Day (1st Mon Sep)",
+          "iso": "2009-09-07",
+          "year": 2009,
+          "month": 9,
+          "day": 7,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Columbus Day (2nd Mon Oct)",
+          "iso": "2009-10-12",
+          "year": 2009,
+          "month": 10,
+          "day": 12,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Veterans Day",
+          "iso": "2009-11-11",
+          "year": 2009,
+          "month": 11,
+          "day": 11,
+          "dow": 3,
+          "weekday": "Wednesday"
+        },
+        {
+          "name": "Thanksgiving (4th Thu Nov)",
+          "iso": "2009-11-26",
+          "year": 2009,
+          "month": 11,
+          "day": 26,
+          "dow": 4,
+          "weekday": "Thursday"
+        },
+        {
+          "name": "Christmas Day",
+          "iso": "2009-12-25",
+          "year": 2009,
+          "month": 12,
+          "day": 25,
+          "dow": 5,
+          "weekday": "Friday"
+        }
+      ],
+      "kept_n_dates": 355,
+      "kept_n_weekdays": 252,
+      "kept_n_weekends": 103,
+      "kept_counts_by_dow": {
+        "1": 47,
+        "2": 52,
+        "3": 51,
+        "4": 51,
+        "5": 51,
+        "6": 51,
+        "7": 52
+      },
+      "kept_totals_by_dow": {
+        "1": 586215,
+        "2": 705056,
+        "3": 676326,
+        "4": 671133,
+        "5": 646187,
+        "6": 429062,
+        "7": 383782
+      },
+      "kept_means_by_dow": {
+        "1": 12472.659574468085,
+        "2": 13558.76923076923,
+        "3": 13261.29411764706,
+        "4": 13159.470588235294,
+        "5": 12670.333333333334,
+        "6": 8412.980392156862,
+        "7": 7380.423076923077
+      },
+      "kept_weekday_total": 3284917,
+      "kept_weekend_total": 812844,
+      "kept_W": 13035.38492063492,
+      "kept_E": 7891.689320388349,
+      "kept_G_pct": 39.459483794023896
+    },
+    "2010": {
+      "year": 2010,
+      "holidays_removed": 11,
+      "removed_weekday_count": 9,
+      "removed_weekend_count": 2,
+      "removed_total_count": 11,
+      "holiday_dates": [
+        {
+          "name": "New Year's Day",
+          "iso": "2010-01-01",
+          "year": 2010,
+          "month": 1,
+          "day": 1,
+          "dow": 5,
+          "weekday": "Friday"
+        },
+        {
+          "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+          "iso": "2010-01-18",
+          "year": 2010,
+          "month": 1,
+          "day": 18,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Washington's Birthday (3rd Mon Feb)",
+          "iso": "2010-02-15",
+          "year": 2010,
+          "month": 2,
+          "day": 15,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Memorial Day (last Mon May)",
+          "iso": "2010-05-31",
+          "year": 2010,
+          "month": 5,
+          "day": 31,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Independence Day",
+          "iso": "2010-07-04",
+          "year": 2010,
+          "month": 7,
+          "day": 4,
+          "dow": 7,
+          "weekday": "Sunday"
+        },
+        {
+          "name": "Independence Day observed Monday",
+          "iso": "2010-07-05",
+          "year": 2010,
+          "month": 7,
+          "day": 5,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Labor Day (1st Mon Sep)",
+          "iso": "2010-09-06",
+          "year": 2010,
+          "month": 9,
+          "day": 6,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Columbus Day (2nd Mon Oct)",
+          "iso": "2010-10-11",
+          "year": 2010,
+          "month": 10,
+          "day": 11,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Veterans Day",
+          "iso": "2010-11-11",
+          "year": 2010,
+          "month": 11,
+          "day": 11,
+          "dow": 4,
+          "weekday": "Thursday"
+        },
+        {
+          "name": "Thanksgiving (4th Thu Nov)",
+          "iso": "2010-11-25",
+          "year": 2010,
+          "month": 11,
+          "day": 25,
+          "dow": 4,
+          "weekday": "Thursday"
+        },
+        {
+          "name": "Christmas Day",
+          "iso": "2010-12-25",
+          "year": 2010,
+          "month": 12,
+          "day": 25,
+          "dow": 6,
+          "weekday": "Saturday"
+        }
+      ],
+      "kept_n_dates": 354,
+      "kept_n_weekdays": 252,
+      "kept_n_weekends": 102,
+      "kept_counts_by_dow": {
+        "1": 46,
+        "2": 52,
+        "3": 52,
+        "4": 50,
+        "5": 52,
+        "6": 51,
+        "7": 51
+      },
+      "kept_totals_by_dow": {
+        "1": 556476,
+        "2": 677758,
+        "3": 667694,
+        "4": 638890,
+        "5": 634809,
+        "6": 414605,
+        "7": 366294
+      },
+      "kept_means_by_dow": {
+        "1": 12097.304347826086,
+        "2": 13033.807692307691,
+        "3": 12840.26923076923,
+        "4": 12777.8,
+        "5": 12207.865384615385,
+        "6": 8129.509803921569,
+        "7": 7182.235294117647
+      },
+      "kept_weekday_total": 3175627,
+      "kept_weekend_total": 780899,
+      "kept_W": 12601.694444444445,
+      "kept_E": 7655.8725490196075,
+      "kept_G_pct": 39.247276762889946
+    },
+    "2014": {
+      "year": 2014,
+      "holidays_removed": 10,
+      "removed_weekday_count": 10,
+      "removed_weekend_count": 0,
+      "removed_total_count": 10,
+      "holiday_dates": [
+        {
+          "name": "New Year's Day",
+          "iso": "2014-01-01",
+          "year": 2014,
+          "month": 1,
+          "day": 1,
+          "dow": 3,
+          "weekday": "Wednesday"
+        },
+        {
+          "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+          "iso": "2014-01-20",
+          "year": 2014,
+          "month": 1,
+          "day": 20,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Washington's Birthday (3rd Mon Feb)",
+          "iso": "2014-02-17",
+          "year": 2014,
+          "month": 2,
+          "day": 17,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Memorial Day (last Mon May)",
+          "iso": "2014-05-26",
+          "year": 2014,
+          "month": 5,
+          "day": 26,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Independence Day",
+          "iso": "2014-07-04",
+          "year": 2014,
+          "month": 7,
+          "day": 4,
+          "dow": 5,
+          "weekday": "Friday"
+        },
+        {
+          "name": "Labor Day (1st Mon Sep)",
+          "iso": "2014-09-01",
+          "year": 2014,
+          "month": 9,
+          "day": 1,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Columbus Day (2nd Mon Oct)",
+          "iso": "2014-10-13",
+          "year": 2014,
+          "month": 10,
+          "day": 13,
+          "dow": 1,
+          "weekday": "Monday"
+        },
+        {
+          "name": "Veterans Day",
+          "iso": "2014-11-11",
+          "year": 2014,
+          "month": 11,
+          "day": 11,
+          "dow": 2,
+          "weekday": "Tuesday"
+        },
+        {
+          "name": "Thanksgiving (4th Thu Nov)",
+          "iso": "2014-11-27",
+          "year": 2014,
+          "month": 11,
+          "day": 27,
+          "dow": 4,
+          "weekday": "Thursday"
+        },
+        {
+          "name": "Christmas Day",
+          "iso": "2014-12-25",
+          "year": 2014,
+          "month": 12,
+          "day": 25,
+          "dow": 4,
+          "weekday": "Thursday"
+        }
+      ],
+      "kept_n_dates": 355,
+      "kept_n_weekdays": 251,
+      "kept_n_weekends": 104,
+      "kept_counts_by_dow": {
+        "1": 47,
+        "2": 51,
+        "3": 52,
+        "4": 50,
+        "5": 51,
+        "6": 52,
+        "7": 52
+      },
+      "kept_totals_by_dow": {
+        "1": 568266,
+        "2": 648883,
+        "3": 640611,
+        "4": 619336,
+        "5": 620621,
+        "6": 434881,
+        "7": 384635
+      },
+      "kept_means_by_dow": {
+        "1": 12090.765957446809,
+        "2": 12723.196078431372,
+        "3": 12319.442307692309,
+        "4": 12386.72,
+        "5": 12169.039215686274,
+        "6": 8363.096153846154,
+        "7": 7396.826923076923
+      },
+      "kept_weekday_total": 3097717,
+      "kept_weekend_total": 819516,
+      "kept_W": 12341.501992031872,
+      "kept_E": 7879.961538461538,
+      "kept_G_pct": 36.150708855784885
+    }
+  },
+  "removed_counts": {
+    "2009": {
+      "holidays_removed": 10,
+      "removed_weekday_count": 9,
+      "removed_weekend_count": 1,
+      "removed_total_count": 10
+    },
+    "2010": {
+      "holidays_removed": 11,
+      "removed_weekday_count": 9,
+      "removed_weekend_count": 2,
+      "removed_total_count": 11
+    },
+    "2014": {
+      "holidays_removed": 10,
+      "removed_weekday_count": 10,
+      "removed_weekend_count": 0,
+      "removed_total_count": 10
+    }
+  },
+  "holiday_excluded_changes_2009_2014": {
+    "base_year": 2009,
+    "end_year": 2014,
+    "profiles": {
+      "2009": {
+        "year": 2009,
+        "holidays_removed": 10,
+        "removed_weekday_count": 9,
+        "removed_weekend_count": 1,
+        "removed_total_count": 10,
+        "holiday_dates": [
+          {
+            "name": "New Year's Day",
+            "iso": "2009-01-01",
+            "year": 2009,
+            "month": 1,
+            "day": 1,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+            "iso": "2009-01-19",
+            "year": 2009,
+            "month": 1,
+            "day": 19,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Washington's Birthday (3rd Mon Feb)",
+            "iso": "2009-02-16",
+            "year": 2009,
+            "month": 2,
+            "day": 16,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Memorial Day (last Mon May)",
+            "iso": "2009-05-25",
+            "year": 2009,
+            "month": 5,
+            "day": 25,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Independence Day",
+            "iso": "2009-07-04",
+            "year": 2009,
+            "month": 7,
+            "day": 4,
+            "dow": 6,
+            "weekday": "Saturday"
+          },
+          {
+            "name": "Labor Day (1st Mon Sep)",
+            "iso": "2009-09-07",
+            "year": 2009,
+            "month": 9,
+            "day": 7,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Columbus Day (2nd Mon Oct)",
+            "iso": "2009-10-12",
+            "year": 2009,
+            "month": 10,
+            "day": 12,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Veterans Day",
+            "iso": "2009-11-11",
+            "year": 2009,
+            "month": 11,
+            "day": 11,
+            "dow": 3,
+            "weekday": "Wednesday"
+          },
+          {
+            "name": "Thanksgiving (4th Thu Nov)",
+            "iso": "2009-11-26",
+            "year": 2009,
+            "month": 11,
+            "day": 26,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Christmas Day",
+            "iso": "2009-12-25",
+            "year": 2009,
+            "month": 12,
+            "day": 25,
+            "dow": 5,
+            "weekday": "Friday"
+          }
+        ],
+        "kept_n_dates": 355,
+        "kept_n_weekdays": 252,
+        "kept_n_weekends": 103,
+        "kept_counts_by_dow": {
+          "1": 47,
+          "2": 52,
+          "3": 51,
+          "4": 51,
+          "5": 51,
+          "6": 51,
+          "7": 52
+        },
+        "kept_totals_by_dow": {
+          "1": 586215,
+          "2": 705056,
+          "3": 676326,
+          "4": 671133,
+          "5": 646187,
+          "6": 429062,
+          "7": 383782
+        },
+        "kept_means_by_dow": {
+          "1": 12472.659574468085,
+          "2": 13558.76923076923,
+          "3": 13261.29411764706,
+          "4": 13159.470588235294,
+          "5": 12670.333333333334,
+          "6": 8412.980392156862,
+          "7": 7380.423076923077
+        },
+        "kept_weekday_total": 3284917,
+        "kept_weekend_total": 812844,
+        "kept_W": 13035.38492063492,
+        "kept_E": 7891.689320388349,
+        "kept_G_pct": 39.459483794023896
+      },
+      "2014": {
+        "year": 2014,
+        "holidays_removed": 10,
+        "removed_weekday_count": 10,
+        "removed_weekend_count": 0,
+        "removed_total_count": 10,
+        "holiday_dates": [
+          {
+            "name": "New Year's Day",
+            "iso": "2014-01-01",
+            "year": 2014,
+            "month": 1,
+            "day": 1,
+            "dow": 3,
+            "weekday": "Wednesday"
+          },
+          {
+            "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+            "iso": "2014-01-20",
+            "year": 2014,
+            "month": 1,
+            "day": 20,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Washington's Birthday (3rd Mon Feb)",
+            "iso": "2014-02-17",
+            "year": 2014,
+            "month": 2,
+            "day": 17,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Memorial Day (last Mon May)",
+            "iso": "2014-05-26",
+            "year": 2014,
+            "month": 5,
+            "day": 26,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Independence Day",
+            "iso": "2014-07-04",
+            "year": 2014,
+            "month": 7,
+            "day": 4,
+            "dow": 5,
+            "weekday": "Friday"
+          },
+          {
+            "name": "Labor Day (1st Mon Sep)",
+            "iso": "2014-09-01",
+            "year": 2014,
+            "month": 9,
+            "day": 1,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Columbus Day (2nd Mon Oct)",
+            "iso": "2014-10-13",
+            "year": 2014,
+            "month": 10,
+            "day": 13,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Veterans Day",
+            "iso": "2014-11-11",
+            "year": 2014,
+            "month": 11,
+            "day": 11,
+            "dow": 2,
+            "weekday": "Tuesday"
+          },
+          {
+            "name": "Thanksgiving (4th Thu Nov)",
+            "iso": "2014-11-27",
+            "year": 2014,
+            "month": 11,
+            "day": 27,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Christmas Day",
+            "iso": "2014-12-25",
+            "year": 2014,
+            "month": 12,
+            "day": 25,
+            "dow": 4,
+            "weekday": "Thursday"
+          }
+        ],
+        "kept_n_dates": 355,
+        "kept_n_weekdays": 251,
+        "kept_n_weekends": 104,
+        "kept_counts_by_dow": {
+          "1": 47,
+          "2": 51,
+          "3": 52,
+          "4": 50,
+          "5": 51,
+          "6": 52,
+          "7": 52
+        },
+        "kept_totals_by_dow": {
+          "1": 568266,
+          "2": 648883,
+          "3": 640611,
+          "4": 619336,
+          "5": 620621,
+          "6": 434881,
+          "7": 384635
+        },
+        "kept_means_by_dow": {
+          "1": 12090.765957446809,
+          "2": 12723.196078431372,
+          "3": 12319.442307692309,
+          "4": 12386.72,
+          "5": 12169.039215686274,
+          "6": 8363.096153846154,
+          "7": 7396.826923076923
+        },
+        "kept_weekday_total": 3097717,
+        "kept_weekend_total": 819516,
+        "kept_W": 12341.501992031872,
+        "kept_E": 7879.961538461538,
+        "kept_G_pct": 36.150708855784885
+      }
+    },
+    "point_changes_by_dow": {
+      "1": -3.0618459097771282,
+      "2": -6.16260324308546,
+      "3": -7.10226167671985,
+      "4": -5.872201188140057,
+      "5": -3.956439854097967,
+      "6": -0.5929437129939467,
+      "7": 0.22226159642713264
+    },
+    "day_names": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "gap_base_pct": 39.459483794023896,
+    "gap_end_pct": 36.150708855784885,
+    "gap_delta_pp": -3.3087749382390115,
+    "weekday_mean_pct_change": -5.323072029155329,
+    "weekend_mean_pct_change": -0.14860927047029016,
+    "note": "descriptive point-only holiday-excluded table; no bootstrap interval or verdict effect"
+  },
+  "holiday_excluded_changes_2010_2014": {
+    "base_year": 2010,
+    "end_year": 2014,
+    "profiles": {
+      "2010": {
+        "year": 2010,
+        "holidays_removed": 11,
+        "removed_weekday_count": 9,
+        "removed_weekend_count": 2,
+        "removed_total_count": 11,
+        "holiday_dates": [
+          {
+            "name": "New Year's Day",
+            "iso": "2010-01-01",
+            "year": 2010,
+            "month": 1,
+            "day": 1,
+            "dow": 5,
+            "weekday": "Friday"
+          },
+          {
+            "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+            "iso": "2010-01-18",
+            "year": 2010,
+            "month": 1,
+            "day": 18,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Washington's Birthday (3rd Mon Feb)",
+            "iso": "2010-02-15",
+            "year": 2010,
+            "month": 2,
+            "day": 15,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Memorial Day (last Mon May)",
+            "iso": "2010-05-31",
+            "year": 2010,
+            "month": 5,
+            "day": 31,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Independence Day",
+            "iso": "2010-07-04",
+            "year": 2010,
+            "month": 7,
+            "day": 4,
+            "dow": 7,
+            "weekday": "Sunday"
+          },
+          {
+            "name": "Independence Day observed Monday",
+            "iso": "2010-07-05",
+            "year": 2010,
+            "month": 7,
+            "day": 5,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Labor Day (1st Mon Sep)",
+            "iso": "2010-09-06",
+            "year": 2010,
+            "month": 9,
+            "day": 6,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Columbus Day (2nd Mon Oct)",
+            "iso": "2010-10-11",
+            "year": 2010,
+            "month": 10,
+            "day": 11,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Veterans Day",
+            "iso": "2010-11-11",
+            "year": 2010,
+            "month": 11,
+            "day": 11,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Thanksgiving (4th Thu Nov)",
+            "iso": "2010-11-25",
+            "year": 2010,
+            "month": 11,
+            "day": 25,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Christmas Day",
+            "iso": "2010-12-25",
+            "year": 2010,
+            "month": 12,
+            "day": 25,
+            "dow": 6,
+            "weekday": "Saturday"
+          }
+        ],
+        "kept_n_dates": 354,
+        "kept_n_weekdays": 252,
+        "kept_n_weekends": 102,
+        "kept_counts_by_dow": {
+          "1": 46,
+          "2": 52,
+          "3": 52,
+          "4": 50,
+          "5": 52,
+          "6": 51,
+          "7": 51
+        },
+        "kept_totals_by_dow": {
+          "1": 556476,
+          "2": 677758,
+          "3": 667694,
+          "4": 638890,
+          "5": 634809,
+          "6": 414605,
+          "7": 366294
+        },
+        "kept_means_by_dow": {
+          "1": 12097.304347826086,
+          "2": 13033.807692307691,
+          "3": 12840.26923076923,
+          "4": 12777.8,
+          "5": 12207.865384615385,
+          "6": 8129.509803921569,
+          "7": 7182.235294117647
+        },
+        "kept_weekday_total": 3175627,
+        "kept_weekend_total": 780899,
+        "kept_W": 12601.694444444445,
+        "kept_E": 7655.8725490196075,
+        "kept_G_pct": 39.247276762889946
+      },
+      "2014": {
+        "year": 2014,
+        "holidays_removed": 10,
+        "removed_weekday_count": 10,
+        "removed_weekend_count": 0,
+        "removed_total_count": 10,
+        "holiday_dates": [
+          {
+            "name": "New Year's Day",
+            "iso": "2014-01-01",
+            "year": 2014,
+            "month": 1,
+            "day": 1,
+            "dow": 3,
+            "weekday": "Wednesday"
+          },
+          {
+            "name": "Martin Luther King Jr. Day (3rd Mon Jan)",
+            "iso": "2014-01-20",
+            "year": 2014,
+            "month": 1,
+            "day": 20,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Washington's Birthday (3rd Mon Feb)",
+            "iso": "2014-02-17",
+            "year": 2014,
+            "month": 2,
+            "day": 17,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Memorial Day (last Mon May)",
+            "iso": "2014-05-26",
+            "year": 2014,
+            "month": 5,
+            "day": 26,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Independence Day",
+            "iso": "2014-07-04",
+            "year": 2014,
+            "month": 7,
+            "day": 4,
+            "dow": 5,
+            "weekday": "Friday"
+          },
+          {
+            "name": "Labor Day (1st Mon Sep)",
+            "iso": "2014-09-01",
+            "year": 2014,
+            "month": 9,
+            "day": 1,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Columbus Day (2nd Mon Oct)",
+            "iso": "2014-10-13",
+            "year": 2014,
+            "month": 10,
+            "day": 13,
+            "dow": 1,
+            "weekday": "Monday"
+          },
+          {
+            "name": "Veterans Day",
+            "iso": "2014-11-11",
+            "year": 2014,
+            "month": 11,
+            "day": 11,
+            "dow": 2,
+            "weekday": "Tuesday"
+          },
+          {
+            "name": "Thanksgiving (4th Thu Nov)",
+            "iso": "2014-11-27",
+            "year": 2014,
+            "month": 11,
+            "day": 27,
+            "dow": 4,
+            "weekday": "Thursday"
+          },
+          {
+            "name": "Christmas Day",
+            "iso": "2014-12-25",
+            "year": 2014,
+            "month": 12,
+            "day": 25,
+            "dow": 4,
+            "weekday": "Thursday"
+          }
+        ],
+        "kept_n_dates": 355,
+        "kept_n_weekdays": 251,
+        "kept_n_weekends": 104,
+        "kept_counts_by_dow": {
+          "1": 47,
+          "2": 51,
+          "3": 52,
+          "4": 50,
+          "5": 51,
+          "6": 52,
+          "7": 52
+        },
+        "kept_totals_by_dow": {
+          "1": 568266,
+          "2": 648883,
+          "3": 640611,
+          "4": 619336,
+          "5": 620621,
+          "6": 434881,
+          "7": 384635
+        },
+        "kept_means_by_dow": {
+          "1": 12090.765957446809,
+          "2": 12723.196078431372,
+          "3": 12319.442307692309,
+          "4": 12386.72,
+          "5": 12169.039215686274,
+          "6": 8363.096153846154,
+          "7": 7396.826923076923
+        },
+        "kept_weekday_total": 3097717,
+        "kept_weekend_total": 819516,
+        "kept_W": 12341.501992031872,
+        "kept_E": 7879.961538461538,
+        "kept_G_pct": 36.150708855784885
+      }
+    },
+    "point_changes_by_dow": {
+      "1": -0.054048325075430156,
+      "2": -2.383122577906656,
+      "3": -4.056199396729631,
+      "4": -3.060620764137801,
+      "5": -0.3180422433068426,
+      "6": 2.873314081150455,
+      "7": 2.9878111781582763
+    },
+    "day_names": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "gap_base_pct": 39.247276762889946,
+    "gap_end_pct": 36.150708855784885,
+    "gap_delta_pp": -3.0965679071050616,
+    "weekday_mean_pct_change": -2.0647417976975446,
+    "weekend_mean_pct_change": 2.92702089810295,
+    "note": "descriptive point-only holiday-excluded table; no bootstrap interval or verdict effect"
+  },
+  "note": "descriptive point-only holiday-excluded secondary table; no bootstrap interval, no verdict effect, verdict and precedence computed on full un-excluded data"
+}

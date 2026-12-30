@@ -1,0 +1,54 @@
+{
+  "type": "forest",
+  "null_line": 0.0,
+  "title": "2009-anchor weekday per-date birth changes, 2009 to 2014",
+  "xlabel": "Percent change in births per weekday date (2009 to 2014)",
+  "annotate": true,
+  "fmt": ".2f",
+  "sides": [
+    "fell",
+    "rose"
+  ],
+  "error_label": "95% day-level interval (percentage points)",
+  "categories": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "series": [
+    {
+      "label": "2009-anchor primary weekday change",
+      "values": [
+        -3.143036888402891,
+        -6.152560931330282,
+        -7.664412849236866,
+        -5.906144567966756,
+        -3.4411133951715804,
+        -0.49400512538897706,
+        0.22226159642713264
+      ],
+      "low": [
+        -5.996412962787363,
+        -7.474828194667135,
+        -9.88995344047849,
+        -9.514929372947638,
+        -6.382391549499102,
+        -1.978889785792548,
+        -1.1213592027679284
+      ],
+      "high": [
+        -0.24145787778233754,
+        -4.815959881376688,
+        -5.560019532583276,
+        -2.180992315377248,
+        -0.005798984789307861,
+        1.1402427361581815,
+        1.6865570557345197
+      ]
+    }
+  ]
+}

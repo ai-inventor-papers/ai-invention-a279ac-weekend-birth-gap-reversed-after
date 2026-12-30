@@ -1,0 +1,26 @@
+[project]
+name = "birthgap-2009-2014"
+version = "0.1.0"
+description = "2009-anchored weekday/weekend U.S. birth-gap test on public CDC/SSA daily count tables"
+requires-python = ">=3.12"
+dependencies = [
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "loguru==0.8.0",
+    "matplotlib==3.11.2",
+    "numpy==2.6.0",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pillow==13.0.0",
+    "pyparsing==3.3.4",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110

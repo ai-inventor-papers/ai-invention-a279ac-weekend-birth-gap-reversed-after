@@ -1,0 +1,116 @@
+{
+  "script": "results/independent_recheck.py",
+  "no_main_code_imports": true,
+  "imports": [
+    "argparse",
+    "csv",
+    "datetime",
+    "hashlib",
+    "json",
+    "math",
+    "pathlib",
+    "sys",
+    "numpy"
+  ],
+  "note": "Self-contained audit: reads raw CSVs directly, rebuilds harmonized series and point estimates, reruns day-level and seven-day-block shared trimmed arrays with independent code using the same pre-registered RNG order (seed 12345 per method; B from canonical results), then compares numeric fields, digests and verdict booleans against canonical results/ JSON. No src.* imports.",
+  "raw_files": {
+    "cdc": {
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "rows": 3652
+    },
+    "ssa": {
+      "filename": "US_births_2000-2014_SSA.csv",
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "rows": 5479
+    },
+    "harmonized": {
+      "n_dates": 7670,
+      "fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+      "cdc_rows_used": 2191,
+      "ssa_rows_used": 5479
+    }
+  },
+  "raw_csv_recount": {
+    "cdc_rows": 3652,
+    "ssa_rows": 5479,
+    "harmonized_dates": 7670,
+    "harmonized_fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b",
+    "primary_2009_dates": 365,
+    "primary_2010_dates": 365,
+    "primary_2014_dates": 365
+  },
+  "bootstrap_settings": {
+    "seed": 12345,
+    "bootstrap_draws": 2000,
+    "dawn_note": "same seed/B for primary 2009->2014 and baseline 2010->2014",
+    "day_rng_order": "for y in (base,end): dow 1..7, rng.integers(0,n,size=(B,n)), arr[idx].mean(axis=1)",
+    "block_rng_order": "for y in (base,end): one rng.integers(0,52,size=(B,52)) shared across dow columns; blocks from Jan1..Dec30, Dec31 dropped"
+  },
+  "max_abs_diff_by_category": {
+    "point_primary": 0.0,
+    "day_stats_primary": 0.0,
+    "block_stats_primary": 0.0,
+    "point_baseline": 0.0,
+    "day_stats_baseline": 0.0,
+    "block_stats_baseline": 0.0
+  },
+  "overall_max_abs_diff": 0.0,
+  "tolerance": 1e-09,
+  "n_numeric_fields_compared": 2178,
+  "numeric_field_counts_by_pair": {
+    "primary": {
+      "point": 171,
+      "day_stats": 459,
+      "block_stats": 459
+    },
+    "baseline": {
+      "point": 171,
+      "day_stats": 459,
+      "block_stats": 459
+    }
+  },
+  "numeric_misses_over_1e_9": [],
+  "booleans_equal": true,
+  "boolean_mismatches": [],
+  "n_booleans_compared": 110,
+  "verdict_effective_recomputed": "weekday_only_fall",
+  "verdict_effective_matches_results": true,
+  "baseline_verdict_effective_recomputed": "expected_weekday_redistribution",
+  "baseline_verdict_effective_matches_results": true,
+  "verdict_day_recomputed": "weekday_only_fall",
+  "verdict_block_recomputed": "weekday_only_fall",
+  "baseline_verdict_day_recomputed": "expected_weekday_redistribution",
+  "baseline_verdict_block_recomputed": "expected_weekday_redistribution",
+  "draw_bundle_digests": {
+    "primary_day": {
+      "recomputed": "9774672b6e936c416b48422675d0574bb7a21a4a32cec86aae33d8110b1f70a2",
+      "results": "9774672b6e936c416b48422675d0574bb7a21a4a32cec86aae33d8110b1f70a2",
+      "match": true
+    },
+    "primary_block": {
+      "recomputed": "5ffde5f076d7af254c3aba0b5c24b267c7bfd0be8d224697e4e1bece60c167a8",
+      "results": "5ffde5f076d7af254c3aba0b5c24b267c7bfd0be8d224697e4e1bece60c167a8",
+      "match": true
+    },
+    "baseline_day": {
+      "recomputed": "6fce97cd5e12ae887f883375a90437102fbbeb25fb024abfcef9272538b25345",
+      "results": "6fce97cd5e12ae887f883375a90437102fbbeb25fb024abfcef9272538b25345",
+      "match": true
+    },
+    "baseline_block": {
+      "recomputed": "6b5aa4f23226b3c85efb4790e0030af13e223d1af36565ba1d2643a5865e76c2",
+      "results": "6b5aa4f23226b3c85efb4790e0030af13e223d1af36565ba1d2643a5865e76c2",
+      "match": true
+    }
+  },
+  "all_digests_match": true,
+  "all_numeric_within_tolerance": true,
+  "target_files_read": [
+    "experiment_results.json",
+    "verdict.json"
+  ],
+  "result_path": "results/independent_recheck.json"
+}

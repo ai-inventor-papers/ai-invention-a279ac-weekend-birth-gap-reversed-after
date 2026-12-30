@@ -1,0 +1,548 @@
+{
+  "rounding_rules": {
+    "per_date_means": "1 decimal",
+    "percent_changes": "2 decimals (percent)",
+    "gap_points": "2 decimals (percentage points); raw 6+ decimal values retained alongside",
+    "shares_fractions": "3 decimals (fractions)",
+    "bootstrap_intervals": "2 decimals (percentage points)",
+    "totals": "exact integers",
+    "raw_full_precision": "all CSV/JSON values are raw floats; rounded values are presentation only"
+  },
+  "primary_2009_anchor": {
+    "weekday_day_level": {
+      "Monday": {
+        "mean_2009_or_base": 12257.9,
+        "mean_2014": 11872.6,
+        "pct_change": -3.14,
+        "ci_low_95": -6.0,
+        "ci_high_95": -0.24,
+        "median": -3.13,
+        "bootstrap_se": 1.48
+      },
+      "Tuesday": {
+        "mean_2009_or_base": 13558.8,
+        "mean_2014": 12724.6,
+        "pct_change": -6.15,
+        "ci_low_95": -7.47,
+        "ci_high_95": -4.82,
+        "median": -6.2,
+        "bootstrap_se": 0.67
+      },
+      "Wednesday": {
+        "mean_2009_or_base": 13254.1,
+        "mean_2014": 12238.3,
+        "pct_change": -7.66,
+        "ci_low_95": -9.89,
+        "ci_high_95": -5.56,
+        "median": -7.6,
+        "bootstrap_se": 1.11
+      },
+      "Thursday": {
+        "mean_2009_or_base": 12946.1,
+        "mean_2014": 12181.5,
+        "pct_change": -5.91,
+        "ci_low_95": -9.51,
+        "ci_high_95": -2.18,
+        "median": -5.9,
+        "bootstrap_se": 1.83
+      },
+      "Friday": {
+        "mean_2009_or_base": 12545.1,
+        "mean_2014": 12113.4,
+        "pct_change": -3.44,
+        "ci_low_95": -6.38,
+        "ci_high_95": -0.01,
+        "median": -3.42,
+        "bootstrap_se": 1.61
+      },
+      "Saturday": {
+        "mean_2009_or_base": 8404.6,
+        "mean_2014": 8363.1,
+        "pct_change": -0.49,
+        "ci_low_95": -1.98,
+        "ci_high_95": 1.14,
+        "median": -0.46,
+        "bootstrap_se": 0.8
+      },
+      "Sunday": {
+        "mean_2009_or_base": 7380.4,
+        "mean_2014": 7396.8,
+        "pct_change": 0.22,
+        "ci_low_95": -1.12,
+        "ci_high_95": 1.69,
+        "median": 0.25,
+        "bootstrap_se": 0.72
+      }
+    },
+    "weekday_block_level": {
+      "Monday": {
+        "mean_2009_or_base": 12257.9,
+        "mean_2014": 11872.6,
+        "pct_change": -3.14,
+        "ci_low_95": -6.03,
+        "ci_high_95": -0.19,
+        "median": -3.13,
+        "bootstrap_se": 1.47
+      },
+      "Tuesday": {
+        "mean_2009_or_base": 13558.8,
+        "mean_2014": 12724.6,
+        "pct_change": -6.15,
+        "ci_low_95": -7.46,
+        "ci_high_95": -4.84,
+        "median": -6.17,
+        "bootstrap_se": 0.67
+      },
+      "Wednesday": {
+        "mean_2009_or_base": 13254.1,
+        "mean_2014": 12238.3,
+        "pct_change": -7.66,
+        "ci_low_95": -10.11,
+        "ci_high_95": -5.47,
+        "median": -7.57,
+        "bootstrap_se": 1.15
+      },
+      "Thursday": {
+        "mean_2009_or_base": 12946.1,
+        "mean_2014": 12181.5,
+        "pct_change": -5.91,
+        "ci_low_95": -9.59,
+        "ci_high_95": -2.31,
+        "median": -6.11,
+        "bootstrap_se": 1.86
+      },
+      "Friday": {
+        "mean_2009_or_base": 12545.1,
+        "mean_2014": 12113.4,
+        "pct_change": -3.44,
+        "ci_low_95": -6.37,
+        "ci_high_95": -0.2,
+        "median": -3.5,
+        "bootstrap_se": 1.56
+      },
+      "Saturday": {
+        "mean_2009_or_base": 8404.6,
+        "mean_2014": 8363.1,
+        "pct_change": -0.49,
+        "ci_low_95": -2.09,
+        "ci_high_95": 1.18,
+        "median": -0.5,
+        "bootstrap_se": 0.83
+      },
+      "Sunday": {
+        "mean_2009_or_base": 7380.4,
+        "mean_2014": 7396.8,
+        "pct_change": 0.22,
+        "ci_low_95": -1.11,
+        "ci_high_95": 1.52,
+        "median": 0.21,
+        "bootstrap_se": 0.68
+      }
+    },
+    "group_day_level": {
+      "TTh": {
+        "mean_base": 13251.0,
+        "mean_2014": 12380.5,
+        "pct_change": -6.57,
+        "ci_low_95": -8.04,
+        "ci_high_95": -5.16
+      },
+      "WTh": {
+        "mean_base": 13098.6,
+        "mean_2014": 12210.1,
+        "pct_change": -6.78,
+        "ci_low_95": -8.88,
+        "ci_high_95": -4.68
+      },
+      "weekend": {
+        "mean_base": 7892.5,
+        "mean_2014": 7880.0,
+        "pct_change": -0.16,
+        "ci_low_95": -1.18,
+        "ci_high_95": 0.91
+      },
+      "MonFri": {
+        "mean_base": 12401.5,
+        "mean_2014": 11993.0,
+        "pct_change": -3.29,
+        "ci_low_95": -5.38,
+        "ci_high_95": -1.01
+      },
+      "weekday": {
+        "mean_base": 12912.5,
+        "mean_2014": 12226.1,
+        "pct_change": -5.32,
+        "ci_low_95": -6.53,
+        "ci_high_95": -4.02
+      }
+    },
+    "group_block_level": {
+      "TTh": {
+        "mean_base": 13251.0,
+        "mean_2014": 12380.5,
+        "pct_change": -6.57,
+        "ci_low_95": -8.41,
+        "ci_high_95": -4.82
+      },
+      "WTh": {
+        "mean_base": 13098.6,
+        "mean_2014": 12210.1,
+        "pct_change": -6.78,
+        "ci_low_95": -9.38,
+        "ci_high_95": -4.42
+      },
+      "weekend": {
+        "mean_base": 7892.5,
+        "mean_2014": 7880.0,
+        "pct_change": -0.16,
+        "ci_low_95": -1.57,
+        "ci_high_95": 1.19
+      },
+      "MonFri": {
+        "mean_base": 12401.5,
+        "mean_2014": 11993.0,
+        "pct_change": -3.29,
+        "ci_low_95": -5.27,
+        "ci_high_95": -1.34
+      },
+      "weekday": {
+        "mean_base": 12912.5,
+        "mean_2014": 12226.1,
+        "pct_change": -5.32,
+        "ci_low_95": -6.94,
+        "ci_high_95": -3.7
+      }
+    },
+    "D_point": -3.28,
+    "G2009": 38.88,
+    "G2010": 38.88,
+    "G2014": 35.55,
+    "delta_gap": -3.33,
+    "gap_fall": 3.33,
+    "gap_2009_2010_tie": "0.003979 pp (about 0.004 pp)",
+    "G_E": 38.97,
+    "G_W": 35.45,
+    "C_E": 0.1,
+    "C_W": -3.43,
+    "sum_C": -3.33,
+    "interaction": 0.01,
+    "share_E": -0.029,
+    "share_W": 1.031,
+    "recovery": 1.002,
+    "K": 0.956941,
+    "G_prop": 38.88,
+    "delta_prop": 0.0,
+    "total_births_change_count": -180459,
+    "total_births_pct_change": -4.31,
+    "weekday_mean_pct_change": -5.32,
+    "weekend_mean_pct_change": -0.16,
+    "weekend_total_change_count": -1306,
+    "weekend_total_pct_change": -0.16,
+    "day_delta_ci": [
+      -4.39,
+      -2.31
+    ],
+    "block_delta_ci": [
+      -4.16,
+      -2.58
+    ],
+    "day_C_E_ci": [
+      -0.55,
+      0.73
+    ],
+    "day_C_W_ci": [
+      -4.24,
+      -2.58
+    ],
+    "day_share_W_ci": [
+      0.85,
+      1.3
+    ],
+    "day_D_ci": [
+      -5.94,
+      -0.68
+    ],
+    "block_D_ci": [
+      -5.37,
+      -1.48
+    ],
+    "day_weekend_group_ci": [
+      -1.18,
+      0.91
+    ],
+    "block_weekend_group_ci": [
+      -1.57,
+      1.19
+    ],
+    "day_TTh_group_ci": [
+      -8.04,
+      -5.16
+    ],
+    "block_TTh_group_ci": [
+      -8.41,
+      -4.82
+    ],
+    "verdict_day_level": "weekday_only_fall",
+    "verdict_block": "weekday_only_fall",
+    "block_confirms_boolean": true,
+    "effective_verdict": "weekday_only_fall"
+  },
+  "comparison_baseline_2010_anchor": {
+    "weekday_day_level": {
+      "Monday": {
+        "mean_2009_or_base": 11820.8,
+        "mean_2014": 11872.6,
+        "pct_change": 0.44,
+        "ci_low_95": -2.65,
+        "ci_high_95": 3.82,
+        "median": 0.46,
+        "bootstrap_se": 1.68
+      },
+      "Tuesday": {
+        "mean_2009_or_base": 13033.8,
+        "mean_2014": 12724.6,
+        "pct_change": -2.37,
+        "ci_low_95": -3.64,
+        "ci_high_95": -1.05,
+        "median": -2.4,
+        "bootstrap_se": 0.65
+      },
+      "Wednesday": {
+        "mean_2009_or_base": 12840.3,
+        "mean_2014": 12238.3,
+        "pct_change": -4.69,
+        "ci_low_95": -6.78,
+        "ci_high_95": -2.77,
+        "median": -4.62,
+        "bootstrap_se": 1.04
+      },
+      "Thursday": {
+        "mean_2009_or_base": 12669.7,
+        "mean_2014": 12181.5,
+        "pct_change": -3.85,
+        "ci_low_95": -7.04,
+        "ci_high_95": -0.79,
+        "median": -3.83,
+        "bootstrap_se": 1.59
+      },
+      "Friday": {
+        "mean_2009_or_base": 12126.0,
+        "mean_2014": 12113.4,
+        "pct_change": -0.1,
+        "ci_low_95": -3.1,
+        "ci_high_95": 3.31,
+        "median": -0.16,
+        "bootstrap_se": 1.66
+      },
+      "Saturday": {
+        "mean_2009_or_base": 8091.6,
+        "mean_2014": 8363.1,
+        "pct_change": 3.36,
+        "ci_low_95": 1.64,
+        "ci_high_95": 5.24,
+        "median": 3.39,
+        "bootstrap_se": 0.92
+      },
+      "Sunday": {
+        "mean_2009_or_base": 7184.1,
+        "mean_2014": 7396.8,
+        "pct_change": 2.96,
+        "ci_low_95": 1.33,
+        "ci_high_95": 4.58,
+        "median": 2.98,
+        "bootstrap_se": 0.84
+      }
+    },
+    "weekday_block_level": {
+      "Monday": {
+        "mean_2009_or_base": 11820.8,
+        "mean_2014": 11872.6,
+        "pct_change": 0.44,
+        "ci_low_95": -2.73,
+        "ci_high_95": 3.79,
+        "median": 0.46,
+        "bootstrap_se": 1.66
+      },
+      "Tuesday": {
+        "mean_2009_or_base": 13033.8,
+        "mean_2014": 12724.6,
+        "pct_change": -2.37,
+        "ci_low_95": -3.7,
+        "ci_high_95": -1.05,
+        "median": -2.38,
+        "bootstrap_se": 0.67
+      },
+      "Wednesday": {
+        "mean_2009_or_base": 12840.3,
+        "mean_2014": 12238.3,
+        "pct_change": -4.69,
+        "ci_low_95": -6.9,
+        "ci_high_95": -2.61,
+        "median": -4.62,
+        "bootstrap_se": 1.09
+      },
+      "Thursday": {
+        "mean_2009_or_base": 12669.7,
+        "mean_2014": 12181.5,
+        "pct_change": -3.85,
+        "ci_low_95": -7.15,
+        "ci_high_95": -0.78,
+        "median": -3.82,
+        "bootstrap_se": 1.6
+      },
+      "Friday": {
+        "mean_2009_or_base": 12126.0,
+        "mean_2014": 12113.4,
+        "pct_change": -0.1,
+        "ci_low_95": -3.36,
+        "ci_high_95": 2.81,
+        "median": -0.58,
+        "bootstrap_se": 1.53
+      },
+      "Saturday": {
+        "mean_2009_or_base": 8091.6,
+        "mean_2014": 8363.1,
+        "pct_change": 3.36,
+        "ci_low_95": 1.64,
+        "ci_high_95": 5.32,
+        "median": 3.31,
+        "bootstrap_se": 0.94
+      },
+      "Sunday": {
+        "mean_2009_or_base": 7184.1,
+        "mean_2014": 7396.8,
+        "pct_change": 2.96,
+        "ci_low_95": 1.31,
+        "ci_high_95": 4.57,
+        "median": 2.98,
+        "bootstrap_se": 0.83
+      }
+    },
+    "group_day_level": {
+      "TTh": {
+        "mean_base": 12847.9,
+        "mean_2014": 12380.5,
+        "pct_change": -3.64,
+        "ci_low_95": -4.99,
+        "ci_high_95": -2.32
+      },
+      "WTh": {
+        "mean_base": 12755.0,
+        "mean_2014": 12210.1,
+        "pct_change": -4.27,
+        "ci_low_95": -6.17,
+        "ci_high_95": -2.38
+      },
+      "weekend": {
+        "mean_base": 7637.9,
+        "mean_2014": 7880.0,
+        "pct_change": 3.17,
+        "ci_low_95": 1.99,
+        "ci_high_95": 4.42
+      },
+      "MonFri": {
+        "mean_base": 11974.9,
+        "mean_2014": 11993.0,
+        "pct_change": 0.15,
+        "ci_low_95": -2.06,
+        "ci_high_95": 2.59
+      },
+      "weekday": {
+        "mean_base": 12496.7,
+        "mean_2014": 12226.1,
+        "pct_change": -2.17,
+        "ci_low_95": -3.34,
+        "ci_high_95": -0.95
+      }
+    },
+    "group_block_level": {
+      "TTh": {
+        "mean_base": 12847.9,
+        "mean_2014": 12380.5,
+        "pct_change": -3.64,
+        "ci_low_95": -5.41,
+        "ci_high_95": -1.93
+      },
+      "WTh": {
+        "mean_base": 12755.0,
+        "mean_2014": 12210.1,
+        "pct_change": -4.27,
+        "ci_low_95": -6.89,
+        "ci_high_95": -2.02
+      },
+      "weekend": {
+        "mean_base": 7637.9,
+        "mean_2014": 7880.0,
+        "pct_change": 3.17,
+        "ci_low_95": 1.61,
+        "ci_high_95": 4.84
+      },
+      "MonFri": {
+        "mean_base": 11974.9,
+        "mean_2014": 11993.0,
+        "pct_change": 0.15,
+        "ci_low_95": -2.07,
+        "ci_high_95": 2.21
+      },
+      "weekday": {
+        "mean_base": 12496.7,
+        "mean_2014": 12226.1,
+        "pct_change": -2.17,
+        "ci_low_95": -3.68,
+        "ci_high_95": -0.8
+      }
+    },
+    "D_point": -3.79,
+    "G2010": 38.88,
+    "G2014": 35.55,
+    "delta_gap": -3.33,
+    "G_E": 36.94,
+    "G_W": 37.53,
+    "C_E": -1.94,
+    "C_W": -1.35,
+    "interaction": -0.04,
+    "share_E": 0.581,
+    "share_W": 0.406,
+    "recovery": 0.987,
+    "verdict_day_level": "expected_weekday_redistribution",
+    "verdict_block": "expected_weekday_redistribution",
+    "effective_verdict": "expected_weekday_redistribution",
+    "day_weekend_group_ci": [
+      1.99,
+      4.42
+    ],
+    "day_D_ci": [
+      -6.56,
+      -1.19
+    ],
+    "day_delta_ci": [
+      -4.36,
+      -2.29
+    ]
+  },
+  "holiday_excluded_descriptive_2009_2014": {
+    "gap_2009_excl": 39.46,
+    "gap_2014_excl": 36.15,
+    "gap_delta": -3.31,
+    "weekday_mean_pct_change": -5.32,
+    "weekend_mean_pct_change": -0.15
+  },
+  "contrast_2009_to_2010_descriptive": {
+    "gap_tie_abs_pp": 0.003979246830425609,
+    "gap_2009_pct": 38.87702607107331,
+    "gap_2010_pct": 38.881005317903735,
+    "weekday_percent_changes": {
+      "1": -3.57,
+      "2": -3.87,
+      "3": -3.12,
+      "4": -2.13,
+      "5": -3.34,
+      "6": -3.72,
+      "7": -2.66
+    }
+  },
+  "piece_fingerprints": {
+    "sample_fingerprint_2009_2014": "615e774ed21fc74a0f3c10f158c2a8737aa2a23e5a559e2e5461b9963ad3aa9e",
+    "harmonized_fingerprint": "98d31343d688f9440c1407e486ed79f1879c4ceb7edd703124b79cfa30b24b5b"
+  }
+}

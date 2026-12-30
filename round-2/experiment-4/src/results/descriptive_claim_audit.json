@@ -1,0 +1,282 @@
+{
+  "audit": "descriptive_claim_audit.py reads staged raw CSVs with stdlib csv/datetime only; imports no src code; recomputes annual harmonized rows, primary weekday/group means, holiday-excluded tables/gaps, and 2009-to-2010 contrast then compares to result files.",
+  "raw_rows": {
+    "CDC": 3652,
+    "SSA": 5479
+  },
+  "max_abs_diff_by_category": {
+    "annual_series_csv": 0.0,
+    "weekday_changes_csv": 5.329070518200751e-15,
+    "group_changes_csv": 4.440892098500626e-15,
+    "holiday_excluded_csv": 5.329070518200751e-15,
+    "holiday_exclusion_json": 5.329070518200751e-15,
+    "contrast_json": 5.329070518200751e-15
+  },
+  "overall_max_abs_diff": 5.329070518200751e-15,
+  "tolerance": 1e-09,
+  "all_within_tolerance": true,
+  "holiday_vs_primary_max_abs_pp": 0.562151172517023,
+  "holiday_below_0_6_pp": true,
+  "holiday_vs_primary_rows": [
+    {
+      "dow": 1,
+      "weekday": "Monday",
+      "primary_pct": -3.1430368884028947,
+      "holiday_excluded_pct": -3.061845909777128,
+      "diff_excl_minus_primary_pp": 0.08119097862576696,
+      "abs_diff_pp": 0.08119097862576696
+    },
+    {
+      "dow": 2,
+      "weekday": "Tuesday",
+      "primary_pct": -6.152560931330287,
+      "holiday_excluded_pct": -6.162603243085463,
+      "diff_excl_minus_primary_pp": -0.010042311755175781,
+      "abs_diff_pp": 0.010042311755175781
+    },
+    {
+      "dow": 3,
+      "weekday": "Wednesday",
+      "primary_pct": -7.664412849236868,
+      "holiday_excluded_pct": -7.102261676719845,
+      "diff_excl_minus_primary_pp": 0.562151172517023,
+      "abs_diff_pp": 0.562151172517023
+    },
+    {
+      "dow": 4,
+      "weekday": "Thursday",
+      "primary_pct": -5.906144567966754,
+      "holiday_excluded_pct": -5.872201188140059,
+      "diff_excl_minus_primary_pp": 0.033943379826695264,
+      "abs_diff_pp": 0.033943379826695264
+    },
+    {
+      "dow": 5,
+      "weekday": "Friday",
+      "primary_pct": -3.44111339517158,
+      "holiday_excluded_pct": -3.9564398540979706,
+      "diff_excl_minus_primary_pp": -0.5153264589263906,
+      "abs_diff_pp": 0.5153264589263906
+    },
+    {
+      "dow": 6,
+      "weekday": "Saturday",
+      "primary_pct": -0.49400512538897434,
+      "holiday_excluded_pct": -0.592943712993943,
+      "diff_excl_minus_primary_pp": -0.09893858760496865,
+      "abs_diff_pp": 0.09893858760496865
+    },
+    {
+      "dow": 7,
+      "weekday": "Sunday",
+      "primary_pct": 0.22226159642713128,
+      "holiday_excluded_pct": 0.22226159642713128,
+      "diff_excl_minus_primary_pp": 0.0,
+      "abs_diff_pp": 0.0
+    }
+  ],
+  "holiday_excluded_summary": {
+    "2009_2014": {
+      "gap_base_pct": 39.459483794023896,
+      "gap_end_pct": 36.150708855784885,
+      "gap_delta_pp": -3.3087749382390115,
+      "weekday_mean_pct_change": -5.323072029155329,
+      "weekend_mean_pct_change": -0.14860927047029016
+    },
+    "2010_2014": {
+      "gap_base_pct": 39.247276762889946,
+      "gap_end_pct": 36.150708855784885,
+      "gap_delta_pp": -3.0965679071050616,
+      "weekday_mean_pct_change": -2.0647417976975446,
+      "weekend_mean_pct_change": 2.92702089810295
+    }
+  },
+  "holiday_removed_counts": {
+    "2009": {
+      "total": 10,
+      "weekdays": 9,
+      "weekends": 1
+    },
+    "2010": {
+      "total": 11,
+      "weekdays": 9,
+      "weekends": 2
+    },
+    "2014": {
+      "total": 10,
+      "weekdays": 10,
+      "weekends": 0
+    }
+  },
+  "holiday_removed_by_dow_rows": [
+    {
+      "dow": 1,
+      "weekday": "Monday",
+      "n_dates_2009_excl": 47,
+      "n_dates_2014_excl": 47,
+      "removed_dates_2009": 5,
+      "removed_dates_2014": 5,
+      "mean_2009_excl": 12472.659574468085,
+      "mean_2014_excl": 12090.765957446809,
+      "pct_change_excl": -3.061845909777128
+    },
+    {
+      "dow": 2,
+      "weekday": "Tuesday",
+      "n_dates_2009_excl": 52,
+      "n_dates_2014_excl": 51,
+      "removed_dates_2009": 0,
+      "removed_dates_2014": 1,
+      "mean_2009_excl": 13558.76923076923,
+      "mean_2014_excl": 12723.196078431372,
+      "pct_change_excl": -6.162603243085463
+    },
+    {
+      "dow": 3,
+      "weekday": "Wednesday",
+      "n_dates_2009_excl": 51,
+      "n_dates_2014_excl": 52,
+      "removed_dates_2009": 1,
+      "removed_dates_2014": 1,
+      "mean_2009_excl": 13261.29411764706,
+      "mean_2014_excl": 12319.442307692309,
+      "pct_change_excl": -7.102261676719845
+    },
+    {
+      "dow": 4,
+      "weekday": "Thursday",
+      "n_dates_2009_excl": 51,
+      "n_dates_2014_excl": 50,
+      "removed_dates_2009": 2,
+      "removed_dates_2014": 2,
+      "mean_2009_excl": 13159.470588235294,
+      "mean_2014_excl": 12386.72,
+      "pct_change_excl": -5.872201188140059
+    },
+    {
+      "dow": 5,
+      "weekday": "Friday",
+      "n_dates_2009_excl": 51,
+      "n_dates_2014_excl": 51,
+      "removed_dates_2009": 1,
+      "removed_dates_2014": 1,
+      "mean_2009_excl": 12670.333333333334,
+      "mean_2014_excl": 12169.039215686274,
+      "pct_change_excl": -3.9564398540979706
+    },
+    {
+      "dow": 6,
+      "weekday": "Saturday",
+      "n_dates_2009_excl": 51,
+      "n_dates_2014_excl": 52,
+      "removed_dates_2009": 1,
+      "removed_dates_2014": 0,
+      "mean_2009_excl": 8412.980392156862,
+      "mean_2014_excl": 8363.096153846154,
+      "pct_change_excl": -0.592943712993943
+    },
+    {
+      "dow": 7,
+      "weekday": "Sunday",
+      "n_dates_2009_excl": 52,
+      "n_dates_2014_excl": 52,
+      "removed_dates_2009": 0,
+      "removed_dates_2014": 0,
+      "mean_2009_excl": 7380.423076923077,
+      "mean_2014_excl": 7396.826923076923,
+      "pct_change_excl": 0.22226159642713128
+    }
+  ],
+  "contrast_summary": {
+    "weekday_mean_pct_2009_to_2010": -3.220342956095079,
+    "weekend_mean_pct_2009_to_2010": -3.2266435353828116,
+    "gap_tie_abs_pp": 0.003979246830425609
+  },
+  "day_level_ci_widths": [
+    {
+      "dow": 1,
+      "weekday": "Monday",
+      "day_ci_low_95": -5.996412962787363,
+      "day_ci_high_95": -0.24145787778233754,
+      "width_pp": 5.754955085005025
+    },
+    {
+      "dow": 2,
+      "weekday": "Tuesday",
+      "day_ci_low_95": -7.474828194667135,
+      "day_ci_high_95": -4.815959881376688,
+      "width_pp": 2.658868313290447
+    },
+    {
+      "dow": 3,
+      "weekday": "Wednesday",
+      "day_ci_low_95": -9.88995344047849,
+      "day_ci_high_95": -5.560019532583276,
+      "width_pp": 4.329933907895214
+    },
+    {
+      "dow": 4,
+      "weekday": "Thursday",
+      "day_ci_low_95": -9.514929372947638,
+      "day_ci_high_95": -2.180992315377248,
+      "width_pp": 7.33393705757039
+    },
+    {
+      "dow": 5,
+      "weekday": "Friday",
+      "day_ci_low_95": -6.382391549499102,
+      "day_ci_high_95": -0.005798984789307861,
+      "width_pp": 6.376592564709794
+    },
+    {
+      "dow": 6,
+      "weekday": "Saturday",
+      "day_ci_low_95": -1.978889785792548,
+      "day_ci_high_95": 1.1402427361581815,
+      "width_pp": 3.1191325219507293
+    },
+    {
+      "dow": 7,
+      "weekday": "Sunday",
+      "day_ci_low_95": -1.1213592027679284,
+      "day_ci_high_95": 1.6865570557345197,
+      "width_pp": 2.8079162585024484
+    }
+  ],
+  "day_level_ci_width_min": {
+    "dow": 2,
+    "weekday": "Tuesday",
+    "day_ci_low_95": -7.474828194667135,
+    "day_ci_high_95": -4.815959881376688,
+    "width_pp": 2.658868313290447
+  },
+  "day_level_ci_width_max": {
+    "dow": 4,
+    "weekday": "Thursday",
+    "day_ci_low_95": -9.514929372947638,
+    "day_ci_high_95": -2.180992315377248,
+    "width_pp": 7.33393705757039
+  },
+  "day_level_width_claim_bounds_ok": true,
+  "annual_2009_2010_2014": {
+    "2009": {
+      "W": 12912.524904214559,
+      "E": 7892.5192307692305,
+      "G_pct": 38.87702607107331,
+      "total_births": 4190991
+    },
+    "2010": {
+      "W": 12496.697318007662,
+      "E": 7637.8557692307695,
+      "G_pct": 38.881005317903735,
+      "total_births": 4055975
+    },
+    "2014": {
+      "W": 12226.114942528735,
+      "E": 7879.961538461538,
+      "G_pct": 35.54811503488351,
+      "total_births": 4010532
+    }
+  },
+  "result_path": "results/descriptive_claim_audit.json"
+}

@@ -1,0 +1,50 @@
+{
+  "data_urls": {
+    "CDC_NCHS": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv",
+    "SSA": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+  },
+  "staged_files": {
+    "CDC_NCHS": {
+      "filename": "US_births_1994-2003_CDC_NCHS.csv",
+      "relative_path": "data/US_births_1994-2003_CDC_NCHS.csv",
+      "bytes": 64494,
+      "sha256": "2d0d0c2734468e22a7195f30bfee99885da2322ccf538dbad5d2125d4a06c011",
+      "rows": 3652
+    },
+    "SSA": {
+      "filename": "US_births_2000-2014_SSA.csv",
+      "relative_path": "data/US_births_2000-2014_SSA.csv",
+      "bytes": 96748,
+      "sha256": "67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910",
+      "rows": 5479
+    }
+  },
+  "provenance_note": "Both raw tables were copied from the declared dependency workspaces into data/ and re-verified by SHA-256, byte size, row count, header, calendar weekday match and date coverage; the fixed public URLs are recorded for restoration.",
+  "declared_dependencies": [
+    "art_uKqdHV77qYfV (iter_1/gen_art/gen_art_experiment_2): raw CDC/SSA CSVs, harmonization contract, thresholds, day-level and block-style bootstrap conventions, 2010-anchor baseline",
+    "art_QX61q6tPYJST (iter_1/gen_art/gen_art_experiment_3): annual gap series rows 2009/2010/2014, 2014 weekday profile, decomposition/uniform baseline definitions, limits/out-of-hospital context"
+  ],
+  "harmonization": "CDC rows year<=1999 plus SSA rows year>=2000; overlap 2000-2003 CDC-SSA is calibration only and not used in harmonized piece series",
+  "out_of_hospital_context": {
+    "year_2009": 32596,
+    "year_2014": 58743,
+    "pct_change_about": 80.2,
+    "role": "competing-explanation context only; aggregate tables carry no place-of-birth variable"
+  },
+  "limits": [
+    "The aggregate daily tables carry no delivery method, gestational age, place of birth, or clinical indication, so the weekday/weekend pattern and the 39-week-policy-period timing reading is association only, not causal identification.",
+    "Out-of-hospital U.S. births rose from 32,596 in 2009 to 58,743 in 2014 (about +80.2%) per the cited literature; the tables have no place variable, so this is competing-explanation context only.",
+    "The 2009 and 2010 pooled gaps tie within 0.004 percentage points (38.877 vs 38.881); the 2009 anchor was chosen as the tied peak-year start per the direction.",
+    "At 52 dates per weekday in each year, Monday, Friday, Saturday and Sunday day-level intervals can include or nearly touch zero; Thursday is wide. The headline separation and combined intervals remain statistically clear at both strata.",
+    "Equal-proportion scaling of the total birth decline leaves the gap unchanged exactly (delta_prop = 0); the observed fall separates weekday-specific redistribution from a uniform volume decline in the arithmetic decomposition.",
+    "Bootstrap percentile intervals describe resampling variability of the stated date/block design, not causal confidence statements."
+  ],
+  "scope_caveats": [
+    "Only 2009 and 2014 annual slices of the SSA table are used for the weekday test (730 dates, 52-53 dates per weekday stratum); 1994-2014 annual gap rows and the 2000-2003 CDC-SSA overlap rows are descriptive context/calibration.",
+    "Seven-day-block primary intervals resample whole blocks with shared block indices and drop December 31 (52 blocks x 7 dates = 364 dates per year; 260 weekday and 104 weekend dates per draw); the leftover-included and independent-block-column variants are diagnostics only.",
+    "Day-level pooled weekday/weekend draws compose the same per-weekday draws weighted by actual 52/53 counts; the single pooled 261-date weekday stratum variant is a diagnostic only.",
+    "Holiday exclusion removes observed federal holiday dates (10 dates in 2009, including Saturday July 4; 10 weekday dates in 2014) and is descriptive only with no bootstrap verdict effect.",
+    "Tuesday-Thursday separation is signed (p_TTh - p_MonFri <= -1.0); an unsigned absolute separation >= 1.0 is recorded as a diagnostic.",
+    "Verdict precedence puts weekday_only_fall before no_material_difference because the combined weekend change is -0.16% (within +/-1.0%), so no_material_difference literally also holds; all booleans are recorded so overlap is visible."
+  ]
+}

@@ -1,0 +1,959 @@
+{
+  "format": "birthgap_2009_anchor_verdict_v1",
+  "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+  "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+  "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+  "thresholds": {
+    "tue_wed_thu_max_pct_change": -2.0,
+    "sat_sun_min_pct_change": 2.0,
+    "mon_fri_abs_max_pct_change": 0.5,
+    "tth_monfri_min_separation_points": 1.0,
+    "no_material_weekend_abs_max_pct": 1.0,
+    "expected_tth_ci_high_max": 0.0,
+    "expected_weekend_ci_low_min": 0.0,
+    "diagnostic_strict_band_ci_high_max": -0.5,
+    "diagnostic_strict_band_ci_low_min": 0.0,
+    "gap_fall_min_pts": 1.0,
+    "weekday_only_share_min": 0.9
+  },
+  "verdict_labels": [
+    "expected_weekday_redistribution",
+    "weekday_only_fall",
+    "uniform_weekday_fall",
+    "no_material_difference",
+    "cannot_tell"
+  ],
+  "thresholds_note": "unchanged from the declared 2010-anchor dependency; only thresholds, seed 12345 and B=2000 are fixed",
+  "verdict_final": "weekday_only_fall",
+  "verdict_day_level": "weekday_only_fall",
+  "verdict_block": "weekday_only_fall",
+  "block_confirms_boolean": true,
+  "verdict_sensitivity_dependent": false,
+  "block_disagreement": false,
+  "effective_verdict": "weekday_only_fall",
+  "overlap_note": "no_material_difference literally also holds because the combined weekend change is -0.1591% (within +/-1.0%); weekday_only_fall wins by the listed precedence order. All booleans are recorded so the overlap is visible.",
+  "primary": {
+    "verdict_labels": [
+      "expected_weekday_redistribution",
+      "weekday_only_fall",
+      "uniform_weekday_fall",
+      "no_material_difference",
+      "cannot_tell"
+    ],
+    "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+    "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+    "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+    "thresholds": {
+      "tue_wed_thu_max_pct_change": -2.0,
+      "sat_sun_min_pct_change": 2.0,
+      "mon_fri_abs_max_pct_change": 0.5,
+      "tth_monfri_min_separation_points": 1.0,
+      "no_material_weekend_abs_max_pct": 1.0,
+      "expected_tth_ci_high_max": 0.0,
+      "expected_weekend_ci_low_min": 0.0,
+      "diagnostic_strict_band_ci_high_max": -0.5,
+      "diagnostic_strict_band_ci_low_min": 0.0,
+      "gap_fall_min_pts": 1.0,
+      "weekday_only_share_min": 0.9
+    },
+    "day_level": {
+      "stratum": "day_level",
+      "verdict": "weekday_only_fall",
+      "branch_rule": "weekday_only_fall true (precedence before uniform_weekday_fall and no_material_difference)",
+      "thresholds": {
+        "tue_wed_thu_max_pct_change": -2.0,
+        "sat_sun_min_pct_change": 2.0,
+        "mon_fri_abs_max_pct_change": 0.5,
+        "tth_monfri_min_separation_points": 1.0,
+        "no_material_weekend_abs_max_pct": 1.0,
+        "expected_tth_ci_high_max": 0.0,
+        "expected_weekend_ci_low_min": 0.0,
+        "diagnostic_strict_band_ci_high_max": -0.5,
+        "diagnostic_strict_band_ci_low_min": 0.0,
+        "gap_fall_min_pts": 1.0,
+        "weekday_only_share_min": 0.9
+      },
+      "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+      "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+      "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+      "point_inputs": {
+        "weekday_percent_changes": {
+          "1": -3.143036888402891,
+          "2": -6.152560931330282,
+          "3": -7.664412849236866,
+          "4": -5.906144567966756,
+          "5": -3.4411133951715804,
+          "6": -0.49400512538897706,
+          "7": 0.22226159642713264
+        },
+        "weekday_names": {
+          "1": "Monday",
+          "2": "Tuesday",
+          "3": "Wednesday",
+          "4": "Thursday",
+          "5": "Friday",
+          "6": "Saturday",
+          "7": "Sunday"
+        },
+        "group_percent_changes": {
+          "TTh": -6.5694167456173425,
+          "WTh": -6.783111584846699,
+          "weekend": -0.15910879581687715,
+          "MonFri": -3.293801308154413,
+          "weekday": -5.315846178633772
+        },
+        "D_point_tth_minus_monfri": -3.2756154374629296,
+        "gap_fall_magnitude_pp": 3.328911036189801,
+        "delta_gap_pp": -3.328911036189801
+      },
+      "booleans": {
+        "bands_expected": false,
+        "expected_intervals": false,
+        "expected_weekday_redistribution": false,
+        "all_five_weekday_negative": true,
+        "weekend_points_under_plus2": true,
+        "weekend_ci_holds_zero_or_below": true,
+        "alt_entirely_below": false,
+        "alt_strict_includes_zero": true,
+        "tth_monfri_separated": true,
+        "abs_D_ge_1": true,
+        "D_ci_includes_zero": false,
+        "D_ci_entirely_negative": true,
+        "abs_D_ci_excludes_zero": true,
+        "weekday_only_fall": true,
+        "uniform_weekday_fall": false,
+        "weekend_change_within_1pct": true,
+        "weekend_change_strictly_within_1pct": true,
+        "no_material_difference": true,
+        "strict_band_guard_diagnostic": false,
+        "gap_fall_at_least_1pt_diagnostic": true,
+        "gap_delta_ci_excludes_zero_diagnostic": true,
+        "weekday_only_share_at_least_0_90_diagnostic": true
+      },
+      "diagnostics": {
+        "strict_band_guard": false,
+        "strict_band_rows": {
+          "2": {
+            "ci_low_95": -7.474828194667135,
+            "ci_high_95": -4.815959881376688,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "3": {
+            "ci_low_95": -9.88995344047849,
+            "ci_high_95": -5.560019532583276,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "4": {
+            "ci_low_95": -9.514929372947638,
+            "ci_high_95": -2.180992315377248,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "6": {
+            "ci_low_95": -1.978889785792548,
+            "ci_high_95": 1.1402427361581815,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": false
+          },
+          "7": {
+            "ci_low_95": -1.1213592027679284,
+            "ci_high_95": 1.6865570557345197,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": false
+          }
+        },
+        "weekend_interval_classes": {
+          "ci_low_95": -1.1846450652327791,
+          "ci_high_95": 0.9088029343227089,
+          "holds_zero_or_below__ci_low_le_0": true,
+          "not_wholly_above_zero": true,
+          "alt_entirely_below__ci_high_le_0": false,
+          "alt_strict_includes_zero__ci_low_le_0_le_ci_high": true,
+          "entirely_above_zero__ci_low_gt_0": false
+        },
+        "D_interval": {
+          "ci_low_95": -5.943437850517868,
+          "ci_high_95": -0.6775092183549356,
+          "includes_zero": false,
+          "entirely_negative": true,
+          "entirely_positive": false
+        },
+        "TTh_interval": {
+          "ci_low_95": -8.038901554510316,
+          "ci_high_95": -5.158461603000127,
+          "entirely_negative": true
+        },
+        "signed_separation_D_point": -3.2756154374629296,
+        "signed_separation_threshold": -1.0,
+        "unsigned_abs_D_point": 3.2756154374629296,
+        "unsigned_abs_D_ge_1": true,
+        "unsigned_abs_D_ci_excludes_zero": true,
+        "gap_fall_pp": 3.328911036189801,
+        "gap_fall_at_least_1pt": true,
+        "gap_delta_ci_excludes_zero": true,
+        "weekday_only_share_W": 1.0308545469751964,
+        "weekday_only_share_at_least_0_90": true
+      },
+      "interval_inputs": {
+        "TTh_ci": [
+          -8.038901554510316,
+          -5.158461603000127
+        ],
+        "weekend_ci": [
+          -1.1846450652327791,
+          0.9088029343227089
+        ],
+        "D_ci": [
+          -5.943437850517868,
+          -0.6775092183549356
+        ],
+        "weekday_ci": {
+          "1": [
+            -5.996412962787363,
+            -0.24145787778233754
+          ],
+          "2": [
+            -7.474828194667135,
+            -4.815959881376688
+          ],
+          "3": [
+            -9.88995344047849,
+            -5.560019532583276
+          ],
+          "4": [
+            -9.514929372947638,
+            -2.180992315377248
+          ],
+          "5": [
+            -6.382391549499102,
+            -0.005798984789307861
+          ],
+          "6": [
+            -1.978889785792548,
+            1.1402427361581815
+          ],
+          "7": [
+            -1.1213592027679284,
+            1.6865570557345197
+          ]
+        }
+      }
+    },
+    "block_level": {
+      "stratum": "block_level_whole_shared_trimmed",
+      "verdict": "weekday_only_fall",
+      "branch_rule": "weekday_only_fall true (precedence before uniform_weekday_fall and no_material_difference)",
+      "thresholds": {
+        "tue_wed_thu_max_pct_change": -2.0,
+        "sat_sun_min_pct_change": 2.0,
+        "mon_fri_abs_max_pct_change": 0.5,
+        "tth_monfri_min_separation_points": 1.0,
+        "no_material_weekend_abs_max_pct": 1.0,
+        "expected_tth_ci_high_max": 0.0,
+        "expected_weekend_ci_low_min": 0.0,
+        "diagnostic_strict_band_ci_high_max": -0.5,
+        "diagnostic_strict_band_ci_low_min": 0.0,
+        "gap_fall_min_pts": 1.0,
+        "weekday_only_share_min": 0.9
+      },
+      "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+      "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+      "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+      "point_inputs": {
+        "weekday_percent_changes": {
+          "1": -3.143036888402891,
+          "2": -6.152560931330282,
+          "3": -7.664412849236866,
+          "4": -5.906144567966756,
+          "5": -3.4411133951715804,
+          "6": -0.49400512538897706,
+          "7": 0.22226159642713264
+        },
+        "weekday_names": {
+          "1": "Monday",
+          "2": "Tuesday",
+          "3": "Wednesday",
+          "4": "Thursday",
+          "5": "Friday",
+          "6": "Saturday",
+          "7": "Sunday"
+        },
+        "group_percent_changes": {
+          "TTh": -6.5694167456173425,
+          "WTh": -6.783111584846699,
+          "weekend": -0.15910879581687715,
+          "MonFri": -3.293801308154413,
+          "weekday": -5.315846178633772
+        },
+        "D_point_tth_minus_monfri": -3.2756154374629296,
+        "gap_fall_magnitude_pp": 3.328911036189801,
+        "delta_gap_pp": -3.328911036189801
+      },
+      "booleans": {
+        "bands_expected": false,
+        "expected_intervals": false,
+        "expected_weekday_redistribution": false,
+        "all_five_weekday_negative": true,
+        "weekend_points_under_plus2": true,
+        "weekend_ci_holds_zero_or_below": true,
+        "alt_entirely_below": false,
+        "alt_strict_includes_zero": true,
+        "tth_monfri_separated": true,
+        "abs_D_ge_1": true,
+        "D_ci_includes_zero": false,
+        "D_ci_entirely_negative": true,
+        "abs_D_ci_excludes_zero": true,
+        "weekday_only_fall": true,
+        "uniform_weekday_fall": false,
+        "weekend_change_within_1pct": true,
+        "weekend_change_strictly_within_1pct": true,
+        "no_material_difference": true,
+        "strict_band_guard_diagnostic": false,
+        "gap_fall_at_least_1pt_diagnostic": true,
+        "gap_delta_ci_excludes_zero_diagnostic": true,
+        "weekday_only_share_at_least_0_90_diagnostic": true
+      },
+      "diagnostics": {
+        "strict_band_guard": false,
+        "strict_band_rows": {
+          "2": {
+            "ci_low_95": -7.460073291730701,
+            "ci_high_95": -4.836905266536922,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "3": {
+            "ci_low_95": -10.1067194117687,
+            "ci_high_95": -5.46751271161808,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "4": {
+            "ci_low_95": -9.590344148137746,
+            "ci_high_95": -2.305854778478198,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "6": {
+            "ci_low_95": -2.0927429205492523,
+            "ci_high_95": 1.1833752422790143,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": false
+          },
+          "7": {
+            "ci_low_95": -1.1148421970291573,
+            "ci_high_95": 1.515401249638952,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": false
+          }
+        },
+        "weekend_interval_classes": {
+          "ci_low_95": -1.5686606844109958,
+          "ci_high_95": 1.1907075324366843,
+          "holds_zero_or_below__ci_low_le_0": true,
+          "not_wholly_above_zero": true,
+          "alt_entirely_below__ci_high_le_0": false,
+          "alt_strict_includes_zero__ci_low_le_0_le_ci_high": true,
+          "entirely_above_zero__ci_low_gt_0": false
+        },
+        "D_interval": {
+          "ci_low_95": -5.371242911105066,
+          "ci_high_95": -1.47597431476575,
+          "includes_zero": false,
+          "entirely_negative": true,
+          "entirely_positive": false
+        },
+        "TTh_interval": {
+          "ci_low_95": -8.413344185468286,
+          "ci_high_95": -4.817466377157277,
+          "entirely_negative": true
+        },
+        "signed_separation_D_point": -3.2756154374629296,
+        "signed_separation_threshold": -1.0,
+        "unsigned_abs_D_point": 3.2756154374629296,
+        "unsigned_abs_D_ge_1": true,
+        "unsigned_abs_D_ci_excludes_zero": true,
+        "gap_fall_pp": 3.328911036189801,
+        "gap_fall_at_least_1pt": true,
+        "gap_delta_ci_excludes_zero": true,
+        "weekday_only_share_W": 1.0308545469751964,
+        "weekday_only_share_at_least_0_90": true
+      },
+      "interval_inputs": {
+        "TTh_ci": [
+          -8.413344185468286,
+          -4.817466377157277
+        ],
+        "weekend_ci": [
+          -1.5686606844109958,
+          1.1907075324366843
+        ],
+        "D_ci": [
+          -5.371242911105066,
+          -1.47597431476575
+        ],
+        "weekday_ci": {
+          "1": [
+            -6.0338482149853405,
+            -0.19458060934056615
+          ],
+          "2": [
+            -7.460073291730701,
+            -4.836905266536922
+          ],
+          "3": [
+            -10.1067194117687,
+            -5.46751271161808
+          ],
+          "4": [
+            -9.590344148137746,
+            -2.305854778478198
+          ],
+          "5": [
+            -6.365014999817498,
+            -0.19950934105944862
+          ],
+          "6": [
+            -2.0927429205492523,
+            1.1833752422790143
+          ],
+          "7": [
+            -1.1148421970291573,
+            1.515401249638952
+          ]
+        }
+      }
+    },
+    "confirmation": {
+      "block_confirms_same_branch": true,
+      "block_sign_level_confirms_weekday_only_fall": true,
+      "block_confirms_boolean": true,
+      "block_sign_level_criteria": {
+        "block_weekend_group_ci_low_95_le_0": true,
+        "block_D_ci_high_95_lt_0": true,
+        "block_TTh_group_ci_high_95_lt_0": true
+      },
+      "day_block_signs_agree": true,
+      "all_interval_sign_classes_agree": true,
+      "sign_class_disagreements": [],
+      "verdict_sensitivity_dependent": false,
+      "block_disagreement": false,
+      "effective_verdict": "weekday_only_fall",
+      "effective_verdict_rule": "verdict_day_level if block confirmation holds (same branch or weekday_only_fall sign-level); else cannot_tell with verdict_sensitivity_dependent true"
+    },
+    "verdict_day_level": "weekday_only_fall",
+    "verdict_block": "weekday_only_fall",
+    "block_confirms_boolean": true,
+    "verdict_sensitivity_dependent": false,
+    "block_disagreement": false,
+    "effective_verdict": "weekday_only_fall",
+    "all_booleans_flat": {
+      "bands_expected": false,
+      "expected_intervals": false,
+      "expected_weekday_redistribution": false,
+      "all_five_weekday_negative": true,
+      "weekend_points_under_plus2": true,
+      "weekend_ci_holds_zero_or_below": true,
+      "alt_entirely_below": false,
+      "alt_strict_includes_zero": true,
+      "tth_monfri_separated": true,
+      "abs_D_ge_1": true,
+      "D_ci_includes_zero": false,
+      "D_ci_entirely_negative": true,
+      "abs_D_ci_excludes_zero": true,
+      "weekday_only_fall": true,
+      "uniform_weekday_fall": false,
+      "weekend_change_within_1pct": true,
+      "weekend_change_strictly_within_1pct": true,
+      "no_material_difference": true,
+      "strict_band_guard_diagnostic": false,
+      "gap_fall_at_least_1pt_diagnostic": true,
+      "gap_delta_ci_excludes_zero_diagnostic": true,
+      "weekday_only_share_at_least_0_90_diagnostic": true,
+      "verdict_day_level": "weekday_only_fall",
+      "verdict_block": "weekday_only_fall",
+      "block_confirms_same_branch": true,
+      "block_sign_level_confirms_weekday_only_fall": true,
+      "block_confirms_boolean": true,
+      "block_confirms": true,
+      "block_sign_level_confirms": true,
+      "strict_band_guard": false,
+      "block_sign_level_criteria": {
+        "block_weekend_group_ci_low_95_le_0": true,
+        "block_D_ci_high_95_lt_0": true,
+        "block_TTh_group_ci_high_95_lt_0": true
+      },
+      "day_block_signs_agree": true,
+      "all_interval_sign_classes_agree": true,
+      "verdict_sensitivity_dependent": false,
+      "block_disagreement": false,
+      "effective_verdict": "weekday_only_fall"
+    },
+    "overlap_note": "no_material_difference literally also holds because the combined weekend change is -0.1591% (within +/-1.0%); weekday_only_fall wins by the listed precedence order. All booleans are recorded so the overlap is visible."
+  },
+  "comparison_baseline": {
+    "verdict_labels": [
+      "expected_weekday_redistribution",
+      "weekday_only_fall",
+      "uniform_weekday_fall",
+      "no_material_difference",
+      "cannot_tell"
+    ],
+    "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+    "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+    "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+    "thresholds": {
+      "tue_wed_thu_max_pct_change": -2.0,
+      "sat_sun_min_pct_change": 2.0,
+      "mon_fri_abs_max_pct_change": 0.5,
+      "tth_monfri_min_separation_points": 1.0,
+      "no_material_weekend_abs_max_pct": 1.0,
+      "expected_tth_ci_high_max": 0.0,
+      "expected_weekend_ci_low_min": 0.0,
+      "diagnostic_strict_band_ci_high_max": -0.5,
+      "diagnostic_strict_band_ci_low_min": 0.0,
+      "gap_fall_min_pts": 1.0,
+      "weekday_only_share_min": 0.9
+    },
+    "day_level": {
+      "stratum": "day_level",
+      "verdict": "expected_weekday_redistribution",
+      "branch_rule": "expected_weekday_redistribution true",
+      "thresholds": {
+        "tue_wed_thu_max_pct_change": -2.0,
+        "sat_sun_min_pct_change": 2.0,
+        "mon_fri_abs_max_pct_change": 0.5,
+        "tth_monfri_min_separation_points": 1.0,
+        "no_material_weekend_abs_max_pct": 1.0,
+        "expected_tth_ci_high_max": 0.0,
+        "expected_weekend_ci_low_min": 0.0,
+        "diagnostic_strict_band_ci_high_max": -0.5,
+        "diagnostic_strict_band_ci_low_min": 0.0,
+        "gap_fall_min_pts": 1.0,
+        "weekday_only_share_min": 0.9
+      },
+      "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+      "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+      "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+      "point_inputs": {
+        "weekday_percent_changes": {
+          "1": 0.43827611395179794,
+          "2": -2.372675792834611,
+          "3": -4.688267832100912,
+          "4": -3.853678898038174,
+          "5": -0.10387092990409855,
+          "6": 3.355087412421218,
+          "7": 2.9611347715172047
+        },
+        "weekday_names": {
+          "1": "Monday",
+          "2": "Tuesday",
+          "3": "Wednesday",
+          "4": "Thursday",
+          "5": "Friday",
+          "6": "Saturday",
+          "7": "Sunday"
+        },
+        "group_percent_changes": {
+          "TTh": -3.6379962596484225,
+          "WTh": -4.271642008681587,
+          "weekend": 3.1698133160107025,
+          "MonFri": 0.15158886197115934,
+          "weekday": -2.1652310894096765
+        },
+        "D_point_tth_minus_monfri": -3.7895851216195817,
+        "gap_fall_magnitude_pp": 3.3328902830202267,
+        "delta_gap_pp": -3.3328902830202267
+      },
+      "booleans": {
+        "bands_expected": true,
+        "expected_intervals": true,
+        "expected_weekday_redistribution": true,
+        "all_five_weekday_negative": false,
+        "weekend_points_under_plus2": false,
+        "weekend_ci_holds_zero_or_below": false,
+        "alt_entirely_below": false,
+        "alt_strict_includes_zero": false,
+        "tth_monfri_separated": true,
+        "abs_D_ge_1": true,
+        "D_ci_includes_zero": false,
+        "D_ci_entirely_negative": true,
+        "abs_D_ci_excludes_zero": true,
+        "weekday_only_fall": false,
+        "uniform_weekday_fall": false,
+        "weekend_change_within_1pct": false,
+        "weekend_change_strictly_within_1pct": false,
+        "no_material_difference": false,
+        "strict_band_guard_diagnostic": true,
+        "gap_fall_at_least_1pt_diagnostic": true,
+        "gap_delta_ci_excludes_zero_diagnostic": true,
+        "weekday_only_share_at_least_0_90_diagnostic": false
+      },
+      "diagnostics": {
+        "strict_band_guard": true,
+        "strict_band_rows": {
+          "2": {
+            "ci_low_95": -3.639567621126469,
+            "ci_high_95": -1.0496312306338296,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "3": {
+            "ci_low_95": -6.782255017119933,
+            "ci_high_95": -2.770315672331681,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "4": {
+            "ci_low_95": -7.044724761584791,
+            "ci_high_95": -0.7949339603521568,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "6": {
+            "ci_low_95": 1.638340141645127,
+            "ci_high_95": 5.23684488728111,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": true
+          },
+          "7": {
+            "ci_low_95": 1.3303661347934241,
+            "ci_high_95": 4.577758186085123,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": true
+          }
+        },
+        "weekend_interval_classes": {
+          "ci_low_95": 1.9857699595902525,
+          "ci_high_95": 4.415657323139979,
+          "holds_zero_or_below__ci_low_le_0": false,
+          "not_wholly_above_zero": false,
+          "alt_entirely_below__ci_high_le_0": false,
+          "alt_strict_includes_zero__ci_low_le_0_le_ci_high": false,
+          "entirely_above_zero__ci_low_gt_0": true
+        },
+        "D_interval": {
+          "ci_low_95": -6.558661737905207,
+          "ci_high_95": -1.1934731797675133,
+          "includes_zero": false,
+          "entirely_negative": true,
+          "entirely_positive": false
+        },
+        "TTh_interval": {
+          "ci_low_95": -4.99439858187568,
+          "ci_high_95": -2.322578833127148,
+          "entirely_negative": true
+        },
+        "signed_separation_D_point": -3.7895851216195817,
+        "signed_separation_threshold": -1.0,
+        "unsigned_abs_D_point": 3.7895851216195817,
+        "unsigned_abs_D_ge_1": true,
+        "unsigned_abs_D_ci_excludes_zero": true,
+        "gap_fall_pp": 3.3328902830202267,
+        "gap_fall_at_least_1pt": true,
+        "gap_delta_ci_excludes_zero": true,
+        "weekday_only_share_W": 0.40585062182609305,
+        "weekday_only_share_at_least_0_90": false
+      },
+      "interval_inputs": {
+        "TTh_ci": [
+          -4.99439858187568,
+          -2.322578833127148
+        ],
+        "weekend_ci": [
+          1.9857699595902525,
+          4.415657323139979
+        ],
+        "D_ci": [
+          -6.558661737905207,
+          -1.1934731797675133
+        ],
+        "weekday_ci": {
+          "1": [
+            -2.649291115415261,
+            3.820794793947043
+          ],
+          "2": [
+            -3.639567621126469,
+            -1.0496312306338296
+          ],
+          "3": [
+            -6.782255017119933,
+            -2.770315672331681
+          ],
+          "4": [
+            -7.044724761584791,
+            -0.7949339603521568
+          ],
+          "5": [
+            -3.0978375429892453,
+            3.3118991882025104
+          ],
+          "6": [
+            1.638340141645127,
+            5.23684488728111
+          ],
+          "7": [
+            1.3303661347934241,
+            4.577758186085123
+          ]
+        }
+      }
+    },
+    "block_level": {
+      "stratum": "block_level_whole_shared_trimmed",
+      "verdict": "expected_weekday_redistribution",
+      "branch_rule": "expected_weekday_redistribution true",
+      "thresholds": {
+        "tue_wed_thu_max_pct_change": -2.0,
+        "sat_sun_min_pct_change": 2.0,
+        "mon_fri_abs_max_pct_change": 0.5,
+        "tth_monfri_min_separation_points": 1.0,
+        "no_material_weekend_abs_max_pct": 1.0,
+        "expected_tth_ci_high_max": 0.0,
+        "expected_weekend_ci_low_min": 0.0,
+        "diagnostic_strict_band_ci_high_max": -0.5,
+        "diagnostic_strict_band_ci_low_min": 0.0,
+        "gap_fall_min_pts": 1.0,
+        "weekday_only_share_min": 0.9
+      },
+      "threshold_text": "Thresholds unchanged: Tue/Wed/Thu point changes each at most -2%; Sat/Sun each at least +2%; Mon/Fri |point| <= 0.5% of the 2009 mean; expected pattern needs day-level TTh combined interval high < 0 and weekend combined interval low > 0.",
+      "rule_text": "expected_weekday_redistribution if all bands and combined intervals hold; weekday_only_fall if all five weekday point changes are negative and no weekend point change reaches +2% with the combined weekend interval holding zero or below, and Tuesday-Thursday is separated from Monday-Friday by at least 1.0 point; uniform_weekday_fall if the 95% interval of the Tuesday-Thursday-versus-Monday-Friday difference includes zero; no_material_difference if combined weekend change lies within +/-1.0%; cannot_tell otherwise.",
+      "precedence_text": "Precedence: expected_weekday_redistribution first; else weekday_only_fall; else uniform_weekday_fall; else no_material_difference; else cannot_tell. no_material_difference literally also holds at -0.16% combined weekend change; weekday_only_fall wins by the listed order.",
+      "point_inputs": {
+        "weekday_percent_changes": {
+          "1": 0.43827611395179794,
+          "2": -2.372675792834611,
+          "3": -4.688267832100912,
+          "4": -3.853678898038174,
+          "5": -0.10387092990409855,
+          "6": 3.355087412421218,
+          "7": 2.9611347715172047
+        },
+        "weekday_names": {
+          "1": "Monday",
+          "2": "Tuesday",
+          "3": "Wednesday",
+          "4": "Thursday",
+          "5": "Friday",
+          "6": "Saturday",
+          "7": "Sunday"
+        },
+        "group_percent_changes": {
+          "TTh": -3.6379962596484225,
+          "WTh": -4.271642008681587,
+          "weekend": 3.1698133160107025,
+          "MonFri": 0.15158886197115934,
+          "weekday": -2.1652310894096765
+        },
+        "D_point_tth_minus_monfri": -3.7895851216195817,
+        "gap_fall_magnitude_pp": 3.3328902830202267,
+        "delta_gap_pp": -3.3328902830202267
+      },
+      "booleans": {
+        "bands_expected": true,
+        "expected_intervals": true,
+        "expected_weekday_redistribution": true,
+        "all_five_weekday_negative": false,
+        "weekend_points_under_plus2": false,
+        "weekend_ci_holds_zero_or_below": false,
+        "alt_entirely_below": false,
+        "alt_strict_includes_zero": false,
+        "tth_monfri_separated": true,
+        "abs_D_ge_1": true,
+        "D_ci_includes_zero": false,
+        "D_ci_entirely_negative": true,
+        "abs_D_ci_excludes_zero": true,
+        "weekday_only_fall": false,
+        "uniform_weekday_fall": false,
+        "weekend_change_within_1pct": false,
+        "weekend_change_strictly_within_1pct": false,
+        "no_material_difference": false,
+        "strict_band_guard_diagnostic": true,
+        "gap_fall_at_least_1pt_diagnostic": true,
+        "gap_delta_ci_excludes_zero_diagnostic": true,
+        "weekday_only_share_at_least_0_90_diagnostic": false
+      },
+      "diagnostics": {
+        "strict_band_guard": true,
+        "strict_band_rows": {
+          "2": {
+            "ci_low_95": -3.702513432220197,
+            "ci_high_95": -1.0540532183737752,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "3": {
+            "ci_low_95": -6.895535195341672,
+            "ci_high_95": -2.6136566745891114,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "4": {
+            "ci_low_95": -7.154354819661327,
+            "ci_high_95": -0.775565242146895,
+            "tue_wed_thu_ci_high_le_minus_0_5": true,
+            "sat_sun_ci_low_ge_0": null
+          },
+          "6": {
+            "ci_low_95": 1.6373297515548086,
+            "ci_high_95": 5.319090669870755,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": true
+          },
+          "7": {
+            "ci_low_95": 1.3104231102847992,
+            "ci_high_95": 4.571552187770041,
+            "tue_wed_thu_ci_high_le_minus_0_5": null,
+            "sat_sun_ci_low_ge_0": true
+          }
+        },
+        "weekend_interval_classes": {
+          "ci_low_95": 1.6089974447566078,
+          "ci_high_95": 4.841573188621637,
+          "holds_zero_or_below__ci_low_le_0": false,
+          "not_wholly_above_zero": false,
+          "alt_entirely_below__ci_high_le_0": false,
+          "alt_strict_includes_zero__ci_low_le_0_le_ci_high": false,
+          "entirely_above_zero__ci_low_gt_0": true
+        },
+        "D_interval": {
+          "ci_low_95": -6.175207797291561,
+          "ci_high_95": -1.351895585259433,
+          "includes_zero": false,
+          "entirely_negative": true,
+          "entirely_positive": false
+        },
+        "TTh_interval": {
+          "ci_low_95": -5.409689038315365,
+          "ci_high_95": -1.9318032656053867,
+          "entirely_negative": true
+        },
+        "signed_separation_D_point": -3.7895851216195817,
+        "signed_separation_threshold": -1.0,
+        "unsigned_abs_D_point": 3.7895851216195817,
+        "unsigned_abs_D_ge_1": true,
+        "unsigned_abs_D_ci_excludes_zero": true,
+        "gap_fall_pp": 3.3328902830202267,
+        "gap_fall_at_least_1pt": true,
+        "gap_delta_ci_excludes_zero": true,
+        "weekday_only_share_W": 0.40585062182609305,
+        "weekday_only_share_at_least_0_90": false
+      },
+      "interval_inputs": {
+        "TTh_ci": [
+          -5.409689038315365,
+          -1.9318032656053867
+        ],
+        "weekend_ci": [
+          1.6089974447566078,
+          4.841573188621637
+        ],
+        "D_ci": [
+          -6.175207797291561,
+          -1.351895585259433
+        ],
+        "weekday_ci": {
+          "1": [
+            -2.730468438190438,
+            3.7878978830293244
+          ],
+          "2": [
+            -3.702513432220197,
+            -1.0540532183737752
+          ],
+          "3": [
+            -6.895535195341672,
+            -2.6136566745891114
+          ],
+          "4": [
+            -7.154354819661327,
+            -0.775565242146895
+          ],
+          "5": [
+            -3.356060665242184,
+            2.8101531846186307
+          ],
+          "6": [
+            1.6373297515548086,
+            5.319090669870755
+          ],
+          "7": [
+            1.3104231102847992,
+            4.571552187770041
+          ]
+        }
+      }
+    },
+    "confirmation": {
+      "block_confirms_same_branch": true,
+      "block_sign_level_confirms_weekday_only_fall": false,
+      "block_confirms_boolean": true,
+      "block_sign_level_criteria": {
+        "block_weekend_group_ci_low_95_le_0": false,
+        "block_D_ci_high_95_lt_0": true,
+        "block_TTh_group_ci_high_95_lt_0": true
+      },
+      "day_block_signs_agree": true,
+      "all_interval_sign_classes_agree": true,
+      "sign_class_disagreements": [],
+      "verdict_sensitivity_dependent": false,
+      "block_disagreement": false,
+      "effective_verdict": "expected_weekday_redistribution",
+      "effective_verdict_rule": "verdict_day_level if block confirmation holds (same branch or weekday_only_fall sign-level); else cannot_tell with verdict_sensitivity_dependent true"
+    },
+    "verdict_day_level": "expected_weekday_redistribution",
+    "verdict_block": "expected_weekday_redistribution",
+    "block_confirms_boolean": true,
+    "verdict_sensitivity_dependent": false,
+    "block_disagreement": false,
+    "effective_verdict": "expected_weekday_redistribution",
+    "all_booleans_flat": {
+      "bands_expected": true,
+      "expected_intervals": true,
+      "expected_weekday_redistribution": true,
+      "all_five_weekday_negative": false,
+      "weekend_points_under_plus2": false,
+      "weekend_ci_holds_zero_or_below": false,
+      "alt_entirely_below": false,
+      "alt_strict_includes_zero": false,
+      "tth_monfri_separated": true,
+      "abs_D_ge_1": true,
+      "D_ci_includes_zero": false,
+      "D_ci_entirely_negative": true,
+      "abs_D_ci_excludes_zero": true,
+      "weekday_only_fall": false,
+      "uniform_weekday_fall": false,
+      "weekend_change_within_1pct": false,
+      "weekend_change_strictly_within_1pct": false,
+      "no_material_difference": false,
+      "strict_band_guard_diagnostic": true,
+      "gap_fall_at_least_1pt_diagnostic": true,
+      "gap_delta_ci_excludes_zero_diagnostic": true,
+      "weekday_only_share_at_least_0_90_diagnostic": false,
+      "verdict_day_level": "expected_weekday_redistribution",
+      "verdict_block": "expected_weekday_redistribution",
+      "block_confirms_same_branch": true,
+      "block_sign_level_confirms_weekday_only_fall": false,
+      "block_confirms_boolean": true,
+      "block_confirms": true,
+      "block_sign_level_confirms": false,
+      "strict_band_guard": true,
+      "block_sign_level_criteria": {
+        "block_weekend_group_ci_low_95_le_0": false,
+        "block_D_ci_high_95_lt_0": true,
+        "block_TTh_group_ci_high_95_lt_0": true
+      },
+      "day_block_signs_agree": true,
+      "all_interval_sign_classes_agree": true,
+      "verdict_sensitivity_dependent": false,
+      "block_disagreement": false,
+      "effective_verdict": "expected_weekday_redistribution"
+    },
+    "overlap_note": "no_material_difference literally also holds because the combined weekend change is +3.1698% (within +/-1.0%); weekday_only_fall wins by the listed precedence order. All booleans are recorded so the overlap is visible."
+  },
+  "baseline_verdict_final": "expected_weekday_redistribution",
+  "baseline_note": "comparison baseline 2010-anchor re-derived side by side in this pipeline with same formulas/thresholds/seed/B; day-level reproduces dependency art_uKqdHV77qYfV expected_weekday_redistribution; protocol whole-block shared also expected; dependency-style diagnostic B matches quoted dep1 block intervals"
+}
