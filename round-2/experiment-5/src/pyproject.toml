@@ -1,0 +1,17 @@
+[project]
+name = "birthgap-weekday-only-2009"
+version = "1.0.0"
+description = "2009-anchored weekday-weekend U.S. birth-gap decomposition with day-level and seven-day-block resampling"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "idna==3.22",
+    "loguru==0.8.0",
+    "numpy==2.6.0",
+    "pandas==3.1.2",
+    "python-dateutil==4.0.0",
+    "requests==2.34.2",
+    "tzdata==2026.6",
+    "urllib3==2.8.1",
+]

@@ -1,0 +1,149 @@
+{
+  "rule_text": "Decompose the observed 2010->2014 weekday-weekend gap fall delta = G2014-G2010 into weekend-only contribution C_E = G_E-G2010 with G_E=100*(1-E2014/W2010), and weekday-only contribution C_W = G_W-G2010 with G_W=100*(1-E2010/W2014); C_E+C_W+interaction=delta. Verdict precedence: 'no material difference' if |delta|<1.0 pp; else 'both sides contribute as expected' if C_E<0 and C_W<0, each magnitude >=0.5 pp, each 95% bootstrap interval excludes 0, and sum_C reproduces >=80% of delta; else 'the other way (one side alone accounts for the whole fall)' if |C_E|>=|delta| or |C_W|>=|delta|; else 'cannot tell (one contribution interval includes 0)' if either contribution interval includes 0 (literal other-way clause; flag recorded); else 'cannot tell (criteria not met; no one-sided full account)'.",
+  "thresholds": {
+    "material_threshold_pp": 1.0,
+    "min_abs_contribution_pp": 0.5,
+    "min_recovery": 0.8
+  },
+  "primary_day_level": {
+    "verdict": "both sides contribute as expected",
+    "verdict_code": "both_sides_expected",
+    "booleans": {
+      "no_material_difference": false,
+      "delta_under_1_0_pp": false,
+      "both_contributions_negative": true,
+      "both_magnitudes_at_least_0_5_pp": true,
+      "both_intervals_exclude_zero": true,
+      "recovery_at_least_0_80": true,
+      "both_sides_contribute_as_expected": true,
+      "one_interval_includes_zero": false,
+      "one_side_alone_accounts_for_whole_fall": false,
+      "ci_ce_excludes_zero": true,
+      "ci_cw_excludes_zero": true,
+      "ci_ce_includes_zero": false,
+      "ci_cw_includes_zero": false
+    },
+    "clause_flags": {
+      "both_sides_expected_clause": true,
+      "other_way_clause_interval_includes_zero": false,
+      "other_way_clause_one_side_alone": false,
+      "no_material_difference_clause": false,
+      "cannot_tell_clause_intervals_include_zero": false,
+      "literal_other_way_flag": false,
+      "literal_other_way_flag_when_label_is_cannot_tell": false
+    },
+    "inputs": {
+      "delta": -3.3328902830202267,
+      "C_E": -1.937358032044962,
+      "C_W": -1.3526555938418952,
+      "recovery": 0.9871352929462427,
+      "ci_ce_95": [
+        -3.1632995953292897,
+        -0.6711483798774779
+      ],
+      "ci_cw_95": [
+        -2.1720451602648887,
+        -0.5511848429628878
+      ],
+      "material_threshold_pp": 1.0,
+      "min_abs_contribution_pp": 0.5,
+      "min_recovery": 0.8
+    },
+    "interval_evidence": {
+      "C_E_ci_excludes_zero": true,
+      "C_W_ci_excludes_zero": true,
+      "both_exclude_zero": true
+    }
+  },
+  "seven_day_block_sensitivity": {
+    "verdict": "both sides contribute as expected",
+    "verdict_code": "both_sides_expected",
+    "booleans": {
+      "no_material_difference": false,
+      "delta_under_1_0_pp": false,
+      "both_contributions_negative": true,
+      "both_magnitudes_at_least_0_5_pp": true,
+      "both_intervals_exclude_zero": true,
+      "recovery_at_least_0_80": true,
+      "both_sides_contribute_as_expected": true,
+      "one_interval_includes_zero": false,
+      "one_side_alone_accounts_for_whole_fall": false,
+      "ci_ce_excludes_zero": true,
+      "ci_cw_excludes_zero": true,
+      "ci_ce_includes_zero": false,
+      "ci_cw_includes_zero": false
+    },
+    "clause_flags": {
+      "both_sides_expected_clause": true,
+      "other_way_clause_interval_includes_zero": false,
+      "other_way_clause_one_side_alone": false,
+      "no_material_difference_clause": false,
+      "cannot_tell_clause_intervals_include_zero": false,
+      "literal_other_way_flag": false,
+      "literal_other_way_flag_when_label_is_cannot_tell": false
+    },
+    "inputs": {
+      "delta": -3.3328902830202267,
+      "C_E": -1.937358032044962,
+      "C_W": -1.3526555938418952,
+      "recovery": 0.9871352929462427,
+      "ci_ce_95": [
+        -2.939449431124898,
+        -0.9663510466166593
+      ],
+      "ci_cw_95": [
+        -2.298078738762508,
+        -0.5277915194347644
+      ],
+      "material_threshold_pp": 1.0,
+      "min_abs_contribution_pp": 0.5,
+      "min_recovery": 0.8
+    },
+    "interval_evidence": {
+      "C_E_ci_excludes_zero": true,
+      "C_W_ci_excludes_zero": true,
+      "both_exclude_zero": true
+    }
+  },
+  "effective_verdict": "both sides contribute as expected",
+  "effective_verdict_code": "both_sides_expected",
+  "effective_source": "primary day-level rule label; seven-day-block sensitivity gives the same label",
+  "day_and_block_same_label": true,
+  "day_and_block_zero_exclusion_agreement": {
+    "C_E": {
+      "day_level": true,
+      "seven_day_block": true
+    },
+    "C_W": {
+      "day_level": true,
+      "seven_day_block": true
+    },
+    "delta": {
+      "day_level": true,
+      "seven_day_block": true
+    },
+    "sum_C": {
+      "day_level": true,
+      "seven_day_block": true
+    },
+    "interaction": {
+      "day_level": true,
+      "seven_day_block": true
+    },
+    "delta_prop": {
+      "day_level": false,
+      "seven_day_block": false
+    },
+    "G_prop": {
+      "day_level": true,
+      "seven_day_block": true
+    }
+  },
+  "literal_other_way_flag_day_level": false,
+  "literal_other_way_flag_when_label_is_cannot_tell_day_level": false,
+  "shared_protocol_clauses_not_evaluated": [
+    "peak around 2009-2010: owned by the companion peak piece; this direction piece starts from the 2010 estimate and does not adjudicate the peak clause",
+    "weekday-specific pattern (Tuesday-Thursday vs Monday/Friday): owned by the companion weekday-pattern piece; the weekday profile included here is auxiliary descriptive context only and carries no verdict",
+    "post-2010 slope: owned by the companion slope piece; this piece decomposes the 2010->2014 fall only and does not test or adjudicate the slope clause"
+  ]
+}

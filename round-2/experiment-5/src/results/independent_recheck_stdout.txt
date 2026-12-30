@@ -1,0 +1,29 @@
+{
+  "overall_pass": true,
+  "day_code": "one_side",
+  "block_code": "one_side",
+  "effective_code": "one_side",
+  "anchor_2010_code": "both_sides_expected",
+  "verdict_anchor_dependent": true,
+  "day_C_W_interval": [
+    -4.303561155942633,
+    -2.5995531984553155
+  ],
+  "day_C_E_interval": [
+    -1.108917425444322,
+    1.2860954678819283
+  ],
+  "block_C_W_interval": [
+    -4.530191149346244,
+    -2.4023604894253654
+  ],
+  "block_C_E_interval": [
+    -0.7510785037217353,
+    0.9556452101781124
+  ],
+  "max_abs_mean_diff_from_npz": 0.0,
+  "max_abs_stat_diff_from_npz": 0.0,
+  "claims_all_true": true,
+  "phrases_all_true": true,
+  "placebo_all_fail_one_side": true
+}
